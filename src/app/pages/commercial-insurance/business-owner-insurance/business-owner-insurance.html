@@ -1,671 +1,388 @@
-<div class="homeMain">
-  <div class="topBanner">
-    <div class="container">
-      <div class="topSub">
-        <div class="topSub2">
-          <h1 class="h1">
-            <span [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.BANNER.TITLE_LINE1' | translateHtml | async"></span> <br />
-            <span [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.BANNER.TITLE_LINE2' | translateHtml | async"></span> <span class="heading-span" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.BANNER.TITLE_LINE3' | translateHtml | async"></span>
-          </h1>
-          <!-- 
-          <div class="selectable">
-            
-            @for (item of chips; track item.name) {
-            <div class="chip" [appChipNav]="item.name" *ngIf="item.name">
-              <i class="{{ item.icon }}"></i>
-              <span><span [innerHTML]="item.name | translateHtml | async"></span></span>
-            </div>
-            }
-          </div> -->
+<!-- Icon sprite (phone, check, chev, arrow, globe, x, mail and wa come from the header sprite) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6"/></symbol>
+    <symbol id="i-dollar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6.5C16 5 14.3 4.5 12 4.5c-2.8 0-4.5 1.3-4.5 3.3 0 4.5 9.5 2.4 9.5 7 0 2-1.9 3.7-5 3.7-2.4 0-4.2-.8-5-2.5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+    <symbol id="i-cargo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="15" height="11" rx="1"/><path d="M18 13h4M10.5 5v11"/><circle cx="8" cy="18" r="2"/><circle cx="13" cy="18" r="2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h7"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-9a4.5 4.5 0 0 1 8-4l1 1.2 1-1.2a4.5 4.5 0 0 1 8 4c-2 4.6-9 9-9 9z"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.7 7-6.5 0-4-3-6-4-10-2 1.5-3 3.5-3 5.5-1-1-2-2-2-4-2.5 2-5 5-5 8.5C5 19.3 8 22 12 22z"/><path d="M12 22c-1.7 0-3-1.2-3-3 0-2 1.5-3 3-5 1.5 2 3 3 3 5 0 1.8-1.3 3-3 3z"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L13 18a2.1 2.1 0 0 1-3-3l6.7-6.7a4 4 0 0 0-2-2z"/><path d="M5 21l5-5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#F6C945"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-5.5A2 2 0 0 1 6.9 6h10.2a2 2 0 0 1 1.9 1.5L21 13v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 13h18M7 15.5h.01M17 15.5h.01M6 18v2M18 18v2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-food" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17V7h16v10H2zM18 14h4"/><path d="M2 10h16M5 7l1-3h8l1 3M7 13h6"/><circle cx="7" cy="19" r="2"/><circle cx="13" cy="19" r="2"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></symbol>
+  </defs>
+</svg>
 
-          <div class="selectable mt-4">
-            @for (item of chips.slice(0, 3); track item.name) {
-            <div class="chip" [appChipNav]="item.name" *ngIf="item.name">
-              <i class="{{ item?.icon }}"></i>
-              <span><span [innerHTML]="item.name | translateHtml | async"></span></span>
-            </div>
-            }
-          </div>
-          <div class="selectable mt-2">
-            @for (item of chips.slice(3, 6); track item.name) {
-            <div class="chip" [appChipNav]="item.name" *ngIf="item.name">
-              <i class="{{ item?.icon }}"></i>
-              <span><span [innerHTML]="item.name | translateHtml | async"></span></span>
-            </div>
-            }
-          </div>
+<!-- Translated text with inline markup (see AutoContentPage.segs). Kept on one line so no spaces creep in. -->
+<ng-template #s let-v><ng-container *ngFor="let x of segs(v)"><strong *ngIf="x.b">{{ x.t }}</strong><span *ngIf="x.hl" class="hl">{{ x.t }}</span><a *ngIf="x.r" [routerLink]="route(x.r)" [fragment]="x.f">{{ x.t }}</a><a *ngIf="x.a" [href]="'#' + x.a" (click)="goToSection(x.a, $event)">{{ x.t }}</a><a *ngIf="x.h && x.h.startsWith('http')" [href]="x.h" target="_blank" [attr.rel]="x.nf ? 'nofollow noopener' : 'noopener'">{{ x.t }}</a><a *ngIf="x.h && !x.h.startsWith('http')" [href]="x.h">{{ x.t }}</a><ng-container *ngIf="!x.b && !x.hl && !x.r && !x.h && !x.a">{{ x.t }}</ng-container></ng-container></ng-template>
 
-          <div class="inps">
-            <input type="text" [placeholder]="'BUSINESS_OWNER_POLICY_INSURANCE.BANNER.FORM.FULL_NAME' | translate"
-              class="form-control" />
+<!-- Card list: icon, title (h3 or h4) and text that may hold links -->
+<ng-template #cards let-items let-icons="icons" let-cls="cls" let-h4="h4">
+  <ul [ngClass]="cls">
+    <li class="ai-card" *ngFor="let c of items; let i = index">
+      <span class="ai-ic" aria-hidden="true"><svg class="icon"><use [attr.href]="'#' + icons[i]" /></svg></span>
+      <h4 *ngIf="h4; else h3">{{ c.TITLE }}</h4>
+      <ng-template #h3><h3>{{ c.TITLE }}</h3></ng-template>
+      <p><ng-container *ngTemplateOutlet="s; context: { $implicit: c.TEXT }"></ng-container></p>
+    </li>
+  </ul>
+</ng-template>
 
-            <input type="tel" appPhoneFormat [placeholder]="'BUSINESS_OWNER_POLICY_INSURANCE.BANNER.FORM.PHONE' | translate"
-              class="form-control" />
-          </div>
+<!-- Check list ({B, T} items) -->
+<ng-template #checks let-items let-cls="cls">
+  <ul class="ai-checks" [ngClass]="cls">
+    <li *ngFor="let d of items">
+      <svg class="icon-sm" aria-hidden="true"><use href="#i-check" /></svg>
+      <span><b>{{ d.B }}</b>{{ ' ' }}<ng-container *ngTemplateOutlet="s; context: { $implicit: d.T }"></ng-container></span>
+    </li>
+  </ul>
+</ng-template>
 
+<!-- Data table ({CAPTION, HEAD, ROWS}); column `hi` is highlighted, row headings may hold links -->
+<ng-template #grid let-t let-hi="hi" let-showFirst="showFirst" let-cls="cls">
+  <div class="ai-table" [ngClass]="cls">
+    <table>
+      <caption class="sr-only">{{ t.CAPTION }}</caption>
+      <thead>
+        <tr><th scope="col" *ngFor="let h of t.HEAD; let j = index" [class.hi]="j === hi"><span [class.sr-only]="j === 0 && !showFirst">{{ h }}</span></th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of t.ROWS">
+          <th scope="row"><ng-container *ngTemplateOutlet="s; context: { $implicit: row[0] }"></ng-container></th>
+          <td *ngFor="let c of row.slice(1); let j = index" [class.hi]="j + 1 === hi"><span class="lbl" aria-hidden="true">{{ t.HEAD[j + 1] }}</span><ng-container *ngTemplateOutlet="s; context: { $implicit: c }"></ng-container></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</ng-template>
 
+<ng-template #ctas>
+  <div class="ai-cta-row">
+    <a class="hf-btn btn-primary" href="#quote" (click)="goToQuote($event)">{{ 'BOP_PAGE.RISK.CTA' | translate }} <svg class="icon-sm" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+    <a class="hf-btn btn-outline" href="tel:+17133577771"><svg class="icon-sm" aria-hidden="true"><use href="#i-phone" /></svg>{{ 'BOP_PAGE.RISK.CALL' | translate }}</a>
+  </div>
+</ng-template>
 
-          <button class="btn" type="button" appBannerQuoteSubmit>
-            {{ 'BUSINESS_OWNER_POLICY_INSURANCE.BANNER.FORM.BUTTON' | translate }}
-          </button>
-        </div>
+<!-- Hero -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hf-container crumbs-row">
+    <nav class="crumbs" [attr.aria-label]="'BOP_PAGE.BREADCRUMB.ARIA' | translate">
+      <ol>
+        <li *ngFor="let c of crumbs; let last = last">
+          <a *ngIf="!last; else cur" [routerLink]="route(c.route)">{{ c.label }}</a>
+          <ng-template #cur><span aria-current="page">{{ c.label }}</span></ng-template>
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="hf-container hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title"><ng-container *ngTemplateOutlet="s; context: { $implicit: ('BOP_PAGE.HERO.TITLE' | translate) }"></ng-container></h1>
+    </div>
+    <div class="quote-card ci-quote" id="quote">
+      <app-quote-form formId="hero" ns="BOP_PAGE.FORM" [products]="products"></app-quote-form>
+    </div>
+    <div class="hero-sub">
+      <p class="hf-lead">{{ 'BOP_PAGE.HERO.LEAD' | translate }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- On this page: collapsed box on phones, sticky bar from 768px -->
+<details class="otp" id="on-this-page" [open]="otpOpen" (toggle)="onOtpToggle($event)">
+  <summary>{{ 'BOP_PAGE.OTP.LABEL' | translate }} <svg class="icon-sm" aria-hidden="true"><use href="#i-chev" /></svg></summary>
+  <nav [attr.aria-label]="'BOP_PAGE.OTP.LABEL' | translate">
+    <ol>
+      <li *ngFor="let label of list('BOP_PAGE.OTP.ITEMS'); let i = index">
+        <a [href]="'#' + otpIds[i]" [attr.aria-current]="activeSection === otpIds[i] ? 'true' : null"
+          (click)="goToSection(otpIds[i], $event)">{{ label }}</a>
+      </li>
+    </ol>
+  </nav>
+</details>
+
+<!-- 1. What is it -->
+<section class="section bg-white" id="what-is" aria-labelledby="what-is-h">
+  <div class="hf-container">
+    <div class="section-head"><h2 id="what-is-h">{{ 'BOP_PAGE.WHAT.TITLE' | translate }}</h2></div>
+    <div class="ai-two">
+      <div class="ai-prose">
+        <p *ngFor="let p of list('BOP_PAGE.WHAT.P')"><ng-container *ngTemplateOutlet="s; context: { $implicit: p }"></ng-container></p>
+      </div>
+      <div class="ai-card bp-need">
+        <ng-container *ngTemplateOutlet="checks; context: { $implicit: list('BOP_PAGE.WHAT.CHECKS'), cls: 'bp-needlist' }"></ng-container>
       </div>
     </div>
   </div>
+</section>
 
-  <div class="container my-5">
-    <h2 class="section-title mb-4" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.WHY_DO_YOU_NEED.TITLE' | translateHtml | async"></h2>
-    <p class="section-description mb-4" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.WHY_DO_YOU_NEED.DESC1' | translateHtml | async"></p>
+<!-- 2. Is it required -->
+<section class="section bg-cream" id="required" aria-labelledby="required-h">
+  <div class="hf-container">
+    <div class="section-head">
+      <h2 id="required-h">{{ 'BOP_PAGE.REQ.TITLE' | translate }}</h2>
+      <p class="hf-lead"><ng-container *ngTemplateOutlet="s; context: { $implicit: ('BOP_PAGE.REQ.LEAD' | translate) }"></ng-container></p>
+    </div>
+    <ng-container *ngTemplateOutlet="cards; context: { $implicit: list('BOP_PAGE.REQ.ITEMS'), icons: reqIcons, cls: 'ai-grid3 bp-three' }"></ng-container>
+    <p class="ci-note"><svg class="icon-sm" aria-hidden="true"><use href="#i-users" /></svg><span><ng-container *ngTemplateOutlet="s; context: { $implicit: ('BOP_PAGE.REQ.NOTE' | translate) }"></ng-container></span></p>
+  </div>
+</section>
 
-    <p class="section-description mb-4" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.WHY_DO_YOU_NEED.DESC2' | translateHtml | async"></p>
+<!-- 3. BOP vs general liability -->
+<section class="section bg-white" id="bop-vs-gl" aria-labelledby="bop-vs-gl-h">
+  <div class="hf-container">
+    <div class="section-head">
+      <h2 id="bop-vs-gl-h">{{ 'BOP_PAGE.VS.TITLE' | translate }}</h2>
+      <p class="hf-lead"><ng-container *ngTemplateOutlet="s; context: { $implicit: ('BOP_PAGE.VS.LEAD' | translate) }"></ng-container></p>
+    </div>
+    <ng-container *ngIf="table('BOP_PAGE.VS.TABLE') as t">
+      <ng-container *ngTemplateOutlet="grid; context: { $implicit: t, hi: 1, cls: 'bp-vs3 bp-vs' }"></ng-container>
+    </ng-container>
+    <p class="ci-note"><svg class="icon-sm" aria-hidden="true"><use href="#i-search" /></svg><span><ng-container *ngTemplateOutlet="s; context: { $implicit: ('BOP_PAGE.VS.NOTE' | translate) }"></ng-container></span></p>
+  </div>
+</section>
 
-
-
-    <div class="insurance-list">
-      <div class="insurance-item"
-        *ngFor="let item of 'BUSINESS_OWNER_POLICY_INSURANCE.WHY_DO_YOU_NEED.LIST' | translate; let i = index">
-
-        <div class="number">0{{ i + 1 }}</div>
-
-        <div class="content">
-          <h3 class="need-title">{{ item.TITLE }}</h3>
-          <p>{{ item.TEXT }}</p>
-        </div>
-
+<!-- 4. Coverage -->
+<section class="section bg-cream" id="coverage" aria-labelledby="coverage-h">
+  <div class="hf-container">
+    <div class="section-head">
+      <h2 id="coverage-h">{{ 'BOP_PAGE.COVERAGE.TITLE' | translate }}</h2>
+      <p class="hf-lead">{{ 'BOP_PAGE.COVERAGE.LEAD' | translate }}</p>
+    </div>
+    <h3 class="ai-sub">{{ 'BOP_PAGE.COVERAGE.LIAB_TITLE' | translate }}</h3>
+    <ng-container *ngTemplateOutlet="cards; context: { $implicit: list('BOP_PAGE.COVERAGE.LIAB'), icons: liabIcons, cls: 'ai-grid3 ai-cov bp-five', h4: true }"></ng-container>
+    <h3 class="ai-sub">{{ 'BOP_PAGE.COVERAGE.PROP_TITLE' | translate }}</h3>
+    <ng-container *ngTemplateOutlet="cards; context: { $implicit: list('BOP_PAGE.COVERAGE.PROP'), icons: propIcons, cls: 'ai-grid4 ai-cov', h4: true }"></ng-container>
+    <div class="bp-pair">
+      <div>
+        <h3 class="ai-sub">{{ 'BOP_PAGE.COVERAGE.INCOME_TITLE' | translate }}</h3>
+        <ng-container *ngTemplateOutlet="cards; context: { $implicit: list('BOP_PAGE.COVERAGE.INCOME'), icons: incomeIcons, cls: 'ai-grid2 ai-cov', h4: true }"></ng-container>
+      </div>
+      <div>
+        <h3 class="ai-sub">{{ 'BOP_PAGE.COVERAGE.ADDON_TITLE' | translate }}</h3>
+        <ng-container *ngTemplateOutlet="cards; context: { $implicit: list('BOP_PAGE.COVERAGE.ADDON'), icons: addonIcons, cls: 'ai-grid2 ai-cov', h4: true }"></ng-container>
       </div>
     </div>
   </div>
+</section>
 
-
-  <section class="insurance-laws-section py-5">
-    <div class="container-max-800">
-
-      <h2 class="main-title" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.IS_BOP_REQUIRED.TITLE' | translateHtml | async"></h2>
-
-      <p class="intro-text">
-        <span [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.IS_BOP_REQUIRED.DESC1' | translateHtml | async"></span>
-        <br>
-        <br>
-        <span [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.IS_BOP_REQUIRED.DESC2' | translateHtml | async"></span>
-
-      </p>
-
-
+<!-- 5. Not covered -->
+<section class="section bg-white" id="not-covered" aria-labelledby="not-covered-h">
+  <div class="hf-container">
+    <div class="section-head">
+      <h2 id="not-covered-h">{{ 'BOP_PAGE.NOT.TITLE' | translate }}</h2>
+      <p class="hf-lead"><ng-container *ngTemplateOutlet="s; context: { $implicit: ('BOP_PAGE.NOT.LEAD' | translate) }"></ng-container></p>
     </div>
-  </section>
-
-  <section class="rates-section py-5">
-    <div class="container container-max-1100 px-4">
-      <h2 class="section-title" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.BOP_VS_GL_COMPARISON.HEADER.TITLE' | translateHtml | async"></h2>
-      <div class="intro-text">
-        <p [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.BOP_VS_GL_COMPARISON.HEADER.DESC' | translateHtml | async"></p>
-      </div>
-
-      <!-- Table Container -->
-      <div class="rates-table-card p-4 mt-5">
-        <div class="row g-2 text-center text-white fw-bold mb-2">
-          <div class="col-4">
-            <div class="header-pill bg-danger py-2" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.BOP_VS_GL_COMPARISON.TABLE.COLUMNS.FEATURE' | translateHtml | async"></div>
-          </div>
-          <div class="col-4">
-            <div class="header-pill bg-danger py-2" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.BOP_VS_GL_COMPARISON.TABLE.COLUMNS.BOP' | translateHtml | async"></div>
-          </div>
-          <div class="col-4">
-            <div class="header-pill bg-danger py-2" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.BOP_VS_GL_COMPARISON.TABLE.COLUMNS.GL' | translateHtml | async"></div>
-          </div>
-        </div>
-
-        <!-- Data Rows -->
-        <div class="rates-rows">
-          @for (item of bopVsGlComparisonData; track item; let i = $index) {
-          <div class="row g-2 text-center mb-2 align-items-center">
-            <div class="col-4">
-              <div class="data-pill" [class.data-pill-color-2]="i % 2 === 0" [class.data-pill-color-1]="i % 2 !== 0">
-                <span [innerHTML]="('BUSINESS_OWNER_POLICY_INSURANCE.BOP_VS_GL_COMPARISON.TABLE.LIST.' + item + '.FEATURE') | translateHtml | async"></span>
-              </div>
-            </div>
-            <div class="col-4">
-              <div class="data-pill" [class.data-pill-color-2]="i % 2 === 0" [class.data-pill-color-1]="i % 2 !== 0">
-                <span [innerHTML]="('BUSINESS_OWNER_POLICY_INSURANCE.BOP_VS_GL_COMPARISON.TABLE.LIST.' + item + '.BOP') | translateHtml | async"></span>
-              </div>
-            </div>
-            <div class="col-4">
-              <div class="data-pill" [class.data-pill-color-2]="i % 2 === 0" [class.data-pill-color-1]="i % 2 !== 0">
-                <span [innerHTML]="('BUSINESS_OWNER_POLICY_INSURANCE.BOP_VS_GL_COMPARISON.TABLE.LIST.' + item + '.GL') | translateHtml | async"></span>
-              </div>
-            </div>
-          </div>
-          }
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-
-
-  <section class="insurance-section py-5">
-    <div class="container">
-      <!-- Header -->
-      <div class="header-content mb-5">
-        <h2 class="coverages-title text-danger fw-bold" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.COVERAGES.STANDARD.TITLE' | translateHtml | async"></h2>
-        <p class="small text-muted" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.COVERAGES.STANDARD.DESC' | translateHtml | async"></p>
-      </div>
-
-      <div class="row g-4 mb-5">
-        @for (item of ('BUSINESS_OWNER_POLICY_INSURANCE.COVERAGES.STANDARD.LIST' | translate); track item.TITLE) {
-        <div class="col-md-4">
-          <div class="insurance-card">
-            <div class="card-icon"><i [class]="item.ICON"></i></div>
-            <div class="card-body">
-              <h3 class="coverage-title">{{ item.TITLE }}</h3>
-              <p>{{ item.DESC }}</p>
-            </div>
-          </div>
-        </div>
-        }
-      </div>
-
-      <!-- Optional Coverages Carousel -->
-
-    </div>
-  </section>
-
-  <section class="factors-impact-section bg-white">
-    <div class="container px-4">
-      <h2 class="section-title" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.NOT_COVERED.HEADER.TITLE' | translateHtml | async"></h2>
-      <p class="intro-text" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.NOT_COVERED.HEADER.DESC' | translateHtml | async"></p>
-
-      <div class="row mt-5">
-        @for (key of notCoveredKeys; track key) {
-        <div class="col-lg-6">
-          <div class="factor-item">
-            <div class="icon-wrapper">
-              <i [class]="'BUSINESS_OWNER_POLICY_INSURANCE.NOT_COVERED.LIST.' + key + '.ICON' | translate"></i>
-            </div>
-            <div class="factor-content">
-              <h3 class="factor-title"><span [innerHTML]="('BUSINESS_OWNER_POLICY_INSURANCE.NOT_COVERED.LIST.' + key + '.TITLE') | translateHtml | async"></span></h3>
-              <p><span [innerHTML]="('BUSINESS_OWNER_POLICY_INSURANCE.NOT_COVERED.LIST.' + key + '.DESC') | translateHtml | async"></span></p>
-            </div>
-          </div>
-        </div>
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="cost-section py-5">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-10">
-          <!-- Title -->
-          <h2 class="cost-title mb-4" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.COST.TITLE' | translateHtml | async"></h2>
-
-          <!-- Description Content -->
-          <div class="cost-description">
-            <p class="mb-4" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.COST.DESC1' | translateHtml | async"></p>
-
-            <p [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.COST.DESC2' | translateHtml | async"></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-
-
-  <section class="rates-section py-5">
-    <div class="container">
-      <!-- Header 1: City -->
-      <div class="rates-header mb-4">
-        <h2 class="rates-title fw-bold" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.RATES.COMPANY_RATES.TITLE' | translateHtml | async"></h2>
-        <p class="small mb-0" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.RATES.COMPANY_RATES.DESC' | translateHtml | async"></p>
-      </div>
-
-      <!-- Table 1: City -->
-      <div class="rates-table-card p-4">
-        <div class="row g-2 text-center text-white fw-bold mb-2">
-          <div class="col-6">
-            <div class="header-pill bg-danger py-2" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.RATES.COMPANY_RATES.H1' | translateHtml | async"></div>
-          </div>
-          <div class="col-6">
-            <div class="header-pill bg-danger py-2" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.RATES.COMPANY_RATES.H2' | translateHtml | async"></div>
-          </div>
-        </div>
-
-        <div class="rates-rows">
-          @for (rate of companyRates; track rate.company; let i = $index) {
-          <div class="row g-2 text-center mb-2 align-items-center">
-            <div class="col-6">
-              <div class="data-pill" [class.data-pill-color-2]="i % 2 === 0" [class.data-pill-color-1]="i % 2 !== 0" [innerHtml]="rate.company">
-              </div>
-            </div>
-            <div class="col-6">
-              <div class="data-pill" [class.data-pill-color-2]="i % 2 === 0" [class.data-pill-color-1]="i % 2 !== 0">
-                {{ rate.annual }}
-              </div>
-            </div>
-
-
-          </div>
-          }
-        </div>
-
-        <!-- Footer Info -->
-        <div class="d-flex justify-content-between mt-4 rates-footer-info">
-          <p><span [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.RATES.FOOTER.SOURCE' | translateHtml | async"></span> <a href="https://www.insurance.com/small-business/bop-insurance/how-much-is-bop-insurance-in-texas/#Companies_that_offer_BOP_insurance_in_Texas" rel="nofollow" target="_blank">Insurance.com</a></p>
-
-          <p class="last-updated" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.RATES.FOOTER.LAST_UPDATED' | translateHtml | async"></p>
-        </div>
-        <div class="disclaimer mt-2">
-          <p class="mb-0"><strong><span [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.RATES.FOOTER.DISCLAIMER_LABEL' | translateHtml | async"></span>:</strong> <span [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.RATES.FOOTER.DISCLAIMER' | translateHtml | async"></span></p>
-        </div>
-      </div>
-
-      <div class="py-5"></div>
-
-      <!-- Header 1: City -->
-      <div class="rates-header mb-4">
-        <h2 class="rates-title fw-bold" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.RATES.INDUSTRY_RATES.TITLE' | translateHtml | async"></h2>
-        <p class="small mb-0" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.RATES.INDUSTRY_RATES.DESC' | translateHtml | async"></p>
-      </div>
-
-      <!-- Table 1: City -->
-      <div class="rates-table-card p-4">
-        <div class="row g-2 text-center text-white fw-bold mb-2">
-          <div class="col-6">
-            <div class="header-pill bg-danger py-2" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.RATES.INDUSTRY_RATES.H1' | translateHtml | async"></div>
-          </div>
-          <div class="col-6">
-            <div class="header-pill bg-danger py-2" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.RATES.INDUSTRY_RATES.H2' | translateHtml | async"></div>
-          </div>
-        </div>
-
-        <div class="rates-rows">
-          @for (rate of industryRates; track rate.industry; let i = $index) {
-          <div class="row g-2 text-center mb-2 align-items-center">
-            <div class="col-6">
-              <div class="data-pill" [class.data-pill-color-2]="i % 2 === 0" [class.data-pill-color-1]="i % 2 !== 0">
-                {{ rate.industry }}
-              </div>
-            </div>
-            <div class="col-6">
-              <div class="data-pill" [class.data-pill-color-2]="i % 2 === 0" [class.data-pill-color-1]="i % 2 !== 0">
-                {{ rate.annual }}
-              </div>
-            </div>
-
-
-          </div>
-          }
-        </div>
-
-        <!-- Footer Info -->
-        <div class="d-flex justify-content-between mt-4 rates-footer-info">
-          <p><span [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.RATES.FOOTER.SOURCE' | translateHtml | async"></span> <a href="https://theagentsoffice.com/business-owners-policy-bop-texas/" target="_blank" rel="nofollow"> The Agent's Office</a>
-          </p>
-
-          <p class="last-updated" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.RATES.FOOTER.LAST_UPDATED' | translateHtml | async"></p>
-        </div>
-        <div class="disclaimer mt-2">
-          <p class="mb-0"><strong><span [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.RATES.FOOTER.DISCLAIMER_LABEL' | translateHtml | async"></span>:</strong> <span [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.RATES.FOOTER.DISCLAIMER' | translateHtml | async"></span></p>
-        </div>
-      </div>
-
-
-    </div>
-  </section>
-
-
-
-  <section class="cost-section py-5">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-10">
-          <!-- Title -->
-          <h2 class="cost-title mb-4" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.HOW_MUCH_NEED.TITLE' | translateHtml | async"></h2>
-
-          <!-- Description Content -->
-          <div class="cost-description">
-            <p class="mb-4" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.HOW_MUCH_NEED.DESC1' | translateHtml | async"></p>
-
-            <p [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.HOW_MUCH_NEED.DESC2' | translateHtml | async"></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="factors-impact-section">
-    <div class="container">
-      <h2 class="section-title" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.FACTORS_IMPACT.HEADER.TITLE' | translateHtml | async"></h2>
-      <p class="intro-text" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.FACTORS_IMPACT.HEADER.DESC' | translateHtml | async"></p>
-
-      <div class="row">
-        @for (key of impactFactorsKeys; track key) {
-        <div class="col-lg-6">
-          <div class="factor-item">
-            <div class="factor-content">
-              <p> <strong><span [innerHTML]="('BUSINESS_OWNER_POLICY_INSURANCE.FACTORS_IMPACT.LIST.' + key + '.TITLE') | translateHtml | async"></span>
-                  :</strong>
-                <span [innerHTML]="('BUSINESS_OWNER_POLICY_INSURANCE.FACTORS_IMPACT.LIST.' + key + '.DESC') | translateHtml | async"></span></p>
-            </div>
-          </div>
-        </div>
-        }
-      </div>
-    </div>
-  </section>
-
-  <div class="factors-impact-section bg-white">
-    <div class="container">
-      <h2 class="section-title" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.DISCOUNT_FACTORS.HEADER.TITLE' | translateHtml | async"></h2>
-      <p class="intro-text" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.DISCOUNT_FACTORS.HEADER.DESC' | translateHtml | async"></p>
-
-      <div class="row">
-        @for (key of discountKeys; track key) {
-        <div class="col-lg-6">
-          <div class="factor-card">
-            <div class="factor-content">
-              <p> <strong><span [innerHTML]="('BUSINESS_OWNER_POLICY_INSURANCE.DISCOUNT_FACTORS.LIST.' + key + '.TITLE') | translateHtml | async"></span>
-                  :</strong>
-                <span [innerHTML]="('BUSINESS_OWNER_POLICY_INSURANCE.DISCOUNT_FACTORS.LIST.' + key + '.DESC') | translateHtml | async"></span></p>
-
-              <!-- <h6 class="factor-title">
-                <span [innerHTML]="('BUSINESS_OWNER_POLICY_INSURANCE.FACTORS_IMPACT.LIST.' + key + '.TITLE') | translateHtml | async"></span>
-              </h6>
-              <p class="factor-desc">
-                <span [innerHTML]="('BUSINESS_OWNER_POLICY_INSURANCE.FACTORS_IMPACT.LIST.' + key + '.DESC') | translateHtml | async"></span>
-              </p> -->
-            </div>
-          </div>
-        </div>
-        }
-      </div>
+    <div class="ai-card ci-not bp-not">
+      <ul class="ai-xlist ci-xlist">
+        <li *ngFor="let n of list('BOP_PAGE.NOT.ITEMS')"><svg class="icon-sm" aria-hidden="true"><use href="#i-x" /></svg><span><b>{{ n.B }}</b>{{ ' ' }}<ng-container *ngTemplateOutlet="s; context: { $implicit: n.T }"></ng-container></span></li>
+      </ul>
     </div>
   </div>
+</section>
 
+<!-- 6. Who qualifies -->
+<section class="section bg-cream" id="who-qualifies" aria-labelledby="who-qualifies-h">
+  <div class="hf-container">
+    <div class="section-head">
+      <h2 id="who-qualifies-h">{{ 'BOP_PAGE.QUAL.TITLE' | translate }}</h2>
+      <p class="hf-lead"><ng-container *ngTemplateOutlet="s; context: { $implicit: ('BOP_PAGE.QUAL.LEAD' | translate) }"></ng-container></p>
+    </div>
+    <ng-container *ngTemplateOutlet="checks; context: { $implicit: list('BOP_PAGE.QUAL.ITEMS'), cls: 'bp-qual' }"></ng-container>
+    <p class="ci-note"><svg class="icon-sm" aria-hidden="true"><use href="#i-layers" /></svg><span><ng-container *ngTemplateOutlet="s; context: { $implicit: ('BOP_PAGE.QUAL.NOTE' | translate) }"></ng-container></span></p>
+  </div>
+</section>
 
-  <section class="rates-section py-5">
-    <div class="container container-max-1100 px-4">
-      <h2 class="section-title" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.AGENT_COMPARISON.HEADER.TITLE' | translateHtml | async"></h2>
-      <div class="intro-text">
-        <p [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.AGENT_COMPARISON.HEADER.DESC' | translateHtml | async"></p>
+<!-- 7. Cost -->
+<section class="section bg-white" id="cost" aria-labelledby="cost-h">
+  <div class="hf-container">
+    <div class="section-head"><h2 id="cost-h">{{ 'BOP_PAGE.COST.TITLE' | translate }}</h2></div>
+    <div class="ai-two bp-cost">
+      <div class="ai-prose">
+        <p *ngFor="let p of list('BOP_PAGE.COST.P')"><ng-container *ngTemplateOutlet="s; context: { $implicit: p }"></ng-container></p>
       </div>
-
-      <!-- Table Container -->
-      <div class="rates-table-card p-4 mt-5">
-        <div class="row g-2 text-center text-white fw-bold mb-2">
-          <div class="col-4">
-            <div class="header-pill bg-danger py-2" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.AGENT_COMPARISON.TABLE.COLUMNS.FEATURE' | translateHtml | async"></div>
-          </div>
-          <div class="col-4">
-            <div class="header-pill bg-danger py-2" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.AGENT_COMPARISON.TABLE.COLUMNS.INDEPENDENT' | translateHtml | async"></div>
-          </div>
-          <div class="col-4">
-            <div class="header-pill bg-danger py-2" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.AGENT_COMPARISON.TABLE.COLUMNS.CAPTIVE' | translateHtml | async"></div>
-          </div>
-        </div>
-
-        <!-- Data Rows -->
-        <div class="rates-rows">
-          @for (item of agentComparisonData; track item; let i = $index) {
-          <div class="row g-2 text-center mb-2 align-items-center">
-            <div class="col-4">
-              <div class="data-pill" [class.data-pill-color-2]="i % 2 === 0" [class.data-pill-color-1]="i % 2 !== 0">
-                <span [innerHTML]="('BUSINESS_OWNER_POLICY_INSURANCE.AGENT_COMPARISON.TABLE.LIST.' + item + '.FEATURE') | translateHtml | async"></span>
-              </div>
-            </div>
-            <div class="col-4">
-              <div class="data-pill" [class.data-pill-color-2]="i % 2 === 0" [class.data-pill-color-1]="i % 2 !== 0">
-                <span [innerHTML]="('BUSINESS_OWNER_POLICY_INSURANCE.AGENT_COMPARISON.TABLE.LIST.' + item + '.INDEPENDENT') | translateHtml | async"></span>
-              </div>
-            </div>
-            <div class="col-4">
-              <div class="data-pill" [class.data-pill-color-2]="i % 2 === 0" [class.data-pill-color-1]="i % 2 !== 0">
-                <span [innerHTML]="('BUSINESS_OWNER_POLICY_INSURANCE.AGENT_COMPARISON.TABLE.LIST.' + item + '.CAPTIVE') | translateHtml | async"></span>
-              </div>
-            </div>
-          </div>
-          }
-        </div>
+      <div>
+        <ng-container *ngIf="table('BOP_PAGE.COST.TABLE') as t">
+          <ng-container *ngTemplateOutlet="grid; context: { $implicit: t, hi: 1, showFirst: true, cls: 'bp-vs3 bp-sz' }"></ng-container>
+        </ng-container>
       </div>
     </div>
-  </section>
+    <p class="ai-src"><ng-container *ngFor="let line of list('BOP_PAGE.COST.SRC'); let last = last"><ng-container *ngTemplateOutlet="s; context: { $implicit: line }"></ng-container><br *ngIf="!last" /></ng-container></p>
+    <ng-container *ngTemplateOutlet="ctas"></ng-container>
+  </div>
+</section>
 
-
-
-  <section class="high-risk-section">
-    <div class="container px-4">
-      <h2 class="section-title" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.HIGH_RISK_ZONE.HEADER.TITLE' | translateHtml | async"></h2>
-      <div class="intro-text">
-        <p [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.HIGH_RISK_ZONE.CONTENT.DESC1' | translateHtml | async"></p>
-        <p [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.HIGH_RISK_ZONE.CONTENT.DESC2' | translateHtml | async"></p>
-      </div>
+<!-- 8. Cost by industry -->
+<section class="section bg-cream" id="cost-by-industry" aria-labelledby="cost-by-industry-h">
+  <div class="hf-container">
+    <div class="section-head">
+      <h2 id="cost-by-industry-h">{{ 'BOP_PAGE.IND.TITLE' | translate }}</h2>
+      <p class="hf-lead"><ng-container *ngTemplateOutlet="s; context: { $implicit: ('BOP_PAGE.IND.LEAD' | translate) }"></ng-container></p>
     </div>
-  </section>
+    <ng-container *ngIf="table('BOP_PAGE.IND.TABLE') as t">
+      <ng-container *ngTemplateOutlet="grid; context: { $implicit: t, hi: 1, showFirst: true, cls: 'bp-vs3 bp-ind' }"></ng-container>
+    </ng-container>
+    <p class="ai-src"><ng-container *ngFor="let line of list('BOP_PAGE.IND.SRC'); let last = last"><ng-container *ngTemplateOutlet="s; context: { $implicit: line }"></ng-container><br *ngIf="!last" /></ng-container></p>
+  </div>
+</section>
 
-  <section class="language-section">
-    <div class="container px-4">
-      <h2 class="section-title" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.LANGUAGE_SUPPORT.HEADER.TITLE' | translateHtml | async"></h2>
-      <div class="intro-text">
-        <p [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.LANGUAGE_SUPPORT.CONTENT.DESC1' | translateHtml | async"></p>
-        <p [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.LANGUAGE_SUPPORT.CONTENT.DESC2' | translateHtml | async"></p>
+<!-- 9. How much you need -->
+<section class="section bg-white" id="how-much" aria-labelledby="how-much-h">
+  <div class="hf-container">
+    <div class="section-head"><h2 id="how-much-h">{{ 'BOP_PAGE.NEED.TITLE' | translate }}</h2></div>
+    <ng-container *ngTemplateOutlet="cards; context: { $implicit: list('BOP_PAGE.NEED.ITEMS'), icons: needIcons, cls: 'ai-grid4 bp-four' }"></ng-container>
+    <p class="ci-note"><svg class="icon-sm" aria-hidden="true"><use href="#i-doc" /></svg><span>{{ 'BOP_PAGE.NEED.NOTE' | translate }}</span></p>
+  </div>
+</section>
 
-      </div>
+<!-- 10. Rate factors -->
+<section class="section bg-cream" id="rate-factors" aria-labelledby="rate-factors-h">
+  <div class="hf-container">
+    <div class="section-head"><h2 id="rate-factors-h">{{ 'BOP_PAGE.FACTORS.TITLE' | translate }}</h2></div>
+    <ng-container *ngTemplateOutlet="cards; context: { $implicit: list('BOP_PAGE.FACTORS.ITEMS'), icons: factorIcons, cls: 'ai-grid4' }"></ng-container>
+  </div>
+</section>
+
+<!-- 11. Lower your cost -->
+<section class="section bg-white" id="lower-cost" aria-labelledby="lower-cost-h">
+  <div class="hf-container">
+    <div class="section-head">
+      <h2 id="lower-cost-h">{{ 'BOP_PAGE.LOWER.TITLE' | translate }}</h2>
+      <p class="hf-lead"><ng-container *ngTemplateOutlet="s; context: { $implicit: ('BOP_PAGE.LOWER.LEAD' | translate) }"></ng-container></p>
     </div>
-  </section>
+    <ng-container *ngTemplateOutlet="checks; context: { $implicit: list('BOP_PAGE.LOWER.ITEMS'), cls: 'bp-checks' }"></ng-container>
+  </div>
+</section>
 
-
-  <div class="texan-choose-image">
-    <div class="container py-5 mt-5">
-      <div class="row mb-5 text-center">
-        <div class="col-6">
-          <h3 class="heading" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.ASTATE_DIFFERENTIATORS.HEADER.TITLE' | translateHtml | async"></h3>
-        </div>
-      </div>
-      <div class="gap-m">
-        <!-- card start -->
-        <div class="row mb-2">
-          <div class="col px-4">
-            <div class="feature-card feature-card-height">
-              <div class="icon-wrapper">
-                <img src="/assets/images/carbon_license.png" alt="Car Icon" />
-              </div>
-              <div class="card-content">
-                <h3 class="card-title" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.LICENSED_BROKERS.TITLE' | translateHtml | async"></h3>
-                <p class="card-text" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.LICENSED_BROKERS.DESCRIPTION' | translateHtml | async"></p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col px-4">
-            <div class="feature-card feature-card-height">
-              <div class="icon-wrapper">
-                <img src="/assets/images/Heart.png" alt="Car Icon" />
-              </div>
-              <div class="card-content">
-                <h3 class="card-title" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.HISPANIC_LATINO_FRIENDLY.TITLE' | translateHtml | async"></h3>
-                <p class="card-text" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.HISPANIC_LATINO_FRIENDLY.DESCRIPTION' | translateHtml | async"></p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="row mb-2">
-          <div class="col px-4">
-            <div class="feature-card feature-card-height">
-              <div class="icon-wrapper">
-                <img src="/assets/images/calendar.png" alt="Car Icon" />
-              </div>
-              <div class="card-content">
-                <h3 class="card-title" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.YEARS_SERVING.TITLE' | translateHtml | async"></h3>
-                <p class="card-text" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.YEARS_SERVING.DESCRIPTION' | translateHtml | async"></p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col px-4">
-            <div class="feature-card feature-card-height">
-              <div class="icon-wrapper">
-                <img src="/assets/images/price.png" alt="Car Icon" />
-              </div>
-              <div class="card-content">
-                <h3 class="card-title" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.CUSTOM_COVERAGE.TITLE' | translateHtml | async"></h3>
-                <p class="card-text" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.CUSTOM_COVERAGE.DESCRIPTION' | translateHtml | async"></p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="row mb-2">
-          <div class="col px-4">
-            <div class="feature-card feature-card-height">
-              <div class="icon-wrapper">
-                <img src="/assets/images/wifi.png" alt="Car Icon" />
-              </div>
-              <div class="card-content">
-                <h3 class="card-title" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.ONLINE_LOCAL.TITLE' | translateHtml | async"></h3>
-                <p class="card-text" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.ONLINE_LOCAL.DESCRIPTION' | translateHtml | async"></p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col px-4">
-            <div class="feature-card feature-card-height">
-              <div class="icon-wrapper">
-                <img src="/assets/images/agents.png" alt="Car Icon" />
-              </div>
-              <div class="card-content">
-                <h3 class="card-title" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.MULTILINGUAL_AGENTS.TITLE' | translateHtml | async"></h3>
-                <p class="card-text" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.MULTILINGUAL_AGENTS.DESCRIPTION' | translateHtml | async"></p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- card end -->
-      </div>
+<!-- 12. Independent vs captive -->
+<section class="section bg-cream" id="independent" aria-labelledby="independent-h">
+  <div class="hf-container">
+    <div class="section-head">
+      <h2 id="independent-h">{{ 'BOP_PAGE.INDEP.TITLE' | translate }}</h2>
+      <p class="hf-lead"><ng-container *ngTemplateOutlet="s; context: { $implicit: ('BOP_PAGE.INDEP.LEAD' | translate) }"></ng-container></p>
+    </div>
+    <div class="compare">
+      <table>
+        <caption class="sr-only">{{ 'BOP_PAGE.INDEP.CAPTION' | translate }}</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">{{ 'BOP_PAGE.INDEP.TOPIC' | translate }}</span></th>
+            <th scope="col" class="us">{{ 'BOP_PAGE.INDEP.US' | translate }}</th>
+            <th scope="col" class="them">{{ 'BOP_PAGE.INDEP.THEM' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of list('BOP_PAGE.INDEP.ROWS')">
+            <th scope="row">{{ r.L }}</th>
+            <td class="us"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg></span>{{ r.US }}</td>
+            <td class="them"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-minus" /></svg></span>{{ r.THEM }}</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
+</section>
 
-  <section class="insurance-steps py-5">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-md-6 mb-4 mb-md-0">
-          <div class="image-container rounded-4 overflow-hidden position-relative">
-            <img src="/assets/images/commercial-insurance/commercial-step-banner.png" alt="Texas Flag"
-              class="img-fluid w-100">
-            <div class="red-overlay"></div>
-          </div>
-        </div>
-
-        <div class="col-md-6 ps-md-5">
-          <h2 class="section-title mb-5" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.INSURANCE_STEPS.HEADER.TITLE' | translateHtml | async"></h2>
-
-          <div class="timeline">
-            <div class="timeline-item">
-              <div class="dot"></div>
-              <div class="content">
-                <h3 [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.INSURANCE_STEPS.STEPS.REACH_OUT.TITLE' | translateHtml | async"></h3>
-                <p [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.INSURANCE_STEPS.STEPS.REACH_OUT.DESCRIPTION' | translateHtml | async"></p>
-              </div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="dot"></div>
-              <div class="content">
-                <h3 [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.INSURANCE_STEPS.STEPS.GET_ADVICE.TITLE' | translateHtml | async"></h3>
-                <p [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.INSURANCE_STEPS.STEPS.GET_ADVICE.DESCRIPTION' | translateHtml | async"></p>
-              </div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="dot"></div>
-              <div class="content">
-                <h3 [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.INSURANCE_STEPS.STEPS.PICK_PLAN.TITLE' | translateHtml | async"></h3>
-                <p [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.INSURANCE_STEPS.STEPS.PICK_PLAN.DESCRIPTION' | translateHtml | async"></p>
-              </div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="dot"></div>
-              <div class="content">
-                <h3 [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.INSURANCE_STEPS.STEPS.WE_GOT_YOU.TITLE' | translateHtml | async"></h3>
-                <p [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.INSURANCE_STEPS.STEPS.WE_GOT_YOU.DESCRIPTION' | translateHtml | async"></p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+<!-- 13. Other-language band -->
+<section class="es" [attr.lang]="'BOP_PAGE.LANG_BAND.LANG' | translate" aria-labelledby="lang-band-title">
+  <div class="hf-container">
+    <span class="eic" aria-hidden="true"><svg class="icon"><use href="#i-chat" /></svg></span>
+    <div>
+      <h2 id="lang-band-title">{{ 'BOP_PAGE.LANG_BAND.TITLE' | translate }}</h2>
+      <p><ng-container *ngTemplateOutlet="s; context: { $implicit: ('BOP_PAGE.LANG_BAND.TEXT' | translate) }"></ng-container></p>
+      <p class="ci-also" [attr.lang]="'BOP_PAGE.LANG_BAND.ALSO_LANG' | translate">{{ 'BOP_PAGE.LANG_BAND.ALSO' | translate }}</p>
     </div>
-  </section>
-
-
-  <section class="switch-steps-section">
-    <div class="container px-4">
-      <h2 class="section-title" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.SWITCH_STEPS.HEADER.TITLE' | translateHtml | async"></h2>
-
-      <div class="switch-steps-grid">
-        @for (step of switchSteps; track step) {
-        <div class="switch-card-wrapper">
-          <div class="switch-card">
-            <h3 class="switch-step-title"><span [innerHTML]="('BUSINESS_OWNER_POLICY_INSURANCE.SWITCH_STEPS.STEPS.' + step + '.TITLE') | translateHtml | async"></span></h3>
-            <p><span [innerHTML]="('BUSINESS_OWNER_POLICY_INSURANCE.SWITCH_STEPS.STEPS.' + step + '.DESCRIPTION') | translateHtml | async"></span></p>
-          </div>
-        </div>
-        }
-      </div>
-    </div>
-  </section>
-
-
-
-  <div class="getCoverd">
-    <div class="container">
-      <div class="topSub">
-        <div class="topSub2">
-          <div class="h1" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.FREE_QUOTE.HEADER' | translateHtml | async"></div>
-          <p class="para" [innerHTML]="'BUSINESS_OWNER_POLICY_INSURANCE.FREE_QUOTE.DESCRIPTION' | translateHtml | async"></p>
-          <div class="selectable mt-4">
-            @for (item of chips.slice(0, 3); track item.name) {
-            <div class="chip" [appChipNav]="item.name" *ngIf="item.name">
-              <i class="{{ item?.icon }}"></i>
-              <span><span [innerHTML]="item.name | translateHtml | async"></span></span>
-            </div>
-            }
-          </div>
-          <div class="selectable mt-2">
-            @for (item of chips.slice(3, 6); track item.name) {
-            <div class="chip" [appChipNav]="item.name" *ngIf="item.name">
-              <i class="{{ item?.icon }}"></i>
-              <span><span [innerHTML]="item.name | translateHtml | async"></span></span>
-            </div>
-            }
-          </div>
-
-          <div class="inps">
-            <input type="text" [placeholder]="'BUSINESS_OWNER_POLICY_INSURANCE.BANNER.FORM.FULL_NAME' | translate"
-              class="form-control" />
-
-            <input type="tel" appPhoneFormat [placeholder]="'BUSINESS_OWNER_POLICY_INSURANCE.BANNER.FORM.PHONE' | translate"
-              class="form-control" />
-          </div>
-
-
-
-          <button class="btn" type="button" appBannerQuoteSubmit>
-            {{ 'BUSINESS_OWNER_POLICY_INSURANCE.BANNER.FORM.BUTTON' | translate }}
-          </button>
-        </div>
-      </div>
+    <div class="btns">
+      <a class="hf-btn btn-white" [href]="currentLang === 'en' ? '/es/seguros-comerciales/politica-para-propietarios-de-negocios-bop/' : '/commercial-insurance/business-owners-policy-bop/'"
+        [attr.hreflang]="currentLang === 'en' ? 'es' : 'en'" [attr.lang]="currentLang === 'en' ? 'es' : 'en'"
+        (click)="switchLanguage(currentLang === 'en' ? 'es' : 'en', $event)">{{ 'BOP_PAGE.LANG_BAND.SWITCH' | translate }}
+        <svg class="icon-sm" aria-hidden="true"><use href="#i-arrow" /></svg></a>
     </div>
   </div>
+</section>
 
+<!-- 14. Why A-State -->
+<section class="section bg-white" id="why-astate" aria-labelledby="why-astate-h">
+  <div class="hf-container">
+    <div class="section-head"><h2 id="why-astate-h">{{ 'BOP_PAGE.WHY.TITLE' | translate }}</h2></div>
+    <ng-container *ngTemplateOutlet="cards; context: { $implicit: list('BOP_PAGE.WHY.ITEMS'), icons: whyIcons, cls: 'ai-grid4 ci-why' }"></ng-container>
+  </div>
+</section>
 
+<!-- 15. 4 steps -->
+<section class="section bg-cream" id="steps" aria-labelledby="steps-h">
+  <div class="hf-container">
+    <div class="section-head"><h2 id="steps-h">{{ 'BOP_PAGE.STEPS.TITLE' | translate }}</h2></div>
+    <ol class="ai-steps">
+      <li *ngFor="let st of list('BOP_PAGE.STEPS.ITEMS'); let i = index">
+        <span class="n" aria-hidden="true">{{ i + 1 }}</span>
+        <div><h3>{{ st.TITLE }}</h3><p>{{ st.TEXT }}</p></div>
+      </li>
+    </ol>
+    <ng-container *ngTemplateOutlet="ctas"></ng-container>
+  </div>
+</section>
 
-  <!-- footuper -->
-  <app-foot-upper></app-foot-upper>
-  <!--  -->
+<!-- 16. Switching -->
+<section class="section bg-white" id="switch" aria-labelledby="switch-h">
+  <div class="hf-container">
+    <div class="section-head"><h2 id="switch-h">{{ 'BOP_PAGE.SWITCH.TITLE' | translate }}</h2></div>
+    <ol class="ai-grid3 ai-switch">
+      <li class="ai-card" *ngFor="let q of list('BOP_PAGE.SWITCH.ITEMS'); let i = index">
+        <span class="n" aria-hidden="true">{{ i + 1 }}</span>
+        <h3>{{ q.Q }}</h3>
+        <p>{{ q.A }}</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 17. FAQs -->
+<section class="section bg-cream" id="faqs" aria-labelledby="faq-h">
+  <div class="hf-container faq faq-wrap">
+    <h2 id="faq-h">{{ 'BOP_PAGE.FAQ.TITLE' | translate }}</h2>
+    <details *ngFor="let item of list('BOP_PAGE.FAQ.ITEMS'); let i = index" [open]="faqOpen === i" (toggle)="onFaqToggle(i, $event)">
+      <summary><h3>{{ item.Q }}</h3><span class="pm" aria-hidden="true"><svg class="icon-sm"><use href="#i-plus" /></svg></span></summary>
+      <div class="ans"><p><ng-container *ngTemplateOutlet="s; context: { $implicit: item.A }"></ng-container></p></div>
+    </details>
+  </div>
+</section>
+
+<!-- 18. Final CTA (white: the FAQ above is grey) -->
+<section class="section final ci-final" id="final-cta" aria-labelledby="final-title">
+  <div class="hf-container final-grid">
+    <div class="intro">
+      <h2 id="final-title">{{ 'BOP_PAGE.FINAL.TITLE' | translate }}</h2>
+      <p><ng-container *ngTemplateOutlet="s; context: { $implicit: ('BOP_PAGE.FINAL.TEXT' | translate) }"></ng-container></p>
+    </div>
+    <div class="quote-card ci-quote">
+      <app-quote-form formId="final" variant="final" ns="BOP_PAGE.FORM" [products]="products"></app-quote-form>
+    </div>
+  </div>
+</section>
+
+<!-- Sticky mobile bar -->
+<div class="sticky-cta" [class.show]="showSticky" [attr.aria-hidden]="!showSticky">
+  <a class="hf-btn btn-primary" href="#quote" [tabIndex]="showSticky ? 0 : -1" (click)="goToQuote($event)">{{ 'HOME_PAGE.STICKY.QUOTE' | translate }}</a>
+  <a class="hf-btn btn-outline ic" href="tel:+17133577771" [tabIndex]="showSticky ? 0 : -1" [attr.aria-label]="'HOME_PAGE.STICKY.CALL' | translate"><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg></a>
+  <a class="hf-btn btn-outline ic" href="sms:+17133577771" [tabIndex]="showSticky ? 0 : -1" [attr.aria-label]="'HOME_PAGE.STICKY.TEXT' | translate"><svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg></a>
+  <a class="hf-btn btn-outline ic" href="https://wa.me/13464367283" target="_blank" rel="noopener" [tabIndex]="showSticky ? 0 : -1" [attr.aria-label]="'HOME_PAGE.STICKY.WHATSAPP' | translate"><svg class="icon" aria-hidden="true"><use href="#i-wa" /></svg></a>
 </div>

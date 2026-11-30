@@ -1,0 +1,62 @@
+// Shared styles of the auto sub-pages (Car, Motorcycle): auto page styles plus limits card, yes/no marks, Mexico card.
+@use 'auto-page';
+
+
+
+// Phones: breadcrumb collapses to a "‹ Auto Insurance" back link
+@media (max-width:639px){
+  .crumbs li{display:none}
+  .crumbs li:nth-last-child(2){display:flex}
+  .crumbs li:nth-last-child(2)::before{content:"‹";color:var(--red-700);font-size:20px;font-weight:700;margin-right:-2px}
+}
+// Long vehicle-type tile labels
+.ci-quote ::ng-deep .tile label{line-height:1.25;text-align:center}
+
+.ci-limits{gap:14px}
+.ci-limits-h{display:flex;gap:12px;align-items:center;font-weight:700;font-size:17px;line-height:1.45;margin:0}
+.ci-limits-h .ai-ic{margin:0}
+.ci-limits ul{display:grid;gap:10px}
+.ci-limits li{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:var(--r-md);background:var(--bg-cream);border-left:4px solid var(--red-600)}
+.bg-white .ai-card.ci-limits{background:var(--white);border:1px solid var(--stone-200)}
+.ci-limits li b{font-size:24px;line-height:1.15;font-weight:800;color:var(--stone-700)}
+.ci-limits li span{font-size:15px;color:var(--stone-700)}
+
+.ci-narrow{max-width:960px}
+.ci-yn{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.ci-yn .icon-sm{width:20px;height:20px;padding:3px;border-radius:50%;flex:none}
+.ci-yn.yes .icon-sm{background:var(--red-600);color:var(--gold)}
+.ci-yn.no .icon-sm{background:var(--stone-200);color:var(--stone-700)}
+.ci-note{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15.5px;line-height:1.6}
+.ci-note .icon-sm{flex:none;margin-top:3px;color:var(--red-600)}
+
+.ci-kicker{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--red-700);margin:0}
+.ci-mex{border:1.5px solid var(--red-600)!important}
+.ci-mex h4 a{color:var(--stone-700);text-decoration:underline;text-decoration-color:var(--red-600);text-underline-offset:3px}
+.ci-mex h4 a:hover{color:var(--red-700)}
+.ci-not{margin-top:24px}
+
+// Vehicle types: red cards with the icon on top, not links
+.ci-veh{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.ci-veh h3{padding-right:0}
+.ci-veh p{font-size:15.5px;line-height:1.55}
+
+.ci-tell{display:flex;flex-direction:column;gap:14px;align-items:flex-start;margin-top:24px}
+.ci-tell p{font-size:17px;font-weight:600;line-height:1.55;max-width:60ch}
+.ci-more{display:flex;gap:10px;align-items:flex-start;margin-top:20px;font-size:16px;font-weight:600}
+.ci-more .icon-sm{flex:none;margin-top:4px;color:var(--red-600)}
+.ci-more a{color:var(--red-700);text-decoration:underline;text-underline-offset:3px}
+.ci-also{margin-top:10px;font-weight:700}
+
+.ci-final{background:var(--white)}
+
+@media (min-width:768px){
+  .ci-xlist{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+  .ci-tell{flex-direction:row;align-items:center;justify-content:space-between}
+  .ci-tell .hf-btn{flex:none}
+}
+// Why A-State has 7 cards: the odd one spans so no row ends half empty
+@media (min-width:768px) and (max-width:1023px){.ci-why > li:last-child{grid-column:span 2}}
+@media (min-width:1024px){
+  .ci-vehicles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ci-why > li:nth-child(5){grid-column:span 2}
+}

@@ -1,6 +1,6 @@
-import { Language } from '../../../services/language';
-import { Component, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { Component } from '@angular/core';
+import { EPLI_PRODUCTS } from '../../../components/quote-form/quote-form';
+import { AutoContentPage } from '../../auto-insurance/auto-content-page';
 
 @Component({
   selector: 'app-employment-practices-liability-insurance',
@@ -8,133 +8,23 @@ import { TranslateService } from '@ngx-translate/core';
   templateUrl: './employment-practices-liability-insurance.html',
   styleUrl: './employment-practices-liability-insurance.scss',
 })
-export class EmploymentPracticesLiabilityInsurance {
+export class EmploymentPracticesLiabilityInsurance extends AutoContentPage {
+  protected readonly ns = 'EPLI_PAGE';
+  protected readonly pageRoute = 'employmentPracticesLiabilityInsurance';
+  protected readonly crumbRoutes = ['home', 'commercialInsurance', 'employmentPracticesLiabilityInsurance'];
+  protected readonly serviceType = 'Employment practices liability insurance';
+  protected readonly schemaId = 'epli-structured-data';
+  readonly otpIds = ['what-is', 'required', 'vs-general-liability', 'small-business', 'coverage', 'not-covered', 'cost',
+    'how-much', 'rate-factors', 'lower-cost', 'restaurants', 'independent', 'why-astate', 'steps', 'switch', 'faqs'];
 
-
-  constructor(public languageService: Language, private translate: TranslateService) { }
-
-
-  chunkArray(array: any[], size: number) {
-    const result = [];
-    for (let i = 0; i < array.length; i += size) {
-      result.push(array.slice(i, i + size));
-    }
-    return result;
-  }
-  chips = [
-    { name: 'EMPLOYMENT_PRACTICES_LIABILITY_INSURANCE.BANNER.CHIPS.WRONGFUL_TERMINATION', icon: 'fas fa-car' },
-    { name: 'EMPLOYMENT_PRACTICES_LIABILITY_INSURANCE.BANNER.CHIPS.SEXUAL_HARASSMENT', icon: 'fas fa-house' },
-    { name: 'EMPLOYMENT_PRACTICES_LIABILITY_INSURANCE.BANNER.CHIPS.DISCRIMINATION', icon: 'fas fa-building' },
-    { name: 'EMPLOYMENT_PRACTICES_LIABILITY_INSURANCE.BANNER.CHIPS.RETALIATION', icon: 'fas fa-heart' },
-    { name: 'EMPLOYMENT_PRACTICES_LIABILITY_INSURANCE.BANNER.CHIPS.FAILURE_TO_PROMOTE', icon: 'fas fa-notes-medical' },
-    { name: 'EMPLOYMENT_PRACTICES_LIABILITY_INSURANCE.BANNER.CHIPS.OTHER', icon: 'fas fa-file-contract' },
-  ];
-
-  impactFactorsKeys = [
-    "EMPLOYEES",
-    "INDUSTRY_TYPE",
-    "CLAIMS_HISTORY",
-    "TURNOVER_RATE",
-    "HR_POLICIES",
-    "TRAINING",
-    "EMPLOYEE_HANDBOOK",
-    "DEDUCTIBLE",
-    "COVERAGE_LIMIT",
-    "LOCATION",
-    "COMPLIANCE",
-    "HIRING_PRACTICES"
-  ];
-
-  discountKeys = [
-    'ANTI_HARASSMENT_POLICY',
-    'EMPLOYEE_TRAINING',
-    'EMPLOYEE_HANDBOOK',
-    'COMPLAINT_PROCESS',
-    'TURNOVER_REDUCTION',
-    'BUNDLING',
-    'HIGHER_DEDUCTIBLE',
-    'INDEPENDENT_AGENT',
-    'CLAIMS_HISTORY',
-    'HR_SERVICES_PEO'
-  ];
-
-
-  notCoveredKeys = [
-    'WAGE_HOUR',
-    'BODILY_INJURY_PROPERTY_DAMAGE',
-    'WORKERS_COMP',
-    'ERISA',
-    'CRIMINAL_ACTS',
-    'PRIOR_KNOWN_CLAIMS',
-    'WARN_ACT',
-    'UNEMPLOYMENT',
-    'LABOR_RELATIONS',
-    'CONTRACTUAL_LIABILITY'
-  ];
-
-
-  agentComparisonData = [
-    'CARRIERS',
-    'QUOTE_COMPARISON',
-    'COVERAGE_OPTIONS',
-    'PRICING',
-    'CONFLICT_OF_INTEREST',
-    'HARD_TO_PLACE',
-    'CUSTOMIZATION',
-    'CLAIMS_ADVOCACY',
-    'RENEWALS',
-    'SWITCHING'
-  ];
-
-
-
-  bopVsGlComparisonData = [
-    'WHAT_IT_COVERS',
-    'WHO_IT_PROTECTS',
-    'CLAIM_EXAMPLES',
-    'DEFENSE_COSTS',
-    'REQUIRED_BY_LAW',
-    'HR_DISPUTES',
-    'PHYSICAL_INJURY',
-    'WHO_NEEDS_IT'
-  ];
-
-
-
-
-  industryCoverageKeys = [
-    'CONSTRUCTION_TRADES',
-    'TRANSPORTATION_LOGISTICS',
-    'FOOD_HOSPITALITY',
-    'HEALTHCARE_MEDICAL',
-    'PROFESSIONAL_SERVICES',
-    'RETAIL_ECOMMERCE',
-    'AUTOMOTIVE_VEHICLE',
-    'REAL_ESTATE_PROPERTY',
-    'PERSONAL_CARE_BEAUTY',
-    'EDUCATION_CHILDCARE',
-    'ENTERTAINMENT_EVENTS',
-    'FITNESS_WELLNESS',
-    'LANDSCAPING_AGRICULTURE',
-    'CLEANING_MAINTENANCE',
-    'TECHNOLOGY_MEDIA',
-    'NONPROFIT_SOCIAL'
-  ];
-
-
-  switchSteps = [
-    'STEP_1',
-    'STEP_2',
-    'STEP_3',
-  ];
-
-  faqList = [
-    'FAQ1',
-    'FAQ2',
-  ];
-
-
-  getRoute(page: string) {
-    return this.languageService.getRoute(page);
-  }
+  readonly products = EPLI_PRODUCTS;
+  readonly smallIcons = ['i-alert', 'i-scale', 'i-users'];
+  readonly claimIcons = ['i-doc', 'i-scale', 'i-alert', 'i-gavel', 'i-user', 'i-chart', 'i-chat'];
+  readonly legalIcons = ['i-gavel', 'i-scale'];
+  readonly someIcons = ['i-users', 'i-clock'];
+  readonly needIcons = ['i-users', 'i-clock', 'i-gavel', 'i-dollar', 'i-user'];
+  readonly factorIcons = ['i-users', 'i-building', 'i-route', 'i-chart', 'i-doc', 'i-trophy', 'i-shield', 'i-layers',
+    'i-pin'];
+  readonly restIcons = ['i-alert', 'i-cal', 'i-dollar', 'i-user'];
+  readonly whyIcons = ['i-layers', 'i-shield', 'i-chat', 'i-user', 'i-users', 'i-cal', 'i-pin', 'i-star'];
 }

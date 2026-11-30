@@ -1,520 +1,360 @@
-<div class="homeMain">
-    <div class="topBanner">
-        <div class="container">
-            <div class="topSub">
-                <div class="topSub2">
-                    <h1 class="h1">
-                        <span [innerHTML]="'BOAT_INSURANCE.BANNER.TITLE_LINE1' | translateHtml | async"></span> <br />
-                        <span [innerHTML]="'BOAT_INSURANCE.BANNER.TITLE_LINE2' | translateHtml | async"></span> <span class="heading-span" [innerHTML]="'BOAT_INSURANCE.BANNER.TITLE_LINE3' | translateHtml | async"></span>
-                    </h1>
-                    <!-- 
-          <div class="selectable">
-            
-            @for (item of chips; track item.name) {
-            <div class="chip" [appChipNav]="item.name" *ngIf="item.name">
-              <i class="{{ item.icon }}"></i>
-              <span><span [innerHTML]="item.name | translateHtml | async"></span></span>
-            </div>
-            }
-          </div> -->
+<!-- Icon sprite (phone, check, chev, arrow, globe, chat, shield, cal, x, mail and wa come from the header sprite) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-fish" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c3-4 7-6 11-6 4 0 7 3 8 6-1 3-4 6-8 6-4 0-8-2-11-6z"/><path d="M2 12l-0 0M5 9l-3-3v12l3-3"/><circle cx="16" cy="11" r="1"/></symbol>
+    <symbol id="i-pontoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18M5 14V9h12v5M8 9V6h6v3"/><path d="M2 17h20M3 20c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1"/></symbol>
+    <symbol id="i-boat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18l-3 5H6zM12 3v11M12 4l6 8h-6"/><path d="M2 21c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/></symbol>
+    <symbol id="i-jetski" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h15l3-4h-6l-2-3H9l-1 3H4z"/><path d="M2 19c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/></symbol>
+    <symbol id="i-sail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v15M12 3l7 12h-7M12 6L6 15h6"/><path d="M3 18h18l-2 3H5z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></symbol>
+    <symbol id="i-id" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16c.5-1.5 1.7-2 3-2s2.5.5 3 2M14 10h5M14 14h4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+    <symbol id="i-dollar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6.5C16 5 14.3 4.5 12 4.5c-2.8 0-4.5 1.3-4.5 3.3 0 4.5 9.5 2.4 9.5 7 0 2-1.9 3.7-5 3.7-2.4 0-4.2-.8-5-2.5"/></symbol>
+    <symbol id="i-storm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16a4.5 4.5 0 1 1 .9-8.9A5.5 5.5 0 0 1 18.5 9 3.5 3.5 0 0 1 18 16"/><path d="M12.5 13l-2 4h3l-2 4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-9a4.5 4.5 0 0 1 8-4l1 1.2 1-1.2a4.5 4.5 0 0 1 8 4c-2 4.6-9 9-9 9z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L13 18a2.1 2.1 0 0 1-3-3l6.7-6.7a4 4 0 0 0-2-2z"/><path d="M5 21l5-5"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></symbol>
+    <symbol id="i-trailer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h14v8H3zM17 13h5"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="currentColor"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19a9 9 0 1 1 14.2 0"/><path d="M12 14l4-5"/><circle cx="12" cy="14" r="1.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M2 13c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M2 18c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  </defs>
+</svg>
 
-                    <div class="selectable mt-4">
-                        @for (item of chips.slice(0, 3); track item.name) {
-                        <div class="chip" [appChipNav]="item.name" *ngIf="item.name">
-                            <i class="{{ item?.icon }}"></i>
-                            <span><span [innerHTML]="item.name | translateHtml | async"></span></span>
-                        </div>
-                        }
-                    </div>
-                    <div class="selectable mt-2">
-                        @for (item of chips.slice(3, 6); track item.name) {
-                        <div class="chip" [appChipNav]="item.name" *ngIf="item.name">
-                            <i class="{{ item?.icon }}"></i>
-                            <span><span [innerHTML]="item.name | translateHtml | async"></span></span>
-                        </div>
-                        }
-                    </div>
+<!-- Translated text with inline markup (see AutoContentPage.segs). Kept on one line so no spaces creep in. -->
+<ng-template #s let-v><ng-container *ngFor="let x of segs(v)"><strong *ngIf="x.b">{{ x.t }}</strong><span *ngIf="x.hl" class="hl">{{ x.t }}</span><a *ngIf="x.r" [routerLink]="route(x.r)" [fragment]="x.f">{{ x.t }}</a><a *ngIf="x.a" [href]="'#' + x.a" (click)="goToSection(x.a, $event)">{{ x.t }}</a><a *ngIf="x.h && x.h.startsWith('http')" [href]="x.h" target="_blank" [attr.rel]="x.nf ? 'nofollow noopener' : 'noopener'">{{ x.t }}</a><a *ngIf="x.h && !x.h.startsWith('http')" [href]="x.h">{{ x.t }}</a><ng-container *ngIf="!x.b && !x.hl && !x.r && !x.h && !x.a">{{ x.t }}</ng-container></ng-container></ng-template>
 
-                    <div class="inps">
-                        <input type="text" [placeholder]="'BOAT_INSURANCE.BANNER.FORM.FULL_NAME' | translate"
-                            class="form-control" />
+<!-- Card list: icon, title (h3 or h4) and text that may hold links -->
+<ng-template #cards let-items let-icons="icons" let-cls="cls" let-h4="h4">
+  <ul [ngClass]="cls">
+    <li class="ai-card" *ngFor="let c of items; let i = index">
+      <span class="ai-ic" aria-hidden="true"><svg class="icon"><use [attr.href]="'#' + icons[i]" /></svg></span>
+      <h4 *ngIf="h4; else h3">{{ c.TITLE }}</h4>
+      <ng-template #h3><h3>{{ c.TITLE }}</h3></ng-template>
+      <p><ng-container *ngTemplateOutlet="s; context: { $implicit: c.TEXT }"></ng-container></p>
+    </li>
+  </ul>
+</ng-template>
 
-                        <input type="tel" appPhoneFormat [placeholder]="'BOAT_INSURANCE.BANNER.FORM.PHONE' | translate"
-                            class="form-control" />
-                    </div>
+<!-- Check list ({B, T} items) -->
+<ng-template #checks let-items let-cls="cls">
+  <ul class="ai-checks" [ngClass]="cls">
+    <li *ngFor="let d of items">
+      <svg class="icon-sm" aria-hidden="true"><use href="#i-check" /></svg>
+      <span><b>{{ d.B }}</b>{{ ' ' }}<ng-container *ngTemplateOutlet="s; context: { $implicit: d.T }"></ng-container></span>
+    </li>
+  </ul>
+</ng-template>
 
+<ng-template #ctas>
+  <div class="ai-cta-row">
+    <a class="hf-btn btn-primary" href="#quote" (click)="goToQuote($event)">{{ 'BOAT_PAGE.RISK.CTA' | translate }} <svg class="icon-sm" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+    <a class="hf-btn btn-outline" href="tel:+17133577771"><svg class="icon-sm" aria-hidden="true"><use href="#i-phone" /></svg>{{ 'BOAT_PAGE.RISK.CALL' | translate }}</a>
+  </div>
+</ng-template>
 
-
-                    <button class="btn" type="button" appBannerQuoteSubmit>
-                        {{ 'BOAT_INSURANCE.BANNER.FORM.BUTTON' | translate }}
-                    </button>
-                </div>
-            </div>
-        </div>
+<!-- Hero -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hf-container crumbs-row">
+    <nav class="crumbs" [attr.aria-label]="'BOAT_PAGE.BREADCRUMB.ARIA' | translate">
+      <ol>
+        <li *ngFor="let c of crumbs; let last = last">
+          <a *ngIf="!last; else cur" [routerLink]="route(c.route)">{{ c.label }}</a>
+          <ng-template #cur><span aria-current="page">{{ c.label }}</span></ng-template>
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="hf-container hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title"><ng-container *ngTemplateOutlet="s; context: { $implicit: ('BOAT_PAGE.HERO.TITLE' | translate) }"></ng-container></h1>
     </div>
-
-    <div class="container my-5">
-        <h2 class="section-title mb-4" [innerHTML]="'BOAT_INSURANCE.WHY_DO_YOU_NEED.TITLE' | translateHtml | async"></h2>
-        <p class="section-description mb-4" [innerHTML]="'BOAT_INSURANCE.WHY_DO_YOU_NEED.DESC1' | translateHtml | async"></p>
-
-        <p class="section-sub-title mb-4" [innerHTML]="'BOAT_INSURANCE.WHY_DO_YOU_NEED.SUB_TITLE' | translateHtml | async"></p>
-
-        <div class="insurance-list">
-            <div class="insurance-item"
-                *ngFor="let item of 'BOAT_INSURANCE.WHY_DO_YOU_NEED.LIST' | translate; let i = index">
-
-                <div class="number">0{{ i + 1 }}</div>
-
-                <div class="content">
-                    <h3 class="need-title">{{ item.TITLE }}</h3>
-                    <p>{{ item.TEXT }}</p>
-                </div>
-
-            </div>
-        </div>
+    <div class="quote-card ci-quote" id="quote">
+      <app-quote-form formId="hero" ns="BOAT_PAGE.FORM" [products]="products"></app-quote-form>
     </div>
+    <div class="hero-sub">
+      <p class="hf-lead">{{ 'BOAT_PAGE.HERO.LEAD' | translate }}</p>
+    </div>
+  </div>
+</section>
 
+<!-- On this page: collapsed box on phones, sticky bar from 768px -->
+<details class="otp" id="on-this-page" [open]="otpOpen" (toggle)="onOtpToggle($event)">
+  <summary>{{ 'BOAT_PAGE.OTP.LABEL' | translate }} <svg class="icon-sm" aria-hidden="true"><use href="#i-chev" /></svg></summary>
+  <nav [attr.aria-label]="'BOAT_PAGE.OTP.LABEL' | translate">
+    <ol>
+      <li *ngFor="let label of list('BOAT_PAGE.OTP.ITEMS'); let i = index">
+        <a [href]="'#' + otpIds[i]" [attr.aria-current]="activeSection === otpIds[i] ? 'true' : null"
+          (click)="goToSection(otpIds[i], $event)">{{ label }}</a>
+      </li>
+    </ol>
+  </nav>
+</details>
 
-    <section class="insurance-laws-section py-5">
-        <div class="container-max-800">
-
-            <h2 class="main-title" [innerHTML]="'BOAT_INSURANCE.LAWS.TITLE' | translateHtml | async"></h2>
-
-            <p class="intro-text">
-                <span [innerHtml]="'BOAT_INSURANCE.LAWS.INTRO1' | translate"></span>
-
-                <br>
-                <br>
-                <span [innerHTML]="'BOAT_INSURANCE.LAWS.INTRO2' | translateHtml | async"></span>
-
-                <br>
-                <br>
-
-                <span [innerHTML]="'BOAT_INSURANCE.LAWS.INTRO3' | translateHtml | async"></span>
-
-            </p>
-
-        </div>
-    </section>
-
-
-    <section class="insurance-section py-5 bg-white">
-        <div class="container">
-            <!-- Header -->
-            <div class="header-content mb-5">
-                <h2 class="coverages-title text-danger fw-bold" [innerHTML]="'BOAT_INSURANCE.COVERAGES.HEADER.TITLE' | translateHtml | async"></h2>
-                <p class="small text-muted" [innerHTML]="'BOAT_INSURANCE.COVERAGES.HEADER.DESC' | translateHtml | async"></p>
-            </div>
-
-            <div class="row g-4 mb-5">
-                @for (item of ('BOAT_INSURANCE.COVERAGES.STANDARD.LIST' | translate); track item.TITLE) {
-                <div class="col-md-4">
-                    <div class="insurance-card">
-                        <div class="card-icon"><i [class]="item.ICON"></i></div>
-                        <div class="card-body">
-                            <h3 class="coverage-title">{{ item.TITLE }}</h3>
-                            <p>{{ item.DESC }}</p>
-                        </div>
-                    </div>
-                </div>
-                }
-            </div>
-        </div>
-    </section>
-
-         <section class="factors-impact-section bg-white">
-    <div class="container px-4">
-      <h2 class="section-title" [innerHTML]="'BOAT_INSURANCE.NOT_COVERED.HEADER.TITLE' | translateHtml | async"></h2>
-      <p class="intro-text" [innerHTML]="'BOAT_INSURANCE.NOT_COVERED.HEADER.DESC' | translateHtml | async"></p>
-
-      <div class="row mt-5">
-        @for (key of notCoveredKeys; track key) {
-        <div class="col-lg-6">
-          <div class="factor-item">
-            <div class="icon-wrapper">
-              <i [class]="'BOAT_INSURANCE.NOT_COVERED.LIST.' + key + '.ICON' | translate"></i>
-            </div>
-            <div class="factor-content">
-              <h3 class="factor-title"><span [innerHTML]="('BOAT_INSURANCE.NOT_COVERED.LIST.' + key + '.TITLE') | translateHtml | async"></span></h3>
-              <p><span [innerHTML]="('BOAT_INSURANCE.NOT_COVERED.LIST.' + key + '.DESC') | translateHtml | async"></span></p>
-            </div>
-          </div>
-        </div>
-        }
+<!-- 1. What is it -->
+<section class="section bg-white" id="what-is" aria-labelledby="what-is-h">
+  <div class="hf-container">
+    <div class="section-head"><h2 id="what-is-h">{{ 'BOAT_PAGE.WHAT.TITLE' | translate }}</h2></div>
+    <div class="ai-two">
+      <div class="ai-prose">
+        <p *ngFor="let p of list('BOAT_PAGE.WHAT.P')"><ng-container *ngTemplateOutlet="s; context: { $implicit: p }"></ng-container></p>
+      </div>
+      <div class="ai-card bt-need">
+        <p class="ci-limits-h"><span class="ai-ic" aria-hidden="true"><svg class="icon"><use href="#i-scale" /></svg></span>{{ 'BOAT_PAGE.WHAT.LIST_TITLE' | translate }}</p>
+        <ng-container *ngTemplateOutlet="checks; context: { $implicit: list('BOAT_PAGE.WHAT.CHECKS'), cls: 'bt-needlist' }"></ng-container>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
+<!-- 2. Texas laws -->
+<section class="section bg-cream" id="texas-laws" aria-labelledby="texas-laws-h">
+  <div class="hf-container">
+    <div class="section-head"><h2 id="texas-laws-h">{{ 'BOAT_PAGE.LAWS.TITLE' | translate }}</h2></div>
+    <ng-container *ngTemplateOutlet="cards; context: { $implicit: list('BOAT_PAGE.LAWS.ITEMS'), icons: lawIcons, cls: 'ai-grid3 bt-five' }"></ng-container>
+  </div>
+</section>
 
-    <section class="cost-section py-5">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-10">
-                    <!-- Title -->
-                    <h2 class="cost-title mb-4" [innerHTML]="'BOAT_INSURANCE.COST.TITLE' | translateHtml | async"></h2>
-
-                    <!-- Description Content -->
-                    <div class="cost-description">
-                        <p class="mb-4" [innerHTML]="'BOAT_INSURANCE.COST.DESC1' | translateHtml | async"></p>
-
-                        <p [innerHTML]="'BOAT_INSURANCE.COST.DESC2' | translateHtml | async"></p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-
-    <section class="factors-impact-section bg-white">
-        <div class=" container">
-            <h2 class="section-title" [innerHTML]="'BOAT_INSURANCE.FACTORS_IMPACT.HEADER.TITLE' | translateHtml | async"></h2>
-            <p class="intro-text" [innerHTML]="'BOAT_INSURANCE.FACTORS_IMPACT.HEADER.DESC' | translateHtml | async"></p>
-
-            <div class="row">
-                @for (key of impactFactorsKeys; track key) {
-                <div class="col-lg-6">
-                    <div class="factor-item">
-                        <div class="icon-wrapper">
-                            <i [class]="'BOAT_INSURANCE.FACTORS_IMPACT.LIST.' + key + '.ICON' | translate"></i>
-                        </div>
-                        <div class="factor-content">
-                            <h3 class="factor-title"><span [innerHTML]="('BOAT_INSURANCE.FACTORS_IMPACT.LIST.' + key + '.TITLE') | translateHtml | async"></span></h3>
-                            <p><span [innerHTML]="('BOAT_INSURANCE.FACTORS_IMPACT.LIST.' + key + '.DESC') | translateHtml | async"></span></p>
-                        </div>
-                    </div>
-                </div>
-                }
-            </div>
-        </div>
-    </section>
-
-    <section class="factors-impact-section">
-        <div class="container px-4">
-            <h2 class="section-title" [innerHTML]="'BOAT_INSURANCE.DISCOUNT_FACTORS.HEADER.TITLE' | translateHtml | async"></h2>
-            <p class="intro-text" [innerHTML]="'BOAT_INSURANCE.DISCOUNT_FACTORS.HEADER.DESC' | translateHtml | async"></p>
-
-            <div class="row mt-5">
-                @for (key of discountKeys; track key) {
-                <div class="col-lg-6">
-                    <div class="factor-item">
-                        <div class="icon-wrapper">
-                            <i [class]="'BOAT_INSURANCE.DISCOUNT_FACTORS.LIST.' + key + '.ICON' | translate"></i>
-                        </div>
-                        <div class="factor-content">
-                            <h3 class="factor-title"><span [innerHTML]="('BOAT_INSURANCE.DISCOUNT_FACTORS.LIST.' + key + '.TITLE') | translateHtml | async"></span></h3>
-                            <p><span [innerHTML]="('BOAT_INSURANCE.DISCOUNT_FACTORS.LIST.' + key + '.DESC') | translateHtml | async"></span></p>
-                        </div>
-                    </div>
-                </div>
-                }
-            </div>
-        </div>
-    </section>
-
-    <section class="rates-section  py-5">
-        <div class="container container-max-1100 px-4">
-            <h2 class="section-title" [innerHTML]="'BOAT_INSURANCE.AGENT_COMPARISON.HEADER.TITLE' | translateHtml | async"></h2>
-            <div class="intro-text">
-                <p [innerHTML]="'BOAT_INSURANCE.AGENT_COMPARISON.HEADER.DESC' | translateHtml | async"></p>
-                <p [innerHTML]="'BOAT_INSURANCE.AGENT_COMPARISON.HEADER.DESC2' | translateHtml | async"></p>
-                <p [innerHTML]="'BOAT_INSURANCE.AGENT_COMPARISON.HEADER.DESC3' | translateHtml | async"></p>
-            </div>
-
-            <!-- Table Container -->
-            <div class="rates-table-card p-4 mt-5">
-                <div class="row g-2 text-center text-white fw-bold mb-2">
-                    <div class="col-4">
-                        <div class="header-pill bg-danger py-2" [innerHTML]="'BOAT_INSURANCE.AGENT_COMPARISON.TABLE.COLUMNS.FEATURE' | translateHtml | async"></div>
-                    </div>
-                    <div class="col-4">
-                        <div class="header-pill bg-danger py-2" [innerHTML]="'BOAT_INSURANCE.AGENT_COMPARISON.TABLE.COLUMNS.INDEPENDENT' | translateHtml | async"></div>
-                    </div>
-                    <div class="col-4">
-                        <div class="header-pill bg-danger py-2" [innerHTML]="'BOAT_INSURANCE.AGENT_COMPARISON.TABLE.COLUMNS.CAPTIVE' | translateHtml | async"></div>
-                    </div>
-                </div>
-
-                <!-- Data Rows -->
-                <div class="rates-rows">
-                    @for (item of agentComparisonData; track item; let i = $index) {
-                    <div class="row g-2 text-center mb-2 align-items-center">
-                        <div class="col-4">
-                            <div class="data-pill" [class.data-pill-color-2]="i % 2 === 0"
-                                [class.data-pill-color-1]="i % 2 !== 0">
-                                <span [innerHTML]="('BOAT_INSURANCE.AGENT_COMPARISON.TABLE.LIST.' + item + '.FEATURE') | translateHtml | async"></span>
-                            </div>
-                        </div>
-                        <div class="col-4">
-                            <div class="data-pill" [class.data-pill-color-2]="i % 2 === 0"
-                                [class.data-pill-color-1]="i % 2 !== 0">
-                                <span [innerHTML]="('BOAT_INSURANCE.AGENT_COMPARISON.TABLE.LIST.' + item + '.INDEPENDENT') | translateHtml | async"></span>
-                            </div>
-                        </div>
-                        <div class="col-4">
-                            <div class="data-pill" [class.data-pill-color-2]="i % 2 === 0"
-                                [class.data-pill-color-1]="i % 2 !== 0">
-                                <span [innerHTML]="('BOAT_INSURANCE.AGENT_COMPARISON.TABLE.LIST.' + item + '.CAPTIVE') | translateHtml | async"></span>
-                            </div>
-                        </div>
-                    </div>
-                    }
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="vehicle-types-section ">
-        <div class="container px-4">
-            <h2 class="section-title" [innerHTML]="'BOAT_INSURANCE.VEHICLE_INSURANCE_TYPES.HEADER.TITLE' | translateHtml | async"></h2>
-            <div class="row g-4">
-                @for (type of vehicleInsuranceTypes; track type) {
-                <div class="col-lg-4 col-md-6 col-sm-6">
-                    <div class="vehicle-type-card">
-                        <div class="icon-wrapper">
-                            <i
-                                [class]="'BOAT_INSURANCE.VEHICLE_INSURANCE_TYPES.LIST.' + type + '.ICON' | translate"></i>
-                        </div>
-                        <h3 class="vehicle-type-title"><span [innerHTML]="('BOAT_INSURANCE.VEHICLE_INSURANCE_TYPES.LIST.' + type + '.TITLE') | translateHtml | async"></span></h3>
-                        <p><span [innerHTML]="('BOAT_INSURANCE.VEHICLE_INSURANCE_TYPES.LIST.' + type + '.DESCRIPTION') | translateHtml | async"></span>
-                        </p>
-                    </div>
-                </div>
-                }
-            </div>
-        </div>
-    </section>
-
-    <section class="high-risk-section">
-        <div class="container px-4">
-            <h2 class="section-title" [innerHTML]="'BOAT_INSURANCE.HIGH_RISK_DRIVER.HEADER.TITLE' | translateHtml | async"></h2>
-            <div class="intro-text">
-                <p [innerHTML]="'BOAT_INSURANCE.HIGH_RISK_DRIVER.CONTENT.DESC1' | translateHtml | async"></p>
-                <p [innerHTML]="'BOAT_INSURANCE.HIGH_RISK_DRIVER.CONTENT.DESC2' | translateHtml | async"></p>
-                <p [innerHTML]="'BOAT_INSURANCE.HIGH_RISK_DRIVER.CONTENT.DESC3' | translateHtml | async"></p>
-            </div>
-        </div>
-    </section>
-
-    <section class="language-section">
-        <div class="container px-4">
-            <h2 class="section-title" [innerHTML]="'BOAT_INSURANCE.LANGUAGE_SUPPORT.HEADER.TITLE' | translateHtml | async"></h2>
-            <div class="intro-text">
-                <p [innerHTML]="'BOAT_INSURANCE.LANGUAGE_SUPPORT.CONTENT.DESC1' | translateHtml | async"></p>
-                <p [innerHTML]="'BOAT_INSURANCE.LANGUAGE_SUPPORT.CONTENT.DESC2' | translateHtml | async"></p>
-                <p [innerHTML]="'BOAT_INSURANCE.LANGUAGE_SUPPORT.CONTENT.DESC3' | translateHtml | async"></p>
-
-            </div>
-        </div>
-    </section>
-
-
-    <div class="texan-choose-image">
-        <div class="container py-5 mt-5">
-            <div class="row mb-5 text-center">
-                <div class="col-6">
-                    <h3 class="heading" [innerHTML]="'BOAT_INSURANCE.ASTATE_DIFFERENTIATORS.HEADER.TITLE' | translateHtml | async"></h3>
-                </div>
-            </div>
-            <div class="gap-m">
-                <!-- card start -->
-                <div class="row mb-2">
-                    <div class="col px-4">
-                        <div class="feature-card feature-card-height">
-                            <div class="icon-wrapper">
-                                <img src="/assets/images/carbon_license.png" alt="Car Icon" />
-                            </div>
-                            <div class="card-content">
-                                <h3 class="card-title" [innerHTML]="'BOAT_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.LICENSED_BROKERS.TITLE' | translateHtml | async"></h3>
-                                <p class="card-text" [innerHTML]="'BOAT_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.LICENSED_BROKERS.DESCRIPTION' | translateHtml | async"></p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col px-4">
-                        <div class="feature-card feature-card-height">
-                            <div class="icon-wrapper">
-                                <img src="/assets/images/Heart.png" alt="Car Icon" />
-                            </div>
-                            <div class="card-content">
-                                <h3 class="card-title" [innerHTML]="'BOAT_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.HISPANIC_LATINO_FRIENDLY.TITLE' | translateHtml | async"></h3>
-                                <p class="card-text" [innerHTML]="'BOAT_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.HISPANIC_LATINO_FRIENDLY.DESCRIPTION' | translateHtml | async"></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row mb-2">
-                    <div class="col px-4">
-                        <div class="feature-card feature-card-height">
-                            <div class="icon-wrapper">
-                                <img src="/assets/images/calendar.png" alt="Car Icon" />
-                            </div>
-                            <div class="card-content">
-                                <h3 class="card-title" [innerHTML]="'BOAT_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.YEARS_SERVING.TITLE' | translateHtml | async"></h3>
-                                <p class="card-text" [innerHTML]="'BOAT_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.YEARS_SERVING.DESCRIPTION' | translateHtml | async"></p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col px-4">
-                        <div class="feature-card feature-card-height">
-                            <div class="icon-wrapper">
-                                <img src="/assets/images/price.png" alt="Car Icon" />
-                            </div>
-                            <div class="card-content">
-                                <h3 class="card-title" [innerHTML]="'BOAT_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.CUSTOM_COVERAGE.TITLE' | translateHtml | async"></h3>
-                                <p class="card-text" [innerHTML]="'BOAT_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.CUSTOM_COVERAGE.DESCRIPTION' | translateHtml | async"></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row mb-2">
-                    <div class="col px-4">
-                        <div class="feature-card feature-card-height">
-                            <div class="icon-wrapper">
-                                <img src="/assets/images/wifi.png" alt="Car Icon" />
-                            </div>
-                            <div class="card-content">
-                                <h3 class="card-title" [innerHTML]="'BOAT_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.ONLINE_LOCAL.TITLE' | translateHtml | async"></h3>
-                                <p class="card-text" [innerHTML]="'BOAT_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.ONLINE_LOCAL.DESCRIPTION' | translateHtml | async"></p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col px-4">
-                        <div class="feature-card feature-card-height">
-                            <div class="icon-wrapper">
-                                <img src="/assets/images/agents.png" alt="Car Icon" />
-                            </div>
-                            <div class="card-content">
-                                <h3 class="card-title" [innerHTML]="'BOAT_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.MULTILINGUAL_AGENTS.TITLE' | translateHtml | async"></h3>
-                                <p class="card-text" [innerHTML]="'BOAT_INSURANCE.ASTATE_DIFFERENTIATORS.LIST.MULTILINGUAL_AGENTS.DESCRIPTION' | translateHtml | async"></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- card end -->
-            </div>
-        </div>
+<!-- 3. Coverage -->
+<section class="section bg-white" id="coverage" aria-labelledby="coverage-h">
+  <div class="hf-container">
+    <div class="section-head">
+      <h2 id="coverage-h">{{ 'BOAT_PAGE.COVERAGE.TITLE' | translate }}</h2>
+      <p class="hf-lead">{{ 'BOAT_PAGE.COVERAGE.LEAD' | translate }}</p>
     </div>
-
-    <section class="insurance-steps py-5">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-6 mb-4 mb-md-0">
-                    <div class="image-container rounded-4 overflow-hidden position-relative">
-                        <img src="/assets/images/boat-insurance/poster.png" alt="Texas Flag" class="img-fluid w-100">
-                        <div class="red-overlay"></div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 ps-md-5">
-                    <h2 class="section-title mb-5" [innerHTML]="'BOAT_INSURANCE.INSURANCE_STEPS.HEADER.TITLE' | translateHtml | async"></h2>
-
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="dot"></div>
-                            <div class="content">
-                                <h3 [innerHTML]="'BOAT_INSURANCE.INSURANCE_STEPS.STEPS.REACH_OUT.TITLE' | translateHtml | async"></h3>
-                                <p [innerHTML]="'BOAT_INSURANCE.INSURANCE_STEPS.STEPS.REACH_OUT.DESCRIPTION' | translateHtml | async"></p>
-                            </div>
-                        </div>
-
-                        <div class="timeline-item">
-                            <div class="dot"></div>
-                            <div class="content">
-                                <h3 [innerHTML]="'BOAT_INSURANCE.INSURANCE_STEPS.STEPS.GET_ADVICE.TITLE' | translateHtml | async"></h3>
-                                <p [innerHTML]="'BOAT_INSURANCE.INSURANCE_STEPS.STEPS.GET_ADVICE.DESCRIPTION' | translateHtml | async"></p>
-                            </div>
-                        </div>
-
-                        <div class="timeline-item">
-                            <div class="dot"></div>
-                            <div class="content">
-                                <h3 [innerHTML]="'BOAT_INSURANCE.INSURANCE_STEPS.STEPS.PICK_PLAN.TITLE' | translateHtml | async"></h3>
-                                <p [innerHTML]="'BOAT_INSURANCE.INSURANCE_STEPS.STEPS.PICK_PLAN.DESCRIPTION' | translateHtml | async"></p>
-                            </div>
-                        </div>
-
-                        <div class="timeline-item">
-                            <div class="dot"></div>
-                            <div class="content">
-                                <h3 [innerHTML]="'BOAT_INSURANCE.INSURANCE_STEPS.STEPS.WE_GOT_YOU.TITLE' | translateHtml | async"></h3>
-                                <p [innerHTML]="'BOAT_INSURANCE.INSURANCE_STEPS.STEPS.WE_GOT_YOU.DESCRIPTION' | translateHtml | async"></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    <section class="switch-steps-section">
-        <div class="container px-4">
-            <h2 class="section-title" [innerHTML]="'BOAT_INSURANCE.SWITCH_STEPS.HEADER.TITLE' | translateHtml | async"></h2>
-
-            <div class="switch-steps-grid">
-                @for (step of switchSteps; track step) {
-                <div class="switch-card-wrapper">
-                    <div class="switch-card">
-                        <h3 class="switch-step-title"><span [innerHTML]="('BOAT_INSURANCE.SWITCH_STEPS.STEPS.' + step + '.TITLE') | translateHtml | async"></span></h3>
-                        <p><span [innerHTML]="('BOAT_INSURANCE.SWITCH_STEPS.STEPS.' + step + '.DESCRIPTION') | translateHtml | async"></span></p>
-                    </div>
-                </div>
-                }
-            </div>
-        </div>
-    </section>
-
-
-    <div class="getCoverd">
-        <div class="container">
-            <div class="topSub">
-                <div class="topSub2">
-                    <div class="h1" [innerHTML]="'BOAT_INSURANCE.FREE_QUOTE.HEADER' | translateHtml | async"></div>
-                    <p class="para" [innerHTML]="'BOAT_INSURANCE.FREE_QUOTE.DESCRIPTION' | translateHtml | async"></p>
-                    <div class="selectable mt-4">
-                        @for (item of chips.slice(0, 3); track item.name) {
-                        <div class="chip" [appChipNav]="item.name" *ngIf="item.name">
-                            <i class="{{ item?.icon }}"></i>
-                            <span><span [innerHTML]="item.name | translateHtml | async"></span></span>
-                        </div>
-                        }
-                    </div>
-                    <div class="selectable mt-2">
-                        @for (item of chips.slice(3, 6); track item.name) {
-                        <div class="chip" [appChipNav]="item.name" *ngIf="item.name">
-                            <i class="{{ item?.icon }}"></i>
-                            <span><span [innerHTML]="item.name | translateHtml | async"></span></span>
-                        </div>
-                        }
-                    </div>
-
-                    <div class="inps">
-                        <input type="text" [placeholder]="'BOAT_INSURANCE.BANNER.FORM.FULL_NAME' | translate"
-                            class="form-control" />
-
-                        <input type="tel" appPhoneFormat [placeholder]="'BOAT_INSURANCE.BANNER.FORM.PHONE' | translate"
-                            class="form-control" />
-                    </div>
-
-
-
-                    <button class="btn" type="button" appBannerQuoteSubmit>
-                        {{ 'BOAT_INSURANCE.BANNER.FORM.BUTTON' | translate }}
-                    </button>
-                </div>
-            </div>
-        </div>
+    <h3 class="ai-sub">{{ 'BOAT_PAGE.COVERAGE.BOAT_TITLE' | translate }}</h3>
+    <ng-container *ngTemplateOutlet="cards; context: { $implicit: list('BOAT_PAGE.COVERAGE.BOAT'), icons: boatIcons, cls: 'ai-grid4 ai-cov', h4: true }"></ng-container>
+    <div class="bt-pair">
+      <div>
+        <h3 class="ai-sub">{{ 'BOAT_PAGE.COVERAGE.LIAB_TITLE' | translate }}</h3>
+        <ng-container *ngTemplateOutlet="cards; context: { $implicit: list('BOAT_PAGE.COVERAGE.LIAB'), icons: liabIcons, cls: 'ai-grid2 ai-cov', h4: true }"></ng-container>
+      </div>
+      <div>
+        <h3 class="ai-sub">{{ 'BOAT_PAGE.COVERAGE.YOU_TITLE' | translate }}</h3>
+        <ng-container *ngTemplateOutlet="cards; context: { $implicit: list('BOAT_PAGE.COVERAGE.YOU'), icons: youIcons, cls: 'ai-grid2 ai-cov', h4: true }"></ng-container>
+      </div>
     </div>
+    <h3 class="ai-sub">{{ 'BOAT_PAGE.COVERAGE.ADDONS_TITLE' | translate }}</h3>
+    <ul class="ai-grid4 ai-cov bt-addons">
+      <li class="ai-card" *ngFor="let c of list('BOAT_PAGE.COVERAGE.ADDONS'); let i = index">
+        <span class="ai-ic" aria-hidden="true"><svg class="icon"><use [attr.href]="'#' + addonIcons[i]" /></svg></span>
+        <h4>{{ c.TITLE }}</h4>
+        <p><ng-container *ngTemplateOutlet="s; context: { $implicit: c.TEXT }"></ng-container></p>
+      </li>
+      <li class="ai-card ci-mex">
+        <span class="ai-ic" aria-hidden="true"><svg class="icon"><use href="#i-globe" /></svg></span>
+        <p class="ci-kicker">{{ 'BOAT_PAGE.COVERAGE.MEX_KICKER' | translate }}</p>
+        <h4>{{ 'BOAT_PAGE.COVERAGE.MEX_TITLE' | translate }}</h4>
+        <p>{{ 'BOAT_PAGE.COVERAGE.MEX_TEXT' | translate }}</p>
+      </li>
+    </ul>
+  </div>
+</section>
 
+<!-- 4. Not covered -->
+<section class="section bg-cream" id="not-covered" aria-labelledby="not-covered-h">
+  <div class="hf-container">
+    <div class="section-head"><h2 id="not-covered-h">{{ 'BOAT_PAGE.NOT.TITLE' | translate }}</h2></div>
+    <div class="ai-card ci-not bt-not">
+      <ul class="ai-xlist ci-xlist">
+        <li *ngFor="let n of list('BOAT_PAGE.NOT.ITEMS')"><svg class="icon-sm" aria-hidden="true"><use href="#i-x" /></svg><span>{{ n }}</span></li>
+      </ul>
+    </div>
+    <p class="ci-note"><svg class="icon-sm" aria-hidden="true"><use href="#i-alert" /></svg><span>{{ 'BOAT_PAGE.NOT.NOTE' | translate }}</span></p>
+  </div>
+</section>
 
+<!-- 5. Cost -->
+<section class="section bg-white" id="cost" aria-labelledby="cost-h">
+  <div class="hf-container">
+    <div class="section-head"><h2 id="cost-h">{{ 'BOAT_PAGE.COST.TITLE' | translate }}</h2></div>
+    <div class="ai-two">
+      <div class="ai-prose">
+        <p><ng-container *ngTemplateOutlet="s; context: { $implicit: ('BOAT_PAGE.COST.P' | translate) }"></ng-container></p>
+        <p class="ai-note">{{ 'BOAT_PAGE.COST.NOTE' | translate }}</p>
+      </div>
+      <div class="bt-stats">
+        <div class="bt-stat" *ngFor="let st of list('BOAT_PAGE.COST.STATS')"><small>{{ st.L }}</small><b>{{ st.B }}</b><span>{{ st.S }}</span></div>
+      </div>
+    </div>
+    <p class="ai-src"><ng-container *ngFor="let line of list('BOAT_PAGE.COST.SRC'); let last = last"><ng-container *ngTemplateOutlet="s; context: { $implicit: line }"></ng-container><br *ngIf="!last" /></ng-container></p>
+    <ng-container *ngTemplateOutlet="ctas"></ng-container>
+  </div>
+</section>
 
-    <!-- footuper -->
-  <app-foot-upper></app-foot-upper>
-    <!--  -->
+<!-- 6. Rate factors -->
+<section class="section bg-cream" id="rate-factors" aria-labelledby="rate-factors-h">
+  <div class="hf-container">
+    <div class="section-head"><h2 id="rate-factors-h">{{ 'BOAT_PAGE.FACTORS.TITLE' | translate }}</h2></div>
+    <ng-container *ngTemplateOutlet="cards; context: { $implicit: list('BOAT_PAGE.FACTORS.ITEMS'), icons: factorIcons, cls: 'ai-grid2' }"></ng-container>
+  </div>
+</section>
+
+<!-- 7. Discounts -->
+<section class="section bg-white" id="discounts" aria-labelledby="discounts-h">
+  <div class="hf-container">
+    <div class="section-head">
+      <h2 id="discounts-h">{{ 'BOAT_PAGE.DISCOUNTS.TITLE' | translate }}</h2>
+      <p class="hf-lead">{{ 'BOAT_PAGE.DISCOUNTS.LEAD' | translate }}</p>
+    </div>
+    <ng-container *ngTemplateOutlet="checks; context: { $implicit: list('BOAT_PAGE.DISCOUNTS.ITEMS') }"></ng-container>
+    <p class="ai-strong"><svg class="icon-sm" aria-hidden="true"><use href="#i-search" /></svg>{{ 'BOAT_PAGE.DISCOUNTS.STRONG' | translate }}</p>
+  </div>
+</section>
+
+<!-- 8. Independent vs captive -->
+<section class="section bg-cream" id="independent" aria-labelledby="independent-h">
+  <div class="hf-container">
+    <div class="section-head">
+      <h2 id="independent-h">{{ 'BOAT_PAGE.INDEP.TITLE' | translate }}</h2>
+      <p class="hf-lead"><ng-container *ngTemplateOutlet="s; context: { $implicit: ('BOAT_PAGE.INDEP.LEAD' | translate) }"></ng-container></p>
+    </div>
+    <div class="compare">
+      <table>
+        <caption class="sr-only">{{ 'BOAT_PAGE.INDEP.CAPTION' | translate }}</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">{{ 'BOAT_PAGE.INDEP.TOPIC' | translate }}</span></th>
+            <th scope="col" class="us">{{ 'BOAT_PAGE.INDEP.US' | translate }}</th>
+            <th scope="col" class="them">{{ 'BOAT_PAGE.INDEP.THEM' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of list('BOAT_PAGE.INDEP.ROWS')">
+            <th scope="row">{{ r.L }}</th>
+            <td class="us"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg></span>{{ r.US }}</td>
+            <td class="them"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-minus" /></svg></span>{{ r.THEM }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Boat types -->
+<section class="section bg-white" id="boat-types" aria-labelledby="boat-types-h">
+  <div class="hf-container">
+    <div class="section-head"><h2 id="boat-types-h">{{ 'BOAT_PAGE.TYPES.TITLE' | translate }}</h2></div>
+    <ul class="ai-vehicles ci-vehicles bt-types">
+      <li class="veh ci-veh" *ngFor="let v of list('BOAT_PAGE.TYPES.ITEMS'); let i = index">
+        <span class="pic" aria-hidden="true"><svg class="icon"><use [attr.href]="'#' + typeIcons[i]" /></svg></span>
+        <h3>{{ v.TITLE }}</h3>
+        <p>{{ v.TEXT }}</p>
+      </li>
+    </ul>
+    <p class="ai-center"><a class="hf-btn btn-primary" href="#quote" (click)="goToQuote($event)">{{ 'BOAT_PAGE.RISK.CTA' | translate }} <svg class="icon-sm" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+  </div>
+</section>
+
+<!-- 10. High-risk owners -->
+<section class="section bg-cream" id="high-risk" aria-labelledby="high-risk-h">
+  <div class="hf-container">
+    <div class="section-head">
+      <h2 id="high-risk-h">{{ 'BOAT_PAGE.RISK.TITLE' | translate }}</h2>
+      <p class="hf-lead">{{ 'BOAT_PAGE.RISK.LEAD' | translate }}</p>
+    </div>
+    <ng-container *ngTemplateOutlet="cards; context: { $implicit: list('BOAT_PAGE.RISK.ITEMS'), icons: riskIcons, cls: 'ai-grid3' }"></ng-container>
+    <ng-container *ngTemplateOutlet="ctas"></ng-container>
+  </div>
+</section>
+
+<!-- 11. Other-language band -->
+<section class="es" [attr.lang]="'BOAT_PAGE.LANG_BAND.LANG' | translate" aria-labelledby="lang-band-title">
+  <div class="hf-container">
+    <span class="eic" aria-hidden="true"><svg class="icon"><use href="#i-chat" /></svg></span>
+    <div>
+      <h2 id="lang-band-title">{{ 'BOAT_PAGE.LANG_BAND.TITLE' | translate }}</h2>
+      <p><ng-container *ngTemplateOutlet="s; context: { $implicit: ('BOAT_PAGE.LANG_BAND.TEXT' | translate) }"></ng-container></p>
+      <p class="ci-also" [attr.lang]="'BOAT_PAGE.LANG_BAND.ALSO_LANG' | translate">{{ 'BOAT_PAGE.LANG_BAND.ALSO' | translate }}</p>
+    </div>
+    <div class="btns">
+      <a class="hf-btn btn-white" [href]="currentLang === 'en' ? '/es/seguros-de-auto/seguro-de-bote/' : '/auto-insurance/boat-insurance/'"
+        [attr.hreflang]="currentLang === 'en' ? 'es' : 'en'" [attr.lang]="currentLang === 'en' ? 'es' : 'en'"
+        (click)="switchLanguage(currentLang === 'en' ? 'es' : 'en', $event)">{{ 'BOAT_PAGE.LANG_BAND.SWITCH' | translate }}
+        <svg class="icon-sm" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 12. Why A-State -->
+<section class="section bg-white" id="why-astate" aria-labelledby="why-astate-h">
+  <div class="hf-container">
+    <div class="section-head"><h2 id="why-astate-h">{{ 'BOAT_PAGE.WHY.TITLE' | translate }}</h2></div>
+    <ng-container *ngTemplateOutlet="cards; context: { $implicit: list('BOAT_PAGE.WHY.ITEMS'), icons: whyIcons, cls: 'ai-grid4 ci-why' }"></ng-container>
+  </div>
+</section>
+
+<!-- 13. 4 steps -->
+<section class="section bg-cream" id="steps" aria-labelledby="steps-h">
+  <div class="hf-container">
+    <div class="section-head"><h2 id="steps-h">{{ 'BOAT_PAGE.STEPS.TITLE' | translate }}</h2></div>
+    <ol class="ai-steps">
+      <li *ngFor="let st of list('BOAT_PAGE.STEPS.ITEMS'); let i = index">
+        <span class="n" aria-hidden="true">{{ i + 1 }}</span>
+        <div><h3>{{ st.TITLE }}</h3><p>{{ st.TEXT }}</p></div>
+      </li>
+    </ol>
+    <ng-container *ngTemplateOutlet="ctas"></ng-container>
+  </div>
+</section>
+
+<!-- 14. Switching -->
+<section class="section bg-white" id="switch" aria-labelledby="switch-h">
+  <div class="hf-container">
+    <div class="section-head"><h2 id="switch-h">{{ 'BOAT_PAGE.SWITCH.TITLE' | translate }}</h2></div>
+    <ol class="ai-grid3 ai-switch">
+      <li class="ai-card" *ngFor="let q of list('BOAT_PAGE.SWITCH.ITEMS'); let i = index">
+        <span class="n" aria-hidden="true">{{ i + 1 }}</span>
+        <h3>{{ q.Q }}</h3>
+        <p>{{ q.A }}</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 15. FAQs -->
+<section class="section bg-cream" id="faqs" aria-labelledby="faq-h">
+  <div class="hf-container faq faq-wrap">
+    <h2 id="faq-h">{{ 'BOAT_PAGE.FAQ.TITLE' | translate }}</h2>
+    <details *ngFor="let item of list('BOAT_PAGE.FAQ.ITEMS'); let i = index" [open]="faqOpen === i" (toggle)="onFaqToggle(i, $event)">
+      <summary><h3>{{ item.Q }}</h3><span class="pm" aria-hidden="true"><svg class="icon-sm"><use href="#i-plus" /></svg></span></summary>
+      <div class="ans"><p><ng-container *ngTemplateOutlet="s; context: { $implicit: item.A }"></ng-container></p></div>
+    </details>
+  </div>
+</section>
+
+<!-- 16. Final CTA (white: the FAQ above is grey) -->
+<section class="section final ci-final" id="final-cta" aria-labelledby="final-title">
+  <div class="hf-container final-grid">
+    <div class="intro">
+      <h2 id="final-title">{{ 'BOAT_PAGE.FINAL.TITLE' | translate }}</h2>
+      <p>{{ 'BOAT_PAGE.FINAL.TEXT' | translate }}</p>
+    </div>
+    <div class="quote-card ci-quote">
+      <app-quote-form formId="final" variant="final" ns="BOAT_PAGE.FORM" [products]="products"></app-quote-form>
+    </div>
+  </div>
+</section>
+
+<!-- Sticky mobile bar -->
+<div class="sticky-cta" [class.show]="showSticky" [attr.aria-hidden]="!showSticky">
+  <a class="hf-btn btn-primary" href="#quote" [tabIndex]="showSticky ? 0 : -1" (click)="goToQuote($event)">{{ 'HOME_PAGE.STICKY.QUOTE' | translate }}</a>
+  <a class="hf-btn btn-outline ic" href="tel:+17133577771" [tabIndex]="showSticky ? 0 : -1" [attr.aria-label]="'HOME_PAGE.STICKY.CALL' | translate"><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg></a>
+  <a class="hf-btn btn-outline ic" href="sms:+17133577771" [tabIndex]="showSticky ? 0 : -1" [attr.aria-label]="'HOME_PAGE.STICKY.TEXT' | translate"><svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg></a>
+  <a class="hf-btn btn-outline ic" href="https://wa.me/13464367283" target="_blank" rel="noopener" [tabIndex]="showSticky ? 0 : -1" [attr.aria-label]="'HOME_PAGE.STICKY.WHATSAPP' | translate"><svg class="icon" aria-hidden="true"><use href="#i-wa" /></svg></a>
 </div>

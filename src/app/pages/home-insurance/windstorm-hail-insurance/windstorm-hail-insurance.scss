@@ -1,0 +1,54 @@
+@use '../../auto-insurance/auto-subpage';
+
+/* Windstorm & Hail Insurance: additions on top of the shared auto sub-page styles */
+
+/* "What is it" check card */
+.wh-need{gap:14px}
+.ai-checks.wh-needlist{grid-template-columns:1fr}
+.wh-needlist li{background:var(--bg-cream)}
+
+/* Tables */
+.wh-where tbody th,.wh-vs tbody th,.wh-lim tbody th,.wh-glance tbody th{color:var(--stone-900)}
+.wh-lim td,.wh-glance td{font-weight:700;white-space:nowrap}
+.wh-ded td{font-weight:700}
+.ai-table + .ci-note{margin-top:14px}
+.wh-after{margin-top:16px}
+.ai-note + .ai-cta-row,.ai-src + .ai-cta-row{margin-top:20px}
+
+/* Not covered */
+.wh-not{margin-top:0}
+.wh-not .ai-xlist b{font-weight:700;color:var(--stone-900)}
+.ai-cov h4{overflow-wrap:anywhere}
+
+/* TWIA: who can get it beside the 2026 limits, then rates and moratoriums */
+.wh-twia{align-items:start}
+.wh-who h3{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.wh-who h3 .ai-ic{margin:0;flex:none}
+.wh-who .ai-checks{grid-template-columns:1fr;gap:8px}
+.wh-who .ai-checks li{background:var(--bg-cream)}
+.wh-lim-h{font-size:19px;margin-bottom:12px}
+.wh-prog{margin-top:20px}
+
+/* Claim steps on a white band */
+.wh-claims > li{background:var(--bg-cream)}
+
+@media (max-width:639px){
+  .ai-table.wh-where tbody tr,.ai-table.wh-vs tbody tr{grid-template-columns:1fr}
+  .ai-table.wh-ded tbody tr{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ai-table.wh-lim tbody tr,.ai-table.wh-glance tbody tr{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .ai-table.wh-lim tbody th,.ai-table.wh-glance tbody th{grid-column:auto}
+  .ai-table.wh-lim td,.ai-table.wh-glance td{text-align:right;align-items:flex-end}
+  .wh-lim .lbl,.wh-glance .lbl{display:none}
+}
+@media (min-width:640px){
+  .wh-where tbody th,.wh-vs tbody th{width:26%}
+  .wh-where td,.wh-vs td{width:37%}
+  .wh-lim tbody th{width:66%}
+  .wh-glance tbody th{width:58%}
+}
+@media (min-width:768px){
+  .wh-three > li:last-child{grid-column:span 2}
+}
+@media (min-width:1024px){
+  .wh-three > li:last-child{grid-column:auto}
+}

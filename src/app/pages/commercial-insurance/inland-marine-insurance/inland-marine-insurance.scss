@@ -1,0 +1,87 @@
+@use '../../auto-insurance/auto-subpage';
+
+/* Inland Marine: additions on top of the shared auto sub-page styles */
+
+/* "What is it" check card */
+.ep-need{gap:14px}
+.ai-checks.ep-needlist{grid-template-columns:1fr}
+.ep-needlist li{background:var(--bg-cream)}
+
+/* Is it required: note card */
+.ai-card.ep-ex{display:flex;flex-direction:row;gap:14px;align-items:flex-start;max-width:880px}
+.ep-ex .ai-ic{flex:none;margin:0}
+.ep-ex p{margin:0;font-size:16.5px}
+
+/* Vs general liability table */
+.ep-vs tbody th{color:var(--stone-900)}
+
+/* Coverage: legal costs next to optional coverage */
+.ep-pair{display:grid;gap:0 16px}
+.ai-cov h4{overflow-wrap:anywhere}
+
+/* Not covered */
+.ep-not{margin-top:0}
+.ep-not .ai-xlist b{font-weight:700;color:var(--stone-900)}
+
+/* Cost: note and tables */
+.ep-cost{margin-bottom:8px}
+.ep-note{background:var(--bg-cream);border-left:4px solid var(--red-600);border-radius:var(--r-md);padding:14px 16px}
+.ep-vs3 tbody th{color:var(--stone-900)}
+.ep-vs3 td.hi{font-weight:700;color:var(--stone-900)}
+.ep-sz{margin-top:0}
+.ep-indlead{font-size:16px;font-weight:600;color:var(--stone-900);margin:28px 0 12px;max-width:760px}
+.ep-ind{max-width:560px}
+.ep-ind td{white-space:nowrap}
+.ai-src + .ai-cta-row,.ai-grid4 + .ai-cta-row{margin-top:20px}
+
+/* Lower your cost (cream section) */
+.ep-checks li{background:var(--white)}
+
+@media (max-width:639px){
+  .ai-card.ep-ex{flex-direction:column}
+  .ai-table.ep-vs tbody tr{grid-template-columns:1fr}
+  .ai-table.ep-ind tbody tr{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .ai-table.ep-ind tbody th{grid-column:auto}
+  .ai-table.ep-ind td{text-align:right;align-items:flex-end}
+  .ai-table.ep-ind .lbl{display:none}
+}
+@media (min-width:640px){
+  .ep-vs tbody th{width:26%}
+  .ep-vs td{width:37%}
+  .ep-sz tbody th{width:40%}
+  .ep-sz td{width:30%}
+  .ep-ind tbody th{width:60%}
+}
+@media (min-width:768px){
+  .ep-three > li:last-child,.ep-five > li:last-child,.ep-seven > li:last-child{grid-column:1/-1}
+}
+@media (min-width:1024px){
+  .ep-pair{grid-template-columns:1fr 1fr}
+  .ep-three > li:last-child,.ep-seven > li:last-child{grid-column:auto}
+  .ep-five{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .ep-five > li{grid-column:span 2}
+  .ep-five > li:nth-last-child(-n+2){grid-column:span 3}
+  .ep-four,.ep-why{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* Cyber additions: lower-cost checks sit on a white section, cost note on cream */
+.cy-checks li{background:var(--bg-cream)}
+.ep-note.cy-note{background:var(--white)}
+@media (min-width:768px){.cy-three > li:last-child{grid-column:1/-1}}
+@media (min-width:1024px){.cy-three > li:last-child{grid-column:auto}}
+.br-src{margin-top:0}
+
+/* Side A, B and C table: four columns from 640px, stacked cards on phones */
+.do-sides tbody th{color:var(--stone-900)}
+@media (max-width:639px){.ai-table.do-sides tbody tr{grid-template-columns:1fr}}
+@media (min-width:640px){
+  .do-sides tbody th{width:22%}
+  .do-sides td{width:26%}
+}
+
+/* Five-column comparison: two values per row on phones, fixed widths from 640px */
+@media (max-width:639px){.ai-table.do-sides.im-four tbody tr{grid-template-columns:1fr 1fr}}
+@media (min-width:640px){
+  .im-four tbody th{width:24%}
+  .im-four td{width:19%}
+}

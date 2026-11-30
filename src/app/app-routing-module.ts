@@ -90,6 +90,7 @@ import { CondoInsurance } from './pages/home-insurance/condo-insurance/condo-ins
 import { ManufacturedMobileHomeInsurance } from './pages/home-insurance/manufactured-mobile-home-insurance/manufactured-mobile-home-insurance';
 import { LandlordInsurance } from './pages/home-insurance/landlord-insurance/landlord-insurance';
 import { EarthquakeInsurance } from './pages/home-insurance/earthquake-insurance/earthquake-insurance';
+import { WindstormHailInsurance } from './pages/home-insurance/windstorm-hail-insurance/windstorm-hail-insurance';
 import { FloodInsurance } from './pages/home-insurance/flood-insurance/flood-insurance';
 import { ProfessionalLiabilityInsurance } from './pages/commercial-insurance/professional-liability-insurance/professional-liability-insurance';
 import { GeneralLiabilityInsurance } from './pages/commercial-insurance/general-liability-insurance/general-liability-insurance';
@@ -101,6 +102,9 @@ import { EmploymentPracticesLiabilityInsurance } from './pages/commercial-insura
 import { CyberLiabilityInsurance } from './pages/commercial-insurance/cyber-liability-insurance/cyber-liability-insurance';
 import { BuildersRiskInsurance } from './pages/commercial-insurance/builders-risk-insurance/builders-risk-insurance';
 import { DirectorsOfficersLiabilityInsurance } from './pages/commercial-insurance/directors-officers-liability-insurance/directors-officers-liability-insurance';
+import { InlandMarineInsurance } from './pages/commercial-insurance/inland-marine-insurance/inland-marine-insurance';
+import { CommercialUmbrellaInsurance } from './pages/commercial-insurance/commercial-umbrella-insurance/commercial-umbrella-insurance';
+import { UmbrellaInsurance } from './pages/umbrella-insurance/umbrella-insurance';
 import { WholeLifeInsurance } from './pages/life-insurance/whole-life-insurance/whole-life-insurance';
 import { UniversalLifeInsurance } from './pages/life-insurance/universal-life-insurance/universal-life-insurance';
 import path from 'path';
@@ -187,7 +191,10 @@ const routes: Routes = [
   { path: 'privacy-policy', component: Privacy, data: { metaPage: 'privacy' } },
   { path: 'terms-and-conditions', component: Terms, data: { metaPage: 'terms' } },
   { path: 'careers', component: Careers, data: { metaPage: 'careers' } },
+  { path: 'umbrella-insurance', component: UmbrellaInsurance, data: { metaPage: 'umbrellaInsurance' } },
   { path: 'thank-you', component: Thankyou },
+  { path: 'contact-us/thank-you', component: Thankyou, data: { thankType: 'contact' } },
+  { path: 'careers/thank-you', component: Thankyou, data: { thankType: 'career' } },
   {
     path: 'our-locations',
     component: OurLocations,
@@ -744,6 +751,11 @@ const routes: Routes = [
         component: EarthquakeInsurance,
         data: { metaPage: 'earthquakeInsurance' },
       },
+      {
+        path: 'windstorm-hail-insurance',
+        component: WindstormHailInsurance,
+        data: { metaPage: 'windstormHailInsurance' },
+      },
       { path: 'flood-insurance', component: FloodInsurance, data: { metaPage: 'floodInsurance' } },
     ],
   },
@@ -802,6 +814,16 @@ const routes: Routes = [
         component: DirectorsOfficersLiabilityInsurance,
         data: { metaPage: 'directorsOfficersLiabilityInsuranceDO' },
       },
+      {
+        path: 'inland-marine-insurance',
+        component: InlandMarineInsurance,
+        data: { metaPage: 'inlandMarineInsurance' },
+      },
+      {
+        path: 'commercial-umbrella-insurance',
+        component: CommercialUmbrellaInsurance,
+        data: { metaPage: 'commercialUmbrellaInsurance' },
+      },
     ],
   },
 
@@ -822,7 +844,10 @@ const routes: Routes = [
       { path: 'politica-de-privacidad', component: Privacy, data: { metaPage: 'privacy' } },
       { path: 'terminos-y-condiciones', component: Terms, data: { metaPage: 'terms' } },
       { path: 'carreras', component: Careers, data: { metaPage: 'careers' } },
+      { path: 'seguro-umbrella', component: UmbrellaInsurance, data: { metaPage: 'umbrellaInsurance' } },
       { path: 'gracias', component: Thankyou },
+      { path: 'contacto/gracias', component: Thankyou, data: { thankType: 'contact' } },
+      { path: 'carreras/gracias', component: Thankyou, data: { thankType: 'career' } },
 
       { path: 'obtener-una-cotizacion', component: GetAQuote, data: { metaPage: 'getAQuote' } },
       {
@@ -1245,6 +1270,11 @@ const routes: Routes = [
             data: { metaPage: 'earthquakeInsurance' },
           },
           {
+            path: 'seguros-contra-vientos-y-granizo',
+            component: WindstormHailInsurance,
+            data: { metaPage: 'windstormHailInsurance' },
+          },
+          {
             path: 'seguros-contra-inundaciones',
             component: FloodInsurance,
             data: { metaPage: 'floodInsurance' },
@@ -1304,6 +1334,16 @@ const routes: Routes = [
             path: 'seguro-de-responsabilidad-directores-y-oficiales-do',
             component: DirectorsOfficersLiabilityInsurance,
             data: { metaPage: 'directorsOfficersLiabilityInsuranceDO' },
+          },
+          {
+            path: 'seguro-de-transporte-terrestre',
+            component: InlandMarineInsurance,
+            data: { metaPage: 'inlandMarineInsurance' },
+          },
+          {
+            path: 'seguro-umbrella-comercial',
+            component: CommercialUmbrellaInsurance,
+            data: { metaPage: 'commercialUmbrellaInsurance' },
           },
         ],
       },
@@ -1505,6 +1545,14 @@ export const routeTranslations: Record<string, Record<string, string>> = {
   thankyou: {
     en: 'thank-you',
     es: 'gracias',
+  },
+  contactThankYou: {
+    en: 'contact-us/thank-you',
+    es: 'contacto/gracias',
+  },
+  careersThankYou: {
+    en: 'careers/thank-you',
+    es: 'carreras/gracias',
   },
   getAQuote: {
     en: 'get-a-quote',
@@ -1830,6 +1878,10 @@ export const routeTranslations: Record<string, Record<string, string>> = {
     en: 'homeowners-insurance/earthquake-insurance',
     es: 'seguros-de-vivienda/seguros-contra-terremotos',
   },
+  windstormHailInsurance: {
+    en: 'homeowners-insurance/windstorm-hail-insurance',
+    es: 'seguros-de-vivienda/seguros-contra-vientos-y-granizo',
+  },
   floodInsurance: {
     en: 'homeowners-insurance/flood-insurance',
     es: 'seguros-de-vivienda/seguros-contra-inundaciones',
@@ -1873,6 +1925,18 @@ export const routeTranslations: Record<string, Record<string, string>> = {
   directorsOfficersLiabilityInsurance: {
     en: 'commercial-insurance/directors-officers-liability-insurance-do',
     es: 'seguros-comerciales/seguro-de-responsabilidad-directores-y-oficiales-do',
+  },
+  inlandMarineInsurance: {
+    en: 'commercial-insurance/inland-marine-insurance',
+    es: 'seguros-comerciales/seguro-de-transporte-terrestre',
+  },
+  commercialUmbrellaInsurance: {
+    en: 'commercial-insurance/commercial-umbrella-insurance',
+    es: 'seguros-comerciales/seguro-umbrella-comercial',
+  },
+  umbrellaInsurance: {
+    en: 'umbrella-insurance',
+    es: 'seguro-umbrella',
   },
   wholeLifeInsurance: {
     en: 'life-insurance/whole-life-insurance',

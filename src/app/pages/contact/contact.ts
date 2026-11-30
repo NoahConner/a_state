@@ -287,7 +287,7 @@ export class Contact implements AfterViewInit, OnDestroy {
     } catch {
       /* storage blocked: the thank-you page still shows its general message */
     }
-    this.router.navigate(this.route('thankyou'), { queryParams: { type: 'contact' } });
+    this.router.navigate(this.route('contactThankYou'));
   }
 
   private validate(only?: Field[]): Field[] {

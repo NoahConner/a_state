@@ -289,7 +289,7 @@ export class Careers implements AfterViewInit, OnDestroy {
     } catch {
       /* storage blocked: the thank-you page still shows its general message */
     }
-    this.router.navigate(this.route('thankyou'), { queryParams: { type: 'career' } });
+    this.router.navigate(this.route('careersThankYou'));
   }
 
   private setFile(file: File | null) {

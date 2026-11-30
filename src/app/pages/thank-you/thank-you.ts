@@ -64,7 +64,8 @@ export class Thankyou implements OnInit, AfterViewInit, OnDestroy {
 
     this.subs.add(
       this.route.queryParams.subscribe((params) => {
-        this.type = params['type'] || 'contact';
+        // /contact-us/thank-you/ sets the type in route data; the shared /thank-you/ page uses ?type=.
+        this.type = params['type'] || this.route.snapshot.data['thankType'] || 'contact';
         this.setContent();
       }),
     );

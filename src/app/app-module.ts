@@ -110,6 +110,7 @@ import { CondoInsurance } from './pages/home-insurance/condo-insurance/condo-ins
 import { ManufacturedMobileHomeInsurance } from './pages/home-insurance/manufactured-mobile-home-insurance/manufactured-mobile-home-insurance';
 import { LandlordInsurance } from './pages/home-insurance/landlord-insurance/landlord-insurance';
 import { EarthquakeInsurance } from './pages/home-insurance/earthquake-insurance/earthquake-insurance';
+import { WindstormHailInsurance } from './pages/home-insurance/windstorm-hail-insurance/windstorm-hail-insurance';
 import { FloodInsurance } from './pages/home-insurance/flood-insurance/flood-insurance';
 import { ProfessionalLiabilityInsurance } from './pages/commercial-insurance/professional-liability-insurance/professional-liability-insurance';
 import { GeneralLiabilityInsurance } from './pages/commercial-insurance/general-liability-insurance/general-liability-insurance';
@@ -121,6 +122,9 @@ import { EmploymentPracticesLiabilityInsurance } from './pages/commercial-insura
 import { CyberLiabilityInsurance } from './pages/commercial-insurance/cyber-liability-insurance/cyber-liability-insurance';
 import { BuildersRiskInsurance } from './pages/commercial-insurance/builders-risk-insurance/builders-risk-insurance';
 import { DirectorsOfficersLiabilityInsurance } from './pages/commercial-insurance/directors-officers-liability-insurance/directors-officers-liability-insurance';
+import { InlandMarineInsurance } from './pages/commercial-insurance/inland-marine-insurance/inland-marine-insurance';
+import { CommercialUmbrellaInsurance } from './pages/commercial-insurance/commercial-umbrella-insurance/commercial-umbrella-insurance';
+import { UmbrellaInsurance } from './pages/umbrella-insurance/umbrella-insurance';
 import { WholeLifeInsurance } from './pages/life-insurance/whole-life-insurance/whole-life-insurance';
 import { UniversalLifeInsurance } from './pages/life-insurance/universal-life-insurance/universal-life-insurance';
 import { FinalExpenseInsurance } from './pages/life-insurance/final-expense-insurance/final-expense-insurance';
@@ -324,6 +328,7 @@ export function initializeTranslations(
     ManufacturedMobileHomeInsurance,
     LandlordInsurance,
     EarthquakeInsurance,
+    WindstormHailInsurance,
     ProfessionalLiabilityInsurance,
     GeneralLiabilityInsurance,
     WorkersCompensationInsurance,
@@ -334,6 +339,9 @@ export function initializeTranslations(
     CyberLiabilityInsurance,
     BuildersRiskInsurance,
     DirectorsOfficersLiabilityInsurance,
+    InlandMarineInsurance,
+    CommercialUmbrellaInsurance,
+    UmbrellaInsurance,
     WholeLifeInsurance,
     UniversalLifeInsurance,
     FinalExpenseInsurance,
