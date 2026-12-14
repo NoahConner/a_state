@@ -1,6 +1,9 @@
-import { Language } from '../../../services/language';
-import { Component, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { Component } from '@angular/core';
+import { TERM_PRODUCTS } from '../../../components/quote-form/quote-form';
+import { AutoContentPage } from '../../auto-insurance/auto-content-page';
+
+/** Repeats `cls` `n` times (grid span classes for a card list). */
+const rep = (cls: string, n: number) => Array(n).fill(cls);
 
 @Component({
   selector: 'app-term-life-insurance',
@@ -8,194 +11,42 @@ import { TranslateService } from '@ngx-translate/core';
   templateUrl: './term-life-insurance.html',
   styleUrl: './term-life-insurance.scss',
 })
-export class TermLifeInsurance {
+export class TermLifeInsurance extends AutoContentPage {
+  protected readonly ns = 'TERM_PAGE';
+  protected readonly pageRoute = 'termLifeInsurance';
+  protected readonly crumbRoutes = ['home', 'lifeInsurance', 'termLifeInsurance'];
+  protected readonly serviceType = 'Term life insurance';
+  protected readonly schemaId = 'term-life-structured-data';
+  readonly otpIds = ['what-is', 'required', 'how-it-works', 'coverage', 'not-covered', 'types', 'cost', 'compare', 'rate-factors',
+    'lower-cost', 'independent', 'high-risk', 'why-astate', 'steps', 'switch', 'faqs'];
 
-  constructor(public languageService: Language, private translate: TranslateService) { }
+  readonly products = TERM_PRODUCTS;
 
+  /** Ids of the five rate-table sections that follow "Cost", in the order of `TERM_PAGE.RATES`. */
+  readonly rateIds = ['rates-nonsmokers', 'rates-smokers', 'rates-health-nonsmokers', 'rates-health-smokers', 'rates-term-length'];
+  /** Mobile layout of each rate table: values per row (3 side by side for the health-class table). */
+  readonly rateCls = ['', '', 'lf-n3', '', ''];
 
-  chunkArray(array: any[], size: number) {
-    const result = [];
-    for (let i = 0; i < array.length; i += size) {
-      result.push(array.slice(i, i + size));
-    }
-    return result;
-  }
-  chips = [
-    { name: 'TERM_LIFE_INSURANCE.BANNER.CHIPS.LEVEL', icon: 'fas fa-car' },
-    { name: 'TERM_LIFE_INSURANCE.BANNER.CHIPS.RETURN_OF_PREMIUM', icon: 'fas fa-house' },
-    { name: 'TERM_LIFE_INSURANCE.BANNER.CHIPS.CONVERTIBLE', icon: 'fas fa-building' },
-    { name: 'TERM_LIFE_INSURANCE.BANNER.CHIPS.DECREASING', icon: 'fas fa-heart' },
-    { name: 'TERM_LIFE_INSURANCE.BANNER.CHIPS.RENEWABLE', icon: 'fas fa-notes-medical' },
-    { name: 'TERM_LIFE_INSURANCE.BANNER.CHIPS.OTHER', icon: 'fas fa-file-contract' },
-  ];
+  // Icons per card list, in the order of the translation items.
+  readonly reqIcons = ['i-users', 'i-scale', 'i-briefcase'];
+  readonly ruleIcons = ['i-scale', 'i-cal', 'i-dollar'];
+  readonly endIcons = ['i-layers', 'i-cal', 'i-route', 'i-layers'];
+  readonly causeIcons = ['i-health', 'i-car', 'i-health', 'i-globe'];
+  readonly riderIcons = ['i-shield', 'i-users', 'i-shield', 'i-dollar', 'i-car'];
+  readonly typeIcons = ['i-cal', 'i-chart', 'i-cal', 'i-health', 'i-route', 'i-dollar', 'i-doc', 'i-users', 'i-briefcase', 'i-home'];
+  readonly factorIcons = ['i-cal', 'i-user', 'i-health', 'i-layers', 'i-flame', 'i-users', 'i-wrench', 'i-alert', 'i-car', 'i-layers', 'i-dollar', 'i-health'];
+  readonly riskIcons = ['i-health', 'i-layers', 'i-alert', 'i-layers', 'i-id'];
+  readonly whyIcons = ['i-layers', 'i-scale', 'i-chat', 'i-shield', 'i-id', 'i-pin', 'i-star'];
 
-
-
-  nonSmokerRates = [
-    { age: 20, men: "$212", women: "$176" },
-    { age: 30, men: "$215", women: "$184" },
-    { age: 40, men: "$330", women: "$280" },
-    { age: 50, men: "$815", women: "$640" },
-    { age: 60, men: "$2,342", women: "$1,650" },
-    { age: 70, men: "$9,702", women: "$7,785" }
-  ]
-
-
-  smokerRates = [
-    { age: 20, men: "$749", women: "$554" },
-    { age: 30, men: "$795", women: "$645" },
-    { age: 40, men: "$1,482", women: "$1,175" },
-    { age: 50, men: "$3,495", women: "$2,560" },
-    { age: 60, men: "$8,435", women: "$6,002" },
-    { age: 65, men: "$13,160", women: "$9,809" }
-  ]
-
-  nonSmokerRiskRates = [
-    { ageGender: "Woman, 20", preferredPlus: "$176", preferred: "$211", standard: "$318" },
-    { ageGender: "Woman, 30", preferredPlus: "$185", preferred: "$215", standard: "$329" },
-    { ageGender: "Woman, 40", preferredPlus: "$280", preferred: "$341", standard: "$495" },
-    { ageGender: "Woman, 50", preferredPlus: "$640", preferred: "$756", standard: "$1,135" },
-    { ageGender: "Woman, 60", preferredPlus: "$1,649", preferred: "$1,885", standard: "$2,975" },
-    { ageGender: "Woman, 70", preferredPlus: "$8,008", preferred: "$8,940", standard: "$11,084" },
-    { ageGender: "Man, 20", preferredPlus: "$213", preferred: "$244", standard: "$375" },
-    { ageGender: "Man, 30", preferredPlus: "$215", preferred: "$275", standard: "$400" },
-    { ageGender: "Man, 40", preferredPlus: "$331", preferred: "$411", standard: "$641" },
-    { ageGender: "Man, 50", preferredPlus: "$816", preferred: "$975", standard: "$1,501" },
-    { ageGender: "Man, 60", preferredPlus: "$2,347", preferred: "$2,647", standard: "$4,196" },
-    { ageGender: "Man, 70", preferredPlus: "$9,703", preferred: "$11,015", standard: "$14,885" }
-  ]
-
-  smokerRiskRates = [
-    { ageGender: "Woman, 20", preferred: "$554", standard: "$661" },
-    { ageGender: "Woman, 30", preferred: "$645", standard: "$808" },
-    { ageGender: "Woman, 40", preferred: "$1,176", standard: "$1,420" },
-    { ageGender: "Woman, 50", preferred: "$2,561", standard: "$3,390" },
-    { ageGender: "Woman, 60", preferred: "$9,942", standard: "$7,427" },
-    { ageGender: "Woman, 65+", preferred: "$9,655", standard: "$12,555" },
-    { ageGender: "Man, 20", preferred: "$751", standard: "$791" },
-    { ageGender: "Man, 30", preferred: "$796", standard: "$976" },
-    { ageGender: "Man, 40", preferred: "$1,482", standard: "$2,061" },
-    { ageGender: "Man, 50", preferred: "$3,495", standard: "$4,366" },
-    { ageGender: "Man, 60", preferred: "$8,454", standard: "$10,946" },
-    { ageGender: "Man, 65+", preferred: "$13,136", standard: "$15,000" }
-  ]
-
-  termLengthRates = [
-    { termLength: "Non-Smoker, 10 years", men: "$201", women: "$175" },
-    { termLength: "Non-Smoker, 20 years", men: "$331", women: "$281" },
-    { termLength: "Non-Smoker, 30 years", men: "$580", women: "$256" },
-    { termLength: "Smoker, 10 years", men: "$894", women: "$720" },
-    { termLength: "Smoker, 20 years", men: "$1,481", women: "$1,175" },
-    { termLength: "Smoker, 30 years", men: "$2,475", women: "$1,751" }
-  ]
-
-
-
-  impactFactorsKeys = [
-    "AGE",
-    "GENDER",
-    "HEALTH_HISTORY",
-    "TOBACCO_USE",
-    "BMI",
-    "FAMILY_HISTORY",
-    "OCCUPATION",
-    "HOBBIES",
-    "COVERAGE_AMOUNT",
-    "TERM_LENGTH",
-    "POLICY_TYPE",
-    "DRIVING_RECORD"
-  ];
-
-
-  discountKeys = [
-    'EARLY_PURCHASE',
-    'NON_SMOKER',
-    'RIGHT_COVERAGE',
-    'TERM_LENGTH',
-    'PAYMENT_MODE',
-    'HEALTH_IMPROVEMENT',
-    'MEDICAL_EXAM',
-    'COMPARE_CARRIERS',
-    'DRIVING_RECORD',
-    'NO_EXTRA_RIDERS'
-  ];
-
-
-  notCoveredKeys = [
-    'SUICIDE',
-    'FRAUD',
-    'ILLEGAL_ACTIVITIES',
-    'HIGH_RISK_HOBBIES',
-    'AVIATION',
-    'POLICY_EXPIRATION',
-    'POLICY_LAPSE',
-    'SUBSTANCE_ABUSE',
-    'WAR',
-    'PRE_EXISTING',
-  ]
-
-
-
-  agentComparisonData = [
-    'CARRIER_ACCESS',
-    'QUOTE_COMPARISON',
-    'UNBIASED_ADVICE',
-    'TERM_LENGTH_OPTIONS',
-    'NO_EXAM_OPTIONS',
-    'HIGH_RISK_HELP',
-    'CONVERTIBILITY',
-    'ONGOING_SUPPORT',
-    'PRICE',
-    'BEST_FOR'
-  ];
-
-  factorComparisonKeys = [
-    'COVERAGE_DURATION',
-    'PREMIUM_COST',
-    'CASH_VALUE',
-    'DEATH_BENEFIT',
-    'PREMIUM_FLEXIBILITY',
-    'POLICY_COMPLEXITY',
-    'CONVERTIBILITY',
-    'BEST_FOR',
-    'AVAILABILITY_IN_TEXAS',
-    'IDEAL_BUYER_PROFILE'
-  ];
-
-
-  industryCoverageKeys = [
-    'CONSTRUCTION_TRADES',
-    'TRANSPORTATION_LOGISTICS',
-    'FOOD_HOSPITALITY',
-    'HEALTHCARE_MEDICAL',
-    'PROFESSIONAL_SERVICES',
-    'RETAIL_ECOMMERCE',
-    'AUTOMOTIVE_VEHICLE',
-    'REAL_ESTATE_PROPERTY',
-    'PERSONAL_CARE_BEAUTY',
-    'EDUCATION_CHILDCARE',
-    'ENTERTAINMENT_EVENTS',
-    'FITNESS_WELLNESS',
-    'LANDSCAPING_AGRICULTURE',
-    'CLEANING_MAINTENANCE',
-    'TECHNOLOGY_MEDIA',
-    'NONPROFIT_SOCIAL'
-  ];
-
-
-  switchSteps = [
-    'STEP_1',
-    'STEP_2',
-    'STEP_3',
-  ];
-
-  faqList = [
-    'FAQ1',
-    'FAQ2',
-  ];
-
-
-  getRoute(page: string) {
-    return this.languageService.getRoute(page);
-  }
+  // Grid spans (12 columns): dN = desktop span, tN = tablet span, so every row is full.
+  readonly checkSpans = [...rep('d6 t6', 4), 'd12 t12'];
+  readonly threeSpans = ['d4 t6', 'd4 t6', 'd4 t12'];
+  readonly endSpans = rep('d6 t6', 4);
+  readonly causeSpans = rep('d3 t6', 4);
+  readonly fiveSpans = [...rep('d4 t6', 3), 'd6 t6', 'd6 t12'];
+  readonly notSpans = [...rep('d6 t6', 6), 'd12 t12'];
+  readonly typeSpans = [...rep('d4 t6', 6), ...rep('d6 t6', 4)];
+  readonly factorSpans = rep('d3 t6', 12);
+  readonly lowerSpans = rep('d6 t6', 8);
+  readonly whySpans = [...rep('d3 t6', 4), 'd4 t6', 'd4 t6', 'd4 t12'];
 }

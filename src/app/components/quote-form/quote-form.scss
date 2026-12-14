@@ -10,6 +10,12 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 legend{float:none;width:auto;font-size:19px;font-weight:800;line-height:1.3;color:var(--stone-700);margin-bottom:12px;padding:0}
 input{font:inherit;color:inherit}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+/* Five tiles: three on the first row, two wider ones on the second, so no slot is left empty */
+.tiles:has(> .tile:nth-child(5):last-child){grid-template-columns:repeat(6,1fr)}
+.tiles:has(> .tile:nth-child(5):last-child) > .tile{grid-column:span 2}
+.tiles:has(> .tile:nth-child(5):last-child) > .tile:nth-child(n+4){grid-column:span 3}
+/* Four tiles: two rows of two */
+.tiles:has(> .tile:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}
 .tile{position:relative}
 .tile input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .tile label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:80px;padding:10px 4px;border:1.5px solid var(--stone-200);border-radius:14px;background:var(--white);font-weight:700;font-size:14.5px;color:var(--stone-700);cursor:pointer;text-align:center;transition:transform .2s ease,border-color .15s,background-color .15s}

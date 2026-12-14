@@ -142,11 +142,14 @@ import { TravelHealthInsurance } from './pages/health-insurance/travel-health-in
 import { AcaMarketplacePlansInsurance } from './pages/health-insurance/aca-marketplace-plans-insurance/aca-marketplace-plans-insurance';
 import { PerformanceBondsPaymentBonds } from './pages/surety-bond-insurance/performance-bonds-payment-bonds/performance-bonds-payment-bonds';
 import { BidBonds } from './pages/surety-bond-insurance/bid-bonds/bid-bonds';
+import { ContractBonds } from './pages/surety-bond-insurance/contract-bonds/contract-bonds';
 import { NotaryBonds } from './pages/surety-bond-insurance/notary-bonds/notary-bonds';
 import { CommercialSuretyBonds } from './pages/surety-bond-insurance/commercial-surety-bonds/commercial-surety-bonds';
+import { LicensePermitBonds } from './pages/surety-bond-insurance/license-permit-bonds/license-permit-bonds';
 import { TitleInsurance } from './pages/additional_insurance/title-insurance/title-insurance';
 import { TitleTransfer } from './pages/additional_insurance/title-transfer/title-transfer';
 import { PetInsurance } from './pages/additional_insurance/pet-insurance/pet-insurance';
+import { IdentityTheftProtection } from './pages/additional_insurance/identity-theft-protection/identity-theft-protection';
 import { TranslateHtmlPipe } from './services/translate-html.pipe';
 import { AsyncPipe } from '@angular/common';
 import { PhoneFormatDirective } from './directives/phone-format.directive';
@@ -359,11 +362,14 @@ export function initializeTranslations(
     AcaMarketplacePlansInsurance,
     PerformanceBondsPaymentBonds,
     CommercialSuretyBonds,
+    LicensePermitBonds,
     BidBonds,
+    ContractBonds,
     NotaryBonds,
     TitleInsurance,
     TitleTransfer,
     PetInsurance,
+    IdentityTheftProtection,
     HoustonTx,
     SanAntonioTx,
     DallasTx,

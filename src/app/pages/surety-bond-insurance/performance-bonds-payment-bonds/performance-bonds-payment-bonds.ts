@@ -1,6 +1,9 @@
-import { Language } from '../../../services/language';
-import { Component, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { Component } from '@angular/core';
+import { PERF_PAY_BOND_PRODUCTS } from '../../../components/quote-form/quote-form';
+import { AutoContentPage } from '../../auto-insurance/auto-content-page';
+
+/** Repeats `cls` `n` times (grid span classes for a card list). */
+const rep = (cls: string, n: number) => Array(n).fill(cls);
 
 @Component({
   selector: 'app-performance-bonds-payment-bonds',
@@ -8,115 +11,29 @@ import { TranslateService } from '@ngx-translate/core';
   templateUrl: './performance-bonds-payment-bonds.html',
   styleUrl: './performance-bonds-payment-bonds.scss',
 })
-export class PerformanceBondsPaymentBonds {
+export class PerformanceBondsPaymentBonds extends AutoContentPage {
+  protected readonly ns = 'PERF_PAY_BONDS_PAGE';
+  protected readonly pageRoute = 'performanceBondsPaymentBonds';
+  protected readonly crumbRoutes = ['home', 'suretyBondInsurance', 'contractBonds', 'performanceBondsPaymentBonds'];
+  protected readonly serviceType = 'Performance and Payment Bonds';
+  protected readonly schemaId = 'performance-payment-bonds-structured-data';
+  readonly otpIds = ['what-is', 'required', 'coverage', 'not-covered', 'cost', 'compare', 'rate-factors',
+    'lower-cost', 'independent', 'why-astate', 'steps', 'faqs'];
 
-  constructor(public languageService: Language, private translate: TranslateService) { }
+  readonly products = PERF_PAY_BOND_PRODUCTS;
 
+  // Icons per card list, in the order of the translation items.
+  readonly requiredIcons = ['i-scale', 'i-shield', 'i-briefcase'];
+  readonly factorIcons = ['i-chart', 'i-wrench', 'i-dollar', 'i-doc', 'i-star', 'i-clock', 'i-alert', 'i-shield'];
+  readonly whyIcons = ['i-layers', 'i-id', 'i-chat', 'i-users', 'i-shield', 'i-pin', 'i-star'];
 
-  chunkArray(array: any[], size: number) {
-    const result = [];
-    for (let i = 0; i < array.length; i += size) {
-      result.push(array.slice(i, i + size));
-    }
-    return result;
-  }
-  chips = [
-    { name: 'BOND_MARKETPLACE.BANNER.CHIPS.FEDERAL', icon: 'fas fa-car' },
-    { name: 'BOND_MARKETPLACE.BANNER.CHIPS.STATE_MUNICIPAL', icon: 'fas fa-house' },
-    { name: 'BOND_MARKETPLACE.BANNER.CHIPS.SUBDIVISION', icon: 'fas fa-building' },
-    { name: 'BOND_MARKETPLACE.BANNER.CHIPS.SITE_IMPROVEMENT', icon: 'fas fa-heart' },
-    { name: 'BOND_MARKETPLACE.BANNER.CHIPS.SUPPLY_MATERIAL', icon: 'fas fa-notes-medical' },
-    { name: 'BOND_MARKETPLACE.BANNER.CHIPS.OTHER', icon: 'fas fa-file-contract' },
-  ];
-
-
-  impactFactorsKeys = [
-    'CONTRACT_SIZE',
-    'CREDIT_SCORE',
-    'EXPERIENCE',
-    'FINANCIAL_STRENGTH',
-    'PROJECT_TYPE',
-    'PUBLIC_VS_PRIVATE',
-    'CLAIMS_HISTORY',
-    'LIQUIDITY',
-    'COMPLEXITY',
-    'UNDERWRITING'
-  ];
-
- 
-  discountKeys = [
-'CREDIT',
-'FINANCIALS',
-'TRACK_RECORD',
-'CASH_RESERVES',
-'CLAIMS_HISTORY',
-'RELATIONSHIP',
-'LICENSE',
-'INDEPENDENT_AGENT',
-'BUNDLE',
-'SPECIALIST'
-  ];
-
-
-  notCoveredKeys = [
-    'NEGLIGENCE',
-    'WORKER_INJURY',
-    'THIRD_PARTY_DAMAGE',
-    'THEFT',
-    'DESIGN_ERRORS',
-    'CHANGE_ORDERS',
-    'FORCE_MAJEURE',
-    'ENVIRONMENTAL',
-    'DELAY_PENALTIES',
-    'SUBCONTRACTOR_DISPUTES'
-  ];
-
-  
-  agentComparisonData = [
-    'ACCESS_MULTIPLE',
-    'SHOPS_LOWEST',
-    'IMPERFECT_CREDIT',
-    'LITTLE_MILLER',
-    'LARGE_PROJECTS',
-    'BILINGUAL',
-    'LOCAL_EXPERTISE',
-    'CLAIMS_SUPPORT',
-    'BID_TO_FINAL',
-    'CAPACITY_REVIEW',
-    'COST_TO_YOU',
-    'LONG_TERM'
-  ];
-
-  factorComparisonKeys = [
-  'WHO_PROTECTS',
-  'WHEN_REQUIRED',
-  'GUARANTEES',
-  'PUBLIC_PROJECTS',
-  'PRIVATE_PROJECTS',
-  'TRIGGERED_BY',
-  'COVERAGE_DURATION',
-  'COST_RANGE',
-  'LITTLE_MILLER',
-  'ISSUED_BY'
-  ];
-
-
-
-  
-
-  switchSteps = [
-    'STEP_1',
-    'STEP_2',
-    'STEP_3',
-  ];
-
-  faqList = [
-    'FAQ1',
-    'FAQ2',
-  ];
-
-
-  getRoute(page: string) {
-    return this.languageService.getRoute(page);
-  }
+  // Grid spans (12 columns): dN = desktop span, tN = tablet span, so every row is full.
+  readonly partySpans = ['d4 t6', 'd4 t6', 'd4 t12'];
+  readonly threeSpans = ['d6 t6', 'd6 t6', 'd12 t12'];
+  readonly requiredSpans = ['d4 t6', 'd4 t6', 'd4 t12'];
+  readonly paySpans = [...rep('d6 t6', 4), 'd12 t12'];
+  readonly notSpans = [...rep('d6 t6', 8), 'd12 t12'];
+  readonly factorSpans = rep('d3 t6', 8);
+  readonly lowerSpans = [...rep('d6 t6', 6), 'd12 t12'];
+  readonly whySpans = [...rep('d3 t6', 4), 'd4 t6', 'd4 t6', 'd4 t12'];
 }

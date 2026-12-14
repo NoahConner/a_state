@@ -1,6 +1,9 @@
-import { Language } from '../../../services/language';
-import { Component, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { Component } from '@angular/core';
+import { UNIVERSAL_PRODUCTS } from '../../../components/quote-form/quote-form';
+import { AutoContentPage } from '../../auto-insurance/auto-content-page';
+
+/** Repeats `cls` `n` times (grid span classes for a card list). */
+const rep = (cls: string, n: number) => Array(n).fill(cls);
 
 @Component({
   selector: 'app-universal-life-insurance',
@@ -8,149 +11,42 @@ import { TranslateService } from '@ngx-translate/core';
   templateUrl: './universal-life-insurance.html',
   styleUrl: './universal-life-insurance.scss',
 })
-export class UniversalLifeInsurance {
+export class UniversalLifeInsurance extends AutoContentPage {
+  protected readonly ns = 'UNIVERSAL_PAGE';
+  protected readonly pageRoute = 'universalLifeInsurance';
+  protected readonly crumbRoutes = ['home', 'lifeInsurance', 'universalLifeInsurance'];
+  protected readonly serviceType = 'Universal life insurance';
+  protected readonly schemaId = 'universal-life-structured-data';
+  readonly otpIds = ['what-is', 'how-it-works', 'worth-it', 'coverage', 'not-covered', 'types', 'cost', 'compare', 'rate-factors',
+    'lower-cost', 'independent', 'high-risk', 'why-astate', 'steps', 'switch', 'faqs'];
 
-  constructor(public languageService: Language, private translate: TranslateService) { }
+  readonly products = UNIVERSAL_PRODUCTS;
 
+  /** Ids of the two rate-table sections that follow "Cost", in the order of `UNIVERSAL_PAGE.RATES`. */
+  readonly rateIds = ['rates-by-age', 'rates-coverage-amount'];
 
-  chunkArray(array: any[], size: number) {
-    const result = [];
-    for (let i = 0; i < array.length; i += size) {
-      result.push(array.slice(i, i + size));
-    }
-    return result;
-  }
-  chips = [
-    { name: 'UNIVERSAL_LIFE_INSURANCE.BANNER.CHIPS.GUARANTEED', icon: 'fas fa-car' },
-    { name: 'UNIVERSAL_LIFE_INSURANCE.BANNER.CHIPS.INDEXED', icon: 'fas fa-house' },
-    { name: 'UNIVERSAL_LIFE_INSURANCE.BANNER.CHIPS.VARIABLE', icon: 'fas fa-building' },
-    { name: 'UNIVERSAL_LIFE_INSURANCE.BANNER.CHIPS.FIXED', icon: 'fas fa-heart' },
-    { name: 'UNIVERSAL_LIFE_INSURANCE.BANNER.CHIPS.SURVIVORSHIP', icon: 'fas fa-notes-medical' },
-    { name: 'UNIVERSAL_LIFE_INSURANCE.BANNER.CHIPS.OTHER', icon: 'fas fa-file-contract' },
-  ];
+  // Icons per card list, in the order of the translation items.
+  readonly cashIcons = ['i-dollar', 'i-chart', 'i-layers', 'i-dollar'];
+  readonly ruleIcons = ['i-scale', 'i-cal', 'i-dollar', 'i-cal'];
+  readonly causeIcons = ['i-health', 'i-car', 'i-health', 'i-globe'];
+  readonly riderIcons = ['i-shield', 'i-cal', 'i-dollar', 'i-users', 'i-dollar', 'i-car'];
+  readonly typeIcons = ['i-layers', 'i-chart', 'i-layers', 'i-chart', 'i-layers'];
+  readonly factorIcons = ['i-cal', 'i-user', 'i-health', 'i-layers', 'i-flame', 'i-users', 'i-wrench', 'i-alert', 'i-car', 'i-layers', 'i-shield', 'i-chart'];
+  readonly riskIcons = ['i-health', 'i-layers', 'i-alert', 'i-layers', 'i-id'];
+  readonly whyIcons = ['i-layers', 'i-scale', 'i-chat', 'i-shield', 'i-id', 'i-pin', 'i-star'];
 
-
-
-
-  ageRates = [
-    { age: 30, men: "$489.60", women: "$589.21" },
-    { age: 40, men: "$695.60", women: "$820.63" },
-    { age: 50, men: "$1,036.40", women: "$1,228.79" },
-    { age: 60, men: "$1,606.71", women: "$1,969.73" },
-    { age: 70, men: "$2,804.58", women: "$3,371.75" }
-  ];
-
-
-
-  impactFactorsKeys = [
-    "AGE",
-    "GENDER",
-    "HEALTH_HISTORY",
-    "TOBACCO_USE",
-    "BMI",
-    "FAMILY_HISTORY",
-    "COVERAGE_AMOUNT",
-    "POLICY_TYPE",
-    "PREMIUM_FLEXIBILITY",
-    "OCCUPATION",
-    "HOBBIES",
-    "CASH_VALUE_STRATEGY"
-  ];
-
-
-  discountKeys = [
-    'EARLY_PURCHASE',
-    'NON_SMOKER',
-    'RIGHT_COVERAGE',
-    'PREMIUM_FLEXIBILITY',
-    'HEALTH_IMPROVEMENT',
-    'MEDICAL_EXAM',
-    'CASH_VALUE_STRATEGY',
-    'COMPARE_CARRIERS',
-    'DRIVING_RECORD',
-    'REMOVE_RIDERS'
-  ];
-
-
-
-
-  notCoveredKeys = [
-    'SUICIDE',
-    'FRAUD',
-    'ILLEGAL_ACTIVITIES',
-    'HIGH_RISK',
-    'AVIATION',
-    'SUBSTANCE_ABUSE',
-    'WAR',
-    'PRE_EXISTING',
-    'POLICY_LAPSE',
-    'MARKET_LOSSES'
-  ];
-
-
-  agentComparisonData = [
-    'CARRIER_ACCESS',
-    'QUOTE_COMPARISON',
-    'UNBIASED_ADVICE',
-    'POLICY_OPTIONS',
-    'CASH_VALUE_STRATEGY',
-    'INDEX_INVESTMENT_OPTIONS',
-    'HARD_TO_INSURE',
-    'PREMIUM_FLEXIBILITY',
-    'ONGOING_SUPPORT',
-    'PRICE',
-    'BEST_FOR'
-  ];
-
-  factorComparisonKeys = [
-    'COVERAGE_DURATION',
-    'PREMIUM_FLEXIBILITY',
-    'DEATH_BENEFIT_FLEXIBILITY',
-    'CASH_VALUE_ACCUMULATION',
-    'CASH_VALUE_GROWTH_RATE',
-    'DIVIDEND_ELIGIBILITY',
-    'POLICY_LOANS',
-    'RISK_LEVEL',
-    'POLICY_COMPLEXITY',
-    'RISK_OF_LAPSE',
-    'BEST_FOR',
-    'IDEAL_BUYER_PROFILE'
-  ];
-
-
-  industryCoverageKeys = [
-    'CONSTRUCTION_TRADES',
-    'TRANSPORTATION_LOGISTICS',
-    'FOOD_HOSPITALITY',
-    'HEALTHCARE_MEDICAL',
-    'PROFESSIONAL_SERVICES',
-    'RETAIL_ECOMMERCE',
-    'AUTOMOTIVE_VEHICLE',
-    'REAL_ESTATE_PROPERTY',
-    'PERSONAL_CARE_BEAUTY',
-    'EDUCATION_CHILDCARE',
-    'ENTERTAINMENT_EVENTS',
-    'FITNESS_WELLNESS',
-    'LANDSCAPING_AGRICULTURE',
-    'CLEANING_MAINTENANCE',
-    'TECHNOLOGY_MEDIA',
-    'NONPROFIT_SOCIAL'
-  ];
-
-
-  switchSteps = [
-    'STEP_1',
-    'STEP_2',
-    'STEP_3',
-  ];
-
-  faqList = [
-    'FAQ1',
-    'FAQ2',
-  ];
-
-
-  getRoute(page: string) {
-    return this.languageService.getRoute(page);
-  }
+  // Grid spans (12 columns): dN = desktop span, tN = tablet span, so every row is full.
+  readonly checkSpans = rep('d4 t6', 6);
+  readonly cashSpans = rep('d6 t6', 4);
+  readonly ruleSpans = rep('d6 t6', 4);
+  readonly causeSpans = rep('d3 t6', 4);
+  readonly riderSpans = rep('d4 t6', 6);
+  /** The two "is it a good fit" lists sit in half-width cards, so one item per row. */
+  readonly fitSpans = rep('d12 t12', 5);
+  readonly notSpans = [...rep('d6 t6', 6), 'd12 t12'];
+  readonly typeSpans = [...rep('d4 t6', 3), 'd6 t6', 'd6 t12'];
+  readonly factorSpans = rep('d3 t6', 12);
+  readonly lowerSpans = [...rep('d6 t6', 8), 'd12 t12'];
+  readonly riskSpans = [...rep('d4 t6', 3), 'd6 t6', 'd6 t12'];
+  readonly whySpans = [...rep('d3 t6', 4), 'd4 t6', 'd4 t6', 'd4 t12'];
 }

@@ -1,6 +1,9 @@
-import { Language } from '../../../services/language';
-import { Component, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { Component } from '@angular/core';
+import { ACA_PRODUCTS } from '../../../components/quote-form/quote-form';
+import { AutoContentPage } from '../../auto-insurance/auto-content-page';
+
+/** Repeats `cls` `n` times (grid span classes for a card list). */
+const rep = (cls: string, n: number) => Array(n).fill(cls);
 
 @Component({
   selector: 'app-aca-marketplace-plans-insurance',
@@ -8,134 +11,44 @@ import { TranslateService } from '@ngx-translate/core';
   templateUrl: './aca-marketplace-plans-insurance.html',
   styleUrl: './aca-marketplace-plans-insurance.scss',
 })
-export class AcaMarketplacePlansInsurance {
+export class AcaMarketplacePlansInsurance extends AutoContentPage {
+  protected readonly ns = 'ACA_PAGE';
+  protected readonly pageRoute = 'acaMarketplacePlansInsurance';
+  protected readonly crumbRoutes = ['home', 'healthInsurance', 'acaMarketplacePlansInsurance'];
+  protected readonly serviceType = 'ACA marketplace plans';
+  protected readonly schemaId = 'aca-marketplace-structured-data';
+  readonly otpIds = ['what-is', 'uninsured', 'coverage', 'not-covered', 'types', 'cost', 'compare', 'rate-factors',
+    'lower-cost', 'independent', 'help', 'why-astate', 'steps', 'switch', 'faqs'];
 
-  constructor(public languageService: Language, private translate: TranslateService) { }
+  readonly products = ACA_PRODUCTS;
 
-
-  chunkArray(array: any[], size: number) {
-    const result = [];
-    for (let i = 0; i < array.length; i += size) {
-      result.push(array.slice(i, i + size));
-    }
-    return result;
-  }
-  chips = [
-    { name: 'ACA_MARKETPLACE.BANNER.CHIPS.BRONZE', icon: 'fas fa-car' },
-    { name: 'ACA_MARKETPLACE.BANNER.CHIPS.SILVER', icon: 'fas fa-house' },
-    { name: 'ACA_MARKETPLACE.BANNER.CHIPS.GOLD', icon: 'fas fa-building' },
-    { name: 'ACA_MARKETPLACE.BANNER.CHIPS.PLATINUM', icon: 'fas fa-heart' },
-    { name: 'ACA_MARKETPLACE.BANNER.CHIPS.CATASTROPHIC', icon: 'fas fa-notes-medical' },
-    { name: 'ACA_MARKETPLACE.BANNER.CHIPS.OTHER', icon: 'fas fa-file-contract' },
+  // Icons per card list, in the order of the translation items.
+  /** One list per group of `ACA_PAGE.COVERAGE.GROUPS`. */
+  readonly covIcons = [
+    ['i-shield', 'i-users', 'i-doc'],
+    ['i-alert', 'i-health'],
+    ['i-users', 'i-heart', 'i-health', 'i-wrench', 'i-health'],
   ];
-
-
-
-  ageRates = [
-    { age: 30, men: "$489.60", women: "$589.21" },
-    { age: 40, men: "$695.60", women: "$820.63" },
-    { age: 50, men: "$1,036.40", women: "$1,228.79" },
-    { age: 60, men: "$1,606.71", women: "$1,969.73" },
-    { age: 70, men: "$2,804.58", women: "$3,371.75" }
+  /** One list per group of `ACA_PAGE.TYPES.GROUPS`. */
+  readonly typeIcons = [
+    ['i-layers', 'i-dollar', 'i-layers', 'i-dollar', 'i-scale'],
+    ['i-users', 'i-wrench', 'i-users', 'i-wrench'],
   ];
+  readonly factorIcons = ['i-cal', 'i-dollar', 'i-flame', 'i-layers', 'i-users', 'i-shield', 'i-home'];
+  readonly helpIcons = ['i-wrench', 'i-dollar', 'i-users', 'i-cal'];
+  readonly whyIcons = ['i-layers', 'i-scale', 'i-chat', 'i-shield', 'i-dollar', 'i-pin', 'i-star'];
 
-
-
-  impactFactorsKeys = [
-    'AGE',
-    'INCOME',
-    'HOUSEHOLD_SIZE',
-    'METAL_TIER',
-    'PLAN_TYPE',
-    'TOBACCO',
-    'COUNTY',
-    'ENROLLED_COUNT',
-    'AVAILABLE_CARRIERS',
-    'INCOME_CHANGES'
+  // Grid spans (12 columns): dN = desktop span, tN = tablet span, so every row is full.
+  readonly checkSpans = [...rep('d6 t6', 4), 'd12 t12'];
+  readonly covSpans = [
+    ['d4 t6', 'd4 t6', 'd4 t12'],
+    rep('d6 t6', 2),
+    [...rep('d4 t6', 3), 'd6 t6', 'd6 t12'],
   ];
-
-
-  discountKeys = [
-    'REPORT_INCOME',
-    'SILVER_PLAN',
-    'ADD_DEPENDENTS',
-    'SUBSIDY_CLIFF',
-    'HMO_EPO',
-    'HIGH_DEDUCTIBLE',
-    'PREVENTIVE_CARE',
-    'UPDATE_APP',
-    'COMPARE_CARRIERS',
-    'INDEPENDENT_AGENT'
-  ];
-
-
-
-  notCoveredKeys = [
-    'ADULT_DENTAL_VISION',
-    'COSMETIC',
-    'LONG_TERM_CARE',
-    'WEIGHT_LOSS',
-    'INFERTILITY',
-    'HEARING_AIDS',
-    'ALTERNATIVE_MEDICINE',
-    'OUT_OF_NETWORK',
-    'TRANSPORTATION',
-    'EXPERIMENTAL'
-  ];
-
-
-  agentComparisonData = [
-    'COMPARES_CARRIERS',
-    'SHOPS_TIERS',
-    'SUBSIDY_ASSIST',
-    'CSR_EXPLAIN',
-    'LOWEST_PREMIUM',
-    'BILINGUAL',
-    'LOCAL_EXPERTISE',
-    'SPECIAL_ENROLLMENT',
-    'ONGOING_SUPPORT',
-    'COVERAGE_GAP',
-    'INCOME_CHANGE_UPDATE',
-    'COST_TO_YOU',
-  ];
-
-
-
-  factorComparisonKeys = [
-    'WHO_FOR',
-    'PREMIUM_SUBSIDY',
-    'PRE_EXISTING',
-    'ESSENTIAL_BENEFITS',
-    'COST_REDUCTION',
-    'ENROLLMENT',
-    'EMPLOYER_CONTRIBUTION',
-    'DRUG_COVERAGE',
-    'MENTAL_HEALTH',
-    'TEXAS_AVAILABILITY'
-  ];
-
-
-
-  ratesKeys = [
-    'BRONZE',
-    'SILVER',
-    'GOLD',
-  ]
-
-
-  switchSteps = [
-    'STEP_1',
-    'STEP_2',
-    'STEP_3',
-  ];
-
-  faqList = [
-    'FAQ1',
-    'FAQ2',
-  ];
-
-
-  getRoute(page: string) {
-    return this.languageService.getRoute(page);
-  }
+  readonly notSpans = [...rep('d6 t6', 8), 'd12 t12'];
+  readonly typeSpans = [[...rep('d4 t6', 3), 'd6 t6', 'd6 t12'], rep('d3 t6', 4)];
+  readonly factorSpans = [...rep('d3 t6', 4), 'd4 t6', 'd4 t6', 'd4 t12'];
+  readonly lowerSpans = [...rep('d6 t6', 8), 'd12 t12'];
+  readonly helpSpans = rep('d3 t6', 4);
+  readonly whySpans = [...rep('d3 t6', 4), 'd4 t6', 'd4 t6', 'd4 t12'];
 }

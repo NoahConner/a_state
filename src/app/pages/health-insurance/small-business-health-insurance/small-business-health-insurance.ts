@@ -1,6 +1,9 @@
-import { Language } from '../../../services/language';
-import { Component, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { Component } from '@angular/core';
+import { SMALLBIZ_PRODUCTS } from '../../../components/quote-form/quote-form';
+import { AutoContentPage } from '../../auto-insurance/auto-content-page';
+
+/** Repeats `cls` `n` times (grid span classes for a card list). */
+const rep = (cls: string, n: number) => Array(n).fill(cls);
 
 @Component({
   selector: 'app-small-business-health-insurance',
@@ -8,152 +11,49 @@ import { TranslateService } from '@ngx-translate/core';
   templateUrl: './small-business-health-insurance.html',
   styleUrl: './small-business-health-insurance.scss',
 })
-export class SmallBusinessHealthInsurance {
+export class SmallBusinessHealthInsurance extends AutoContentPage {
+  protected readonly ns = 'SMALLBIZ_PAGE';
+  protected readonly pageRoute = 'smallBusinessHealthInsurance';
+  protected readonly crumbRoutes = ['home', 'healthInsurance', 'smallBusinessHealthInsurance'];
+  protected readonly serviceType = 'Small Business & Group Health Insurance';
+  protected readonly schemaId = 'small-business-health-structured-data';
+  readonly otpIds = ['what-is', 'required', 'who-qualifies', 'coverage', 'not-covered', 'types', 'cost', 'tax-breaks', 'compare',
+    'rate-factors', 'lower-cost', 'independent', 'employer-mandate', 'why-astate', 'steps', 'switch', 'faqs'];
 
-  constructor(public languageService: Language, private translate: TranslateService) { }
+  readonly products = SMALLBIZ_PRODUCTS;
 
-
-  chunkArray(array: any[], size: number) {
-    const result = [];
-    for (let i = 0; i < array.length; i += size) {
-      result.push(array.slice(i, i + size));
-    }
-    return result;
-  }
-  chips = [
-    { name: 'SMALL_BUSINESS_HEALTH_INSURANCE.BANNER.CHIPS.GROUP_HMO', icon: 'fas fa-car' },
-    { name: 'SMALL_BUSINESS_HEALTH_INSURANCE.BANNER.CHIPS.GROUP_PPO', icon: 'fas fa-house' },
-    { name: 'SMALL_BUSINESS_HEALTH_INSURANCE.BANNER.CHIPS.HRA', icon: 'fas fa-building' },
-    { name: 'SMALL_BUSINESS_HEALTH_INSURANCE.BANNER.CHIPS.SELF_FUNDED', icon: 'fas fa-heart' },
-    { name: 'SMALL_BUSINESS_HEALTH_INSURANCE.BANNER.CHIPS.QSEHRA', icon: 'fas fa-notes-medical' },
-    { name: 'SMALL_BUSINESS_HEALTH_INSURANCE.BANNER.CHIPS.OTHER', icon: 'fas fa-file-contract' },
+  // Icons per card list, in the order of the translation items.
+  readonly whoIcons = ['i-briefcase', 'i-scale', 'i-briefcase', 'i-cal'];
+  /** One list per group of `SMALLBIZ_PAGE.COVERAGE.GROUPS`. */
+  readonly covIcons = [
+    ['i-shield', 'i-users', 'i-doc'],
+    ['i-alert', 'i-health'],
+    ['i-users', 'i-heart', 'i-health', 'i-wrench', 'i-health'],
   ];
-
- 
-
-
-  ageRates = [
-    { age: 30, men: "$489.60", women: "$589.21" },
-    { age: 40, men: "$695.60", women: "$820.63" },
-    { age: 50, men: "$1,036.40", women: "$1,228.79" },
-    { age: 60, men: "$1,606.71", women: "$1,969.73" },
-    { age: 70, men: "$2,804.58", women: "$3,371.75" }
+  /** One list per group of `SMALLBIZ_PAGE.TYPES.GROUPS`. */
+  readonly typeIcons = [
+    ['i-briefcase', 'i-chart', 'i-dollar'],
+    ['i-layers', 'i-briefcase'],
+    ['i-health', 'i-briefcase'],
   ];
+  readonly taxIcons = ['i-dollar', 'i-briefcase', 'i-scale', 'i-briefcase'];
+  readonly factorIcons = ['i-briefcase', 'i-dollar', 'i-flame', 'i-users', 'i-cal', 'i-dollar'];
+  readonly mandateIcons = ['i-cal', 'i-dollar', 'i-briefcase'];
+  readonly whyIcons = ['i-layers', 'i-scale', 'i-chat', 'i-shield', 'i-dollar', 'i-pin', 'i-star'];
 
-
-
-  impactFactorsKeys = [
-    'EMPLOYEE_COUNT',
-    'AGE',
-    'GENDER',
-    'INDUSTRY',
-    'PLAN_TYPE',
-    'METAL_TIER',
-    'DEDUCTIBLE',
-    'TOBACCO_USE',
-    'LOCATION',
-    'DEPENDENT_COVERAGE',
-    'PARTICIPATION_RATE',
-    'CLAIMS_HISTORY'
+  // Grid spans (12 columns): dN = desktop span, tN = tablet span, so every row is full.
+  readonly checkSpans = [...rep('d6 t6', 4), 'd12 t12'];
+  readonly whoSpans = rep('d6 t6', 4);
+  readonly covSpans = [
+    ['d4 t6', 'd4 t6', 'd4 t12'],
+    rep('d6 t6', 2),
+    [...rep('d4 t6', 3), 'd6 t6', 'd6 t12'],
   ];
-
-
-  discountKeys = [
-    'TAX_CREDIT',
-    'PARTICIPATION_RATE',
-    'HIGHER_DEDUCTIBLE',
-    'HRA_QSEHRA',
-    'WELLNESS',
-    'QUIT_TOBACCO',
-    'BUNDLE',
-    'LEVEL_FUNDED',
-    'COMPARE_CARRIERS',
-    'ANNUAL_REVIEW'
-  ];
-
- 
-
-
-
-
-  notCoveredKeys = [
-    'COSMETIC',
-    'EXPERIMENTAL',
-    'LONG_TERM_CARE',
-    'ADULT_DENTAL_VISION',
-    'HEARING_AIDS',
-    'OUT_OF_NETWORK',
-    'PRE_START_DATE',
-    'WEIGHT_LOSS',
-    'ALTERNATIVE_MEDICINE',
-    'NON_EMPLOYEES'
-  ];
-
-  agentComparisonData = [
-      'CARRIER_ACCESS',
-      'QUOTE_COMPARISON',
-      'UNBIASED_ADVICE',
-      'PLAN_OPTIONS',
-      'TAX_CREDIT_GUIDANCE',
-      'SHOP_ACCESS',
-      'PARTICIPATION_SUPPORT',
-      'LEVEL_FUNDED',
-      'ONGOING_SUPPORT',
-      'PRICE',
-      'BEST_FOR'
-  ];
-
-
-  factorComparisonKeys = [
-    'WHO_PURCHASES',
-    'WHO_COVERED',
-    'PREMIUM_COST',
-    'UNDERWRITING',
-    'ACA_SUBSIDY',
-    'PLAN_SELECTION',
-    'PORTABILITY',
-    'MINIMUM_PARTICIPATION',
-    'NETWORK_FLEXIBILITY',
-    'DEPENDENT_COVERAGE',
-    'TAX_ADVANTAGES',
-    'BEST_FOR'
-  ];
-
-
-
-  industryCoverageKeys = [
-    'CONSTRUCTION_TRADES',
-    'TRANSPORTATION_LOGISTICS',
-    'FOOD_HOSPITALITY',
-    'HEALTHCARE_MEDICAL',
-    'PROFESSIONAL_SERVICES',
-    'RETAIL_ECOMMERCE',
-    'AUTOMOTIVE_VEHICLE',
-    'REAL_ESTATE_PROPERTY',
-    'PERSONAL_CARE_BEAUTY',
-    'EDUCATION_CHILDCARE',
-    'ENTERTAINMENT_EVENTS',
-    'FITNESS_WELLNESS',
-    'LANDSCAPING_AGRICULTURE',
-    'CLEANING_MAINTENANCE',
-    'TECHNOLOGY_MEDIA',
-    'NONPROFIT_SOCIAL'
-  ];
-
-
-  switchSteps = [
-    'STEP_1',
-    'STEP_2',
-    'STEP_3',
-  ];
-
-  faqList = [
-    'FAQ1',
-    'FAQ2',
-  ];
-
-
-  getRoute(page: string) {
-    return this.languageService.getRoute(page);
-  }
+  readonly notSpans = rep('d6 t6', 6);
+  readonly typeSpans = [['d4 t6', 'd4 t6', 'd4 t12'], rep('d6 t6', 2), rep('d6 t6', 2)];
+  readonly taxSpans = rep('d6 t6', 4);
+  readonly factorSpans = rep('d4 t6', 6);
+  readonly lowerSpans = [...rep('d6 t6', 6), 'd12 t12'];
+  readonly mandateSpans = ['d4 t6', 'd4 t6', 'd4 t12'];
+  readonly whySpans = [...rep('d3 t6', 4), 'd4 t6', 'd4 t6', 'd4 t12'];
 }

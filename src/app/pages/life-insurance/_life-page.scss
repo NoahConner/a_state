@@ -1,0 +1,130 @@
+@use '../auto-insurance/auto-subpage';
+
+/* Shared by the revamped Life Insurance pages (main page and sub-pages), on top of the auto sub-page styles */
+
+/* Balanced 12-column card grids: dN = span from 1024px, tN = span from 640px, so rows are always full */
+.lf-g{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.lf-g.lf-g.lf-g{grid-template-columns:repeat(12,minmax(0,1fr))}
+.lf-g > li{grid-column:1/-1;min-width:0}
+@media (min-width:640px) and (max-width:1023px){
+  .lf-g > .t6{grid-column:span 6}
+  .lf-g > .t12{grid-column:1/-1}
+}
+@media (min-width:1024px){
+  .lf-g > .d3{grid-column:span 3}
+  .lf-g > .d4{grid-column:span 4}
+  .lf-g > .d6{grid-column:span 6}
+  .lf-g > .d12{grid-column:1/-1}
+}
+.ai-checks.lf-g{gap:10px}
+.ai-xlist.lf-g{gap:10px 24px}
+
+/* "What is it": heading, text, then the four needs (two across from 640px), then the callout */
+.ai-two.lf-stack{grid-template-columns:minmax(0,1fr);gap:28px}
+.lf-stack > .ai-prose{max-width:860px}
+.lf-need{gap:14px}
+.lf-need .ai-checks li{background:var(--bg-cream)}
+
+/* Callout with a red left border (LIMRA study, cost of waiting) */
+.lf-ex{background:var(--bg-cream);border-left:4px solid var(--red-600);border-radius:var(--r-md);padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.lf-call{max-width:860px;margin:20px 0 0}
+.lf-solo{font-size:17px;line-height:1.65;margin:0}
+
+/* Boxed sub-sections (community property, living benefits, underwriting) */
+.lf-box{margin-top:16px}
+.lf-box h3.ai-sub{margin:0 0 8px}
+.lf-box p{margin:0}
+.ci-note + .lf-box{margin-top:20px}
+
+/* Paragraphs between grids and tables */
+.lf-p{max-width:860px;margin:22px 0 4px;font-size:16px;line-height:1.6}
+.lf-p.lf-first{margin-top:0;margin-bottom:12px}
+.lf-p + .ai-table{margin-top:12px}
+.ai-table + .ai-src{margin-top:12px}
+.ai-src + .ai-cta-row{margin-top:20px}
+
+/* Card titles */
+.lf-types h3,.lf-g h4{font-size:18px}
+.lf-why h3{font-size:17px}
+.lf-not{margin-top:0}
+.lf-not .ai-xlist b{font-weight:700;color:var(--stone-900)}
+
+/* Rate tables: every heading shown, numbers right-aligned from 640px */
+.lf-d tbody th{color:var(--stone-900)}
+@media (min-width:640px){
+  .ai-table.lf-d td,.ai-table.lf-d thead th:not(:first-child){text-align:right}
+}
+
+/* How to switch: three steps across from 768px */
+@media (min-width:768px){
+  .ai-steps.lf-s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ai-steps.lf-s3 li{flex-direction:column}
+}
+
+/* ---- Sub-page pieces (term, whole, ...) ----
+   (moved from term-life-insurance.scss so every life sub-page can use them) */
+
+/* Second sub-heading in a section (term ends, optional riders) */
+.lf-g + .ci-note{margin-top:18px}
+.ai-sub.lf-sub2{margin-top:32px}
+
+/* "Lower your cost" checks sit on a white section */
+.lf-grey li{background:var(--bg-cream)}
+
+/* Cost: paragraph and source with no table between them */
+.lf-p.lf-first + .ai-src{margin-top:4px}
+
+/* Term vs whole life: the term column is highlighted; on phones each row stacks its two values */
+.lf-vs tbody th{color:var(--stone-900)}
+.lf-vs td.hi{font-weight:700;color:var(--stone-900)}
+@media (min-width:640px){
+  .ai-table.lf-vs td,.ai-table.lf-vs thead th,.ai-table.lf-d.lf-vs thead th:not(:first-child){text-align:left}
+  .lf-vs tbody th{width:28%}
+  .lf-vs tbody th,.lf-vs td{vertical-align:top}
+}
+@media (max-width:639px){
+  .ai-table.lf-vs tbody tr{grid-template-columns:1fr}
+  .ai-table.lf-n3 tbody tr{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* Four-way comparison: equal columns */
+@media (min-width:768px){
+  .ai-table.lf-vs.lf-n4 table{table-layout:fixed}
+  .ai-table.lf-vs.lf-n4 thead th:first-child{width:20%}
+}
+/* Links in the dark table heading */
+.ai-table thead th a{color:var(--white)}
+
+/* "Is it worth it": two fit cards side by side from 768px; the second uses grey arrow icons */
+.lf-pair{display:grid;gap:16px}
+@media (min-width:768px){.lf-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.lf-fit h3{font-size:18px;margin:0 0 12px}
+.lf-fit .ai-checks li{background:var(--bg-cream)}
+.lf-alt .ai-checks .icon-sm{background:var(--stone-700)}
+.lf-pair + .lf-p{margin-top:20px}
+
+/* Full-width cards one under the other ("How it works", "Covered / Not covered") */
+.lf-pair.lf-stack{grid-template-columns:minmax(0,1fr)}
+.lf-stack + .lf-pair,.lf-box + .lf-pair{margin-top:16px}
+.ai-src + .lf-pair,.ai-src + .lf-box{margin-top:24px}
+.lf-p + .ai-checks,.lf-p + .lf-g{margin-top:18px}
+.ai-table + .lf-g{margin-top:16px}
+
+/* A sub-heading after a card, list or table starts a new group */
+.lf-pair + .ai-sub,.lf-stack + .ai-sub,.lf-box + .ai-sub,.lf-g + .ai-sub,.ai-table + .ai-sub{margin-top:32px}
+
+/* On white sections: check-list cards are white with a border so the grey items inside stand out,
+   and check lists outside a card get grey items */
+.bg-white .ai-card.lf-need,.bg-white .ai-card.lf-fit,.bg-white .ai-card.lf-box{background:var(--white);border-color:var(--stone-200)}
+.bg-white .hf-container > .ai-checks li{background:var(--bg-cream)}
+
+/* Step cards turn grey on a white section so they stand out (as in the prototype) */
+.bg-white .ai-steps li{background:var(--bg-cream);box-shadow:none}
+
+/* Two-column cost table (service and price): on phones the label sits left and the price right */
+@media (max-width:639px){
+  .ai-table.lf-kv tbody tr{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .ai-table.lf-kv tbody th{grid-column:auto}
+  .ai-table.lf-kv td{text-align:right;align-items:flex-end}
+  .ai-table.lf-kv .lbl{display:none}
+}

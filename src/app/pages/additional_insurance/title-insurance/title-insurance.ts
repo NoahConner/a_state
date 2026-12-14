@@ -1,6 +1,6 @@
-import { Language } from '../../../services/language';
-import { Component, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { Component } from '@angular/core';
+import { TITLE_PRODUCTS } from '../../../components/quote-form/quote-form';
+import { AutoContentPage } from '../../auto-insurance/auto-content-page';
 
 @Component({
   selector: 'app-title-insurance',
@@ -8,121 +8,32 @@ import { TranslateService } from '@ngx-translate/core';
   templateUrl: './title-insurance.html',
   styleUrl: './title-insurance.scss',
 })
-export class TitleInsurance {
+export class TitleInsurance extends AutoContentPage {
+  protected readonly ns = 'TITLE_PAGE';
+  protected readonly pageRoute = 'titleInsurance';
+  protected readonly crumbRoutes = ['home', 'titleInsurance'];
+  protected readonly serviceType = 'Title Insurance';
+  protected readonly schemaId = 'title-insurance-structured-data';
+  readonly otpIds = ['what-is', 'title-problems', 'coverage', 'not-covered', 'types', 'cost', 'compare', 'rate-factors', 'lower-cost', 'what-to-know', 'why-astate', 'steps', 'faqs'];
 
-  constructor(public languageService: Language, private translate: TranslateService) { }
+  readonly products = TITLE_PRODUCTS;
 
-
-  chunkArray(array: any[], size: number) {
-    const result = [];
-    for (let i = 0; i < array.length; i += size) {
-      result.push(array.slice(i, i + size));
-    }
-    return result;
-  }
-  chips = [
-    { name: 'TITLE_INSURANCE.BANNER.CHIPS.PUBLIC_CONSTRUCTION', icon: 'fas fa-car' },
-    { name: 'TITLE_INSURANCE.BANNER.CHIPS.PRIVATE_CONSTRUCTION', icon: 'fas fa-house' },
-    { name: 'TITLE_INSURANCE.BANNER.CHIPS.FEDERAL_PROJECT', icon: 'fas fa-building' },
-    { name: 'TITLE_INSURANCE.BANNER.CHIPS.STATE_MUNICIPAL', icon: 'fas fa-heart' },
-    { name: 'TITLE_INSURANCE.BANNER.CHIPS.SUBCONTRACTOR', icon: 'fas fa-notes-medical' },
-    { name: 'TITLE_INSURANCE.BANNER.CHIPS.OTHER', icon: 'fas fa-file-contract' },
-  ];
-
-
-
-
-  impactFactorsKeys = [
-    'BID_AMOUNT',
-    'CREDIT_SCORE',
-    'PROJECT_TYPE',
-    'PUBLIC_VS_PRIVATE',
-    'FINANCIAL_STRENGTH',
-    'EXPERIENCE',
-    'CLAIMS_HISTORY',
-    'COMPLEXITY',
-    'OUTSTANDING_BONDS',
-    'UNDERWRITING'
-  ];
-
-
-
-  discountKeys = [
-    'CREDIT',
-    'FINANCIALS',
-    'TRACK_RECORD',
-    'CASH_RESERVES',
-    'CLAIMS_HISTORY',
-    'START_SMALL',
-    'BUNDLE',
-    'INDEPENDENT_AGENT',
-    'RELATIONSHIP',
-    'SPECIALIST'
-  ];
-
-
-
-  notCoveredKeys = [
-    'POOR_WORKMANSHIP',
-    'NON_PAYMENT_SUBS',
-    'WORKER_INJURY',
-    "THIRD_PARTY_DAMAGE",
-    "EQUIPMENT_THEFT",
-    "DESIGN_ERRORS",
-    "FORCE_MAJEURE",
-    "CHANGE_ORDERS",
-    "CONTRACTOR_INSOLVENCY",
-    "ENVIRONMENTAL"
-
-
-
-  ];
-
-
-
-
-  agentComparisonData = [
-    'ACCESS_MULTIPLE',
-    'SHOPS_LOWEST',
-    'IMPERFECT_CREDIT',
-    'LITTLE_MILLER',
-    'TIGHT_DEADLINES',
-    'BILINGUAL',
-    'LOCAL_EXPERTISE',
-    'TRANSITION_BONDS',
-    'ALL_PROJECT_TYPES',
-    'GROWTH_REVIEW',
-    'COST_TO_YOU',
-    'LONG_TERM'
-  ];
-
-  factorComparisonKeys = [
-    'WHO_PROTECTS',
-    'WHEN_REQUIRED',
-    'GUARANTEES',
-    'PUBLIC_PROJECTS',
-    'PRIVATE_PROJECTS',
-    'TRIGGERED_BY',
-    'COVERAGE_DURATION',
-    'COST_RANGE',
-    'LITTLE_MILLER',
-    'ISSUED_BY'
-  ];
-
-
-  switchSteps = [
-    'STEP_1',
-    'STEP_2',
-    'STEP_3',
-  ];
-
-  faqList = [
-    'FAQ1',
-    'FAQ2',
-  ];
-
-
-  getRoute(page: string) {
-    return this.languageService.getRoute(page);
-  }
+  // Card icons and 12-column grid spans (dN = desktop, tN = tablet), in the order of the translation items.
+  readonly whatSpans = ['d6 t6', 'd6 t6', 'd6 t6', 'd6 t6', 'd12 t12'];
+  readonly problemIcons = ['i-dollar', 'i-wrench', 'i-doc', 'i-users', 'i-alert'];
+  readonly problemSpans = ['d4 t6', 'd4 t6', 'd4 t6', 'd6 t6', 'd6 t12'];
+  readonly mostIcons = ['i-dollar', 'i-alert', 'i-doc', 'i-users', 'i-id', 'i-scale'];
+  readonly mostSpans = ['d4 t6', 'd4 t6', 'd4 t6', 'd4 t6', 'd4 t6', 'd4 t6'];
+  readonly extraIcons = ['i-pin'];
+  readonly extraSpans = ['d12 t12'];
+  readonly notSpans = ['d6 t6', 'd6 t6', 'd6 t6', 'd6 t6', 'd6 t6', 'd6 t6', 'd6 t6', 'd6 t6'];
+  readonly typeIcons = ['i-home', 'i-dollar', 'i-layers', 'i-cal', 'i-wrench', 'i-briefcase', 'i-shield'];
+  readonly typeSpans = ['d3 t6', 'd3 t6', 'd3 t6', 'd3 t6', 'd4 t6', 'd4 t6', 'd4 t12'];
+  readonly factorIcons = ['i-dollar', 'i-doc', 'i-layers', 'i-shield', 'i-briefcase'];
+  readonly factorSpans = ['d4 t6', 'd4 t6', 'd4 t6', 'd6 t6', 'd6 t12'];
+  readonly saveSpans = ['d6 t6', 'd6 t6', 'd6 t6', 'd6 t6', 'd6 t6', 'd6 t6'];
+  readonly knowIcons = ['i-search', 'i-pin', 'i-shield', 'i-home', 'i-alert'];
+  readonly knowSpans = ['d4 t6', 'd4 t6', 'd4 t6', 'd6 t6', 'd6 t12'];
+  readonly whyIcons = ['i-layers', 'i-id', 'i-chat', 'i-users', 'i-home', 'i-pin', 'i-star'];
+  readonly whySpans = ['d3 t6', 'd3 t6', 'd3 t6', 'd3 t6', 'd4 t6', 'd4 t6', 'd4 t12'];
 }

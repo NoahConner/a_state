@@ -1,6 +1,9 @@
-import { Language } from '../../../services/language';
-import { Component, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { Component } from '@angular/core';
+import { NOTARY_BOND_PRODUCTS } from '../../../components/quote-form/quote-form';
+import { AutoContentPage } from '../../auto-insurance/auto-content-page';
+
+/** Repeats `cls` `n` times (grid span classes for a card list). */
+const rep = (cls: string, n: number) => Array(n).fill(cls);
 
 @Component({
   selector: 'app-notary-bonds',
@@ -8,114 +11,26 @@ import { TranslateService } from '@ngx-translate/core';
   templateUrl: './notary-bonds.html',
   styleUrl: './notary-bonds.scss',
 })
-export class NotaryBonds {
+export class NotaryBonds extends AutoContentPage {
+  protected readonly ns = 'NOTARY_BONDS_PAGE';
+  protected readonly pageRoute = 'notaryBonds';
+  protected readonly crumbRoutes = ['home', 'suretyBondInsurance', 'commercialSuretyBonds', 'notaryBonds'];
+  protected readonly serviceType = 'Texas Notary Bonds';
+  protected readonly schemaId = 'notary-bonds-structured-data';
+  readonly otpIds = ['what-is', 'required', 'coverage', 'who-needs', 'cost', 'compare', 'tips',
+    'independent', 'why-astate', 'steps', 'faqs'];
 
-  constructor(public languageService: Language, private translate: TranslateService) { }
+  readonly products = NOTARY_BOND_PRODUCTS;
 
+  // Icons per card list, in the order of the translation items.
+  readonly whoIcons = ['i-scale', 'i-cal', 'i-scale', 'i-dollar', 'i-briefcase'];
+  readonly whyIcons = ['i-layers', 'i-id', 'i-chat', 'i-shield', 'i-scale', 'i-pin', 'i-star'];
 
-  chunkArray(array: any[], size: number) {
-    const result = [];
-    for (let i = 0; i < array.length; i += size) {
-      result.push(array.slice(i, i + size));
-    }
-    return result;
-  }
-  chips = [
-    { name: 'NOTARY_BONDS.BANNER.CHIPS.TRADITIONAL', icon: 'fas fa-car' },
-    { name: 'NOTARY_BONDS.BANNER.CHIPS.ENOTARY', icon: 'fas fa-house' },
-    { name: 'NOTARY_BONDS.BANNER.CHIPS.RON', icon: 'fas fa-building' },
-    { name: 'NOTARY_BONDS.BANNER.CHIPS.NOTARY_EANDO', icon: 'fas fa-heart' },
-    { name: 'NOTARY_BONDS.BANNER.CHIPS.MOBILE_NOTARY', icon: 'fas fa-notes-medical' },
-    { name: 'NOTARY_BONDS.BANNER.CHIPS.OTHER', icon: 'fas fa-file-contract' },
-  ];
-
-  impactFactorsKeys = [
-      'BOND_AMOUNT',
-      'TERM_LENGTH',
-      'COMMISSION_TYPE',
-      'EANDO_BUNDLED',
-      'CLAIMS_HISTORY',
-      'DOCUMENT_VOLUME',
-      'LOAN_SIGNING',
-      'UNDERWRITING',
-      'COUNTY_REGION',
-      'STANDALONE_VS_PACKAGE'
-  ];
-
-  discountKeys = [
-    'COMPLETE_APPLICATION',
-    'RIGHT_AMOUNT',
-    'BUNDLE',
-    'COMPARE_CARRIERS',
-    'FOUR_YEAR_TERM',
-    'CLEAN_RECORD',
-    'INDEPENDENT_AGENT',
-    'APPLY_ONLINE',
-    'RENEW_EARLY',
-    'SPECIALIST'
-  ];
-
-  notCoveredKeys = [
-    'INTENTIONAL_FRAUD',
-    'PERSONAL_PROTECTION',
-    'LEGAL_DEFENSE',
-    'EXCEED_BOND_AMOUNT',
-    'CLAIMS_EXCEEDING',
-    'BUSINESS_LOSSES',
-    'CYBER_ERRORS',
-    'IDENTITY_THEFT',
-    'EXPIRED_BOND',
-    'OUTSIDE_AUTHORITY' 
-  ];
-
-
-
-  agentComparisonData = [
-    'ACCESS_MULTIPLE',
-    'SHOPS_LOWEST',
-    'BUNDLES_EANDO',
-    'TEXAS_REQUIREMENTS',
-    'SAME_DAY',
-    'BILINGUAL',
-    'ALL_COMMISSIONS',
-    'LOAN_SIGNING',
-    'RENEWAL_REMINDERS',
-    'COST_TO_YOU',
-    'LOCAL_EXPERTISE',
-    'LONG_TERM'
-  ];
-
-
-  factorComparisonKeys = [
-    'WHO_PROTECTS',
-    'REQUIRED_BY_LAW',
-    'COVERS_ERRORS',
-    'COVERS_MISCONDUCT',
-    'LEGAL_DEFENSE',
-    'PAYS_CLAIMS_DIRECTLY',
-    'REIMBURSES_SURETY',
-    'COVERAGE_AMOUNT',
-    'ANNUAL_COST',
-    'RECOMMENDED_FOR',
-    'COVERS_RON',
-    'BEST_FOR'
-  ];
- 
-
-
-  switchSteps = [
-    'STEP_1',
-    'STEP_2',
-    'STEP_3',
-  ];
-
-  faqList = [
-    'FAQ1',
-    'FAQ2',
-  ];
-
-
-  getRoute(page: string) {
-    return this.languageService.getRoute(page);
-  }
+  // Grid spans (12 columns): dN = desktop span, tN = tablet span, so every row is full.
+  readonly partySpans = ['d4 t6', 'd4 t6', 'd4 t12'];
+  readonly coverSpans = ['d6 t6', 'd6 t6', 'd12 t12'];
+  readonly notSpans = [...rep('d6 t6', 4), 'd12 t12'];
+  readonly whoSpans = ['d4 t6', 'd4 t6', 'd4 t6', 'd6 t6', 'd6 t12'];
+  readonly tipSpans = rep('d6 t6', 6);
+  readonly whySpans = [...rep('d3 t6', 4), 'd4 t6', 'd4 t6', 'd4 t12'];
 }

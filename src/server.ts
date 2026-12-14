@@ -19,6 +19,39 @@ app.set('trust proxy', true);
 const angularApp = new AngularNodeAppEngine();
 
 /**
+ * Old page URLs that moved. Keys have no trailing slash; the target is the new canonical path.
+ */
+const MOVED_PAGES: Record<string, string> = {
+  '/health-insurance/small-business-health-insurance': '/health-insurance/small-business-group-insurance/',
+  '/es/seguros-de-salud/seguro-de-salud-para-pequenos-negocios':
+    '/es/seguros-de-salud/seguro-de-grupo-para-pequenas-empresas/',
+  '/surety-bonds/bid-bonds': '/surety-bonds/contract-bonds/bid-bonds/',
+  '/es/fianzas/fianzas-de-licitacion': '/es/fianzas/fianzas-de-contrato/fianzas-de-oferta/',
+  '/surety-bonds/performance-payment-bonds': '/surety-bonds/contract-bonds/performance-payment-bonds/',
+  '/surety-bonds/commercial-surety-bonds': '/surety-bonds/commercial-bonds/',
+  '/surety-bonds/notary-bonds': '/surety-bonds/commercial-bonds/notary-bonds/',
+  '/es/fianzas/fianzas-notariales': '/es/fianzas/fianzas-comerciales/fianzas-notariales/',
+  '/es/fianzas/fianzas-de-cumplimiento-y-pago':
+    '/es/fianzas/fianzas-de-contrato/fianzas-de-cumplimiento-y-pago/',
+};
+
+/**
+ * 301 moved pages to their new URL (query string kept). Runs before the canonical-host redirect,
+ * which then fixes host and protocol on the next request if needed.
+ */
+app.use((req, res, next) => {
+  const target = req.method === 'GET' || req.method === 'HEAD'
+    ? MOVED_PAGES[req.path.replace(/\/+$/, '').toLowerCase()]
+    : undefined;
+  if (!target) {
+    next();
+    return;
+  }
+  const query = req.originalUrl.slice(req.path.length);
+  res.redirect(301, target + query);
+});
+
+/**
  * Redirect production traffic to the single canonical host and URL shape.
  */
 app.use((req, res, next) => {

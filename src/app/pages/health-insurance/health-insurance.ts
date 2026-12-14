@@ -1,6 +1,9 @@
-import { Language } from '../../services/language';
-import { Component, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { Component } from '@angular/core';
+import { HEALTH_PRODUCTS } from '../../components/quote-form/quote-form';
+import { AutoContentPage } from '../auto-insurance/auto-content-page';
+
+/** Repeats `cls` `n` times (grid span classes for a card list). */
+const rep = (cls: string, n: number) => Array(n).fill(cls);
 
 @Component({
   selector: 'app-health-insurance',
@@ -8,160 +11,38 @@ import { TranslateService } from '@ngx-translate/core';
   templateUrl: './health-insurance.html',
   styleUrl: './health-insurance.scss',
 })
-export class HealthInsurance implements OnInit {
-  optionalCoveragesChunks: any[][] = [];
+export class HealthInsurance extends AutoContentPage {
+  protected readonly ns = 'HEALTH_PAGE';
+  protected readonly pageRoute = 'healthInsurance';
+  protected readonly crumbRoutes = ['home', 'healthInsurance'];
+  protected readonly serviceType = 'Health insurance';
+  protected readonly schemaId = 'health-structured-data';
+  readonly otpIds = ['changes-2027', 'required', 'coverage', 'enroll', 'types', 'subsidies', 'cost', 'rate-factors',
+    'lower-cost', 'ways-to-enroll', 'why-astate', 'steps', 'faqs'];
 
+  readonly products = HEALTH_PRODUCTS;
 
-  constructor(public languageService: Language, private translate: TranslateService) { }
-
-  ngOnInit() {
-    this.translate.onLangChange.subscribe(() => {
-      this.loadOptionalCoverages();
-    });
-    this.loadOptionalCoverages();
-  }
-
-  loadOptionalCoverages() {
-    this.translate.get('HEALTH_INSURANCE.COVERAGES.OPTIONAL.LIST').subscribe((list: any[]) => {
-      if (Array.isArray(list)) {
-        this.optionalCoveragesChunks = this.chunkArray(list, 3);
-      }
-    });
-  }
-
-
-
-
-  chunkArray(array: any[], size: number) {
-    const result = [];
-    for (let i = 0; i < array.length; i += size) {
-      result.push(array.slice(i, i + size));
-    }
-    return result;
-  }
-  chips = [
-    { name: 'HEALTH_INSURANCE.BANNER.CHIPS.INDIVIDUAL_FAMILY', icon: 'fas fa-car' },
-    { name: 'HEALTH_INSURANCE.BANNER.CHIPS.MEDICARE_SUPPLEMENT', icon: 'fas fa-house' },
-    { name: 'HEALTH_INSURANCE.BANNER.CHIPS.SHORT_TERM', icon: 'fas fa-building' },
-    { name: 'HEALTH_INSURANCE.BANNER.CHIPS.DENTAL_VISION', icon: 'fas fa-heart' },
-    { name: 'HEALTH_INSURANCE.BANNER.CHIPS.GROUP_EMPLOYER', icon: 'fas fa-notes-medical' },
-    { name: 'HEALTH_INSURANCE.BANNER.CHIPS.OTHER', icon: 'fas fa-file-contract' },
+  // Icons per card list, in the order of the translation items.
+  /** One list per group of `HEALTH_PAGE.TYPES.GROUPS`. */
+  readonly typeIcons = [
+    ['i-chart', 'i-health', 'i-users', 'i-health'],
+    ['i-heart-hand', 'i-doc'],
+    ['i-briefcase', 'i-wrench'],
+    ['i-health', 'i-globe'],
   ];
+  readonly subsidyIcons = ['i-dollar', 'i-layers', 'i-heart-hand', 'i-users'];
+  readonly factorIcons = ['i-cal', 'i-dollar', 'i-flame', 'i-users', 'i-shield'];
+  readonly whyIcons = ['i-layers', 'i-scale', 'i-chat', 'i-shield', 'i-dollar', 'i-pin', 'i-star'];
 
-  rates = [
-    { age: "21", bronze: "$332", silver: "$459", gold: "$409" },
-    { age: "30", bronze: "$376", silver: "$521", gold: "$464" },
-    { age: "40", bronze: "$424", silver: "$587", gold: "$523" },
-    { age: "50", bronze: "$592", silver: "$820", gold: "$731" },
-    { age: "60", bronze: "$900", silver: "$1,246", gold: "$1,110" }
-  ];
-  providerRates = [
-    { company: "<a href='https://www.christushealthplan.org/' target='_blank' rel='nofollow'>Christus Health Plan</a>", monthly: "$553", annual: "$6,636" },
-    { company: "<a href='https://senderohealth.com/' target='_blank' rel='nofollow'>Sendero Health Plans</a>", monthly: "$612", annual: "$7,344" },
-    { company: "<a href='https://www.communityhealthchoice.org/' target='_blank' rel='nofollow'>Community Health Choice</a>", monthly: "$616", annual: "$7,392" },
-    { company: "<a href='https://exchange.imperialhealthplan.com/texas/' target='_blank' rel='nofollow'>Imperial Insurance Companies</a>", monthly: "$618", annual: "$7,416" },
-    { company: "<a href='https://communityfirsthealthplans.com/' target='_blank' rel='nofollow'>Community First</a>", monthly: "$658", annual: "$7,896" },
-    { company: "<a href='https://www.uhc.com/' target='_blank' rel='nofollow'>UnitedHealthcare</a>", monthly: "$662", annual: "$7,944" },
-    { company: "<a href='https://www.wellcare.com/' target='_blank' rel='nofollow'>Wellcare Health</a>", monthly: "$666", annual: "$7,992" }
-  ];
-
-
-
-  impactFactorsKeys = [
-    'AGE',
-    'LOCATION',
-    'TOBACCO_USE',
-    'PLAN_TYPE',
-    'COVERAGE_LEVEL',
-    'DEDUCTIBLE',
-    'FAMILY_SIZE',
-    'INCOME',
-    'EMPLOYER',
-    'HEALTH_STATUS',
-    'PRE_EXISTING',
-    'NETWORK',
-    'ADDONS',
-    'START_DATE',
-    'INSURANCE_HISTORY',
-  ];
-  discountKeys = [
-    'ACA_SUBSIDY',
-    'CSR',
-    'MEDICAID_CHIP',
-    'EMPLOYER_CONTRIBUTION',
-    'HSA_SAVINGS',
-    'FSA_SAVINGS',
-    'TOBACCO_FREE',
-    'ANNUAL_PAYMENT',
-    'AUTO_PAY',
-    'PAPERLESS',
-    'BUNDLING',
-    'HIGH_DEDUCTIBLE',
-    'WELLNESS',
-    'STUDENT',
-    'GROUP_ASSOCIATION',
-    'LOYALTY',
-    'EARLY_ENROLLMENT',
-    'TELEMEDICINE'
-  ];
-  notCoveredKeys = [
-    'PREMIUM',
-    'DEDUCTIBLE',
-    'COPAY',
-    'COINSURANCE',
-    'OUT_OF_POCKET_MAX',
-    'NETWORK',
-    'HMO_VS_PPO',
-    'OPEN_ENROLLMENT',
-    'SUBSIDY',
-    'HSA',
-  ];
-  agentComparisonData = [
-    'CARRIERS',
-    'PRICE_COMPARISON',
-    'PLAN_TYPES',
-    'SUBSIDY_ACA',
-    'MEDICARE_OPTIONS',
-    'SHORT_TERM_PLANS',
-    'DENTAL_VISION',
-    'LOW_INCOME_MEDICAID',
-    'HIGH_RISK',
-    'PRE_EXISTING',
-    'NETWORK',
-    'LOYALTY',
-    'RENEWAL',
-    'CLAIMS',
-    'OPEN_ENROLLMENT',
-    'SWITCHING',
-    'LOCAL',
-    'MULTILINGUAL'
-  ];
-  industryCoverageKeys = [
-    'INDIVIDUAL',
-    'FAMILY',
-    'SMALL_BUSINESS',
-    'EMPLOYER_GROUP',
-    'TRAVEL',
-    'MEDICARE_SUPP',
-    'SHORT_TERM',
-    'DENTAL_VISION',
-    'ACA_MARKETPLACE'
-  ];
-  switchSteps = [
-    'STEP_1',
-    'STEP_2',
-    'STEP_3',
-  ];
-
-  faqList = [
-    'FAQ1',
-    'FAQ2',
-    'FAQ3',
-    'FAQ4',
-  ];
-
-
-  getRoute(page: string) {
-    return this.languageService.getRoute(page);
-  }
+  // Grid spans (12 columns): dN = desktop span, tN = tablet span, so every row is full.
+  readonly changeSpans = [...rep('d6 t6', 4), 'd12 t12'];
+  readonly ehbSpans = rep('d6 t6', 10);
+  readonly notSpans = [...rep('d6 t6', 4), 'd12 t12'];
+  readonly qleSpans = [...rep('d6 t6', 4), 'd12 t12'];
+  readonly missedSpans = rep('d6 t6', 4);
+  readonly typeSpans = [rep('d3 t6', 4), rep('d6 t6', 2), rep('d6 t6', 2), rep('d6 t6', 2)];
+  readonly subsidySpans = rep('d6 t6', 4);
+  readonly factorSpans = [...rep('d4 t6', 3), 'd6 t6', 'd6 t12'];
+  readonly lowerSpans = [...rep('d6 t6', 6), 'd12 t12'];
+  readonly whySpans = [...rep('d3 t6', 4), 'd4 t6', 'd4 t6', 'd4 t12'];
 }

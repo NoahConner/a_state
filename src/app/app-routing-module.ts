@@ -123,11 +123,14 @@ import { TravelHealthInsurance } from './pages/health-insurance/travel-health-in
 import { AcaMarketplacePlansInsurance } from './pages/health-insurance/aca-marketplace-plans-insurance/aca-marketplace-plans-insurance';
 import { PerformanceBondsPaymentBonds } from './pages/surety-bond-insurance/performance-bonds-payment-bonds/performance-bonds-payment-bonds';
 import { BidBonds } from './pages/surety-bond-insurance/bid-bonds/bid-bonds';
+import { ContractBonds } from './pages/surety-bond-insurance/contract-bonds/contract-bonds';
 import { NotaryBonds } from './pages/surety-bond-insurance/notary-bonds/notary-bonds';
 import { CommercialSuretyBonds } from './pages/surety-bond-insurance/commercial-surety-bonds/commercial-surety-bonds';
+import { LicensePermitBonds } from './pages/surety-bond-insurance/license-permit-bonds/license-permit-bonds';
 import { TitleInsurance } from './pages/additional_insurance/title-insurance/title-insurance';
 import { TitleTransfer } from './pages/additional_insurance/title-transfer/title-transfer';
 import { PetInsurance } from './pages/additional_insurance/pet-insurance/pet-insurance';
+import { IdentityTheftProtection } from './pages/additional_insurance/identity-theft-protection/identity-theft-protection';
 import { HoustonTx } from './pages/auto-insurance/houston-tx/houston-tx';
 import { SanAntonioTx } from './pages/auto-insurance/san-antonio-tx/san-antonio-tx';
 import { DallasTx } from './pages/auto-insurance/dallas-tx/dallas-tx';
@@ -265,6 +268,7 @@ const routes: Routes = [
   { path: 'title-insurance', component: TitleInsurance, data: { metaPage: 'titleInsurance' } },
   { path: 'title-transfer', component: TitleTransfer, data: { metaPage: 'titleTransfer' } },
   { path: 'pet-insurance', component: PetInsurance, data: { metaPage: 'petInsurance' } },
+  { path: 'identity-theft-protection', component: IdentityTheftProtection, data: { metaPage: 'identityTheftProtection' } },
   // { path: 'auto-insurance', component: AutoInsurance },
   // { path: 'homeowners-insurance', component: HomeInsurance },
   // { path: 'commercial-insurance', component: CommercialInsurance },
@@ -279,7 +283,7 @@ const routes: Routes = [
         data: { metaPage: 'familyHealthInsurance' },
       },
       {
-        path: 'small-business-health-insurance',
+        path: 'small-business-group-insurance',
         component: SmallBusinessHealthInsurance,
         data: { metaPage: 'smallBusinessHealthInsurance' },
       },
@@ -326,17 +330,23 @@ const routes: Routes = [
     children: [
       { path: '', component: SuretyBondInsurance, data: { metaPage: 'suretyBonds' } },
       {
-        path: 'performance-payment-bonds',
+        path: 'contract-bonds/performance-payment-bonds',
         component: PerformanceBondsPaymentBonds,
         data: { metaPage: 'performanceBondsPaymentBonds' },
       },
       {
-        path: 'commercial-surety-bonds',
+        path: 'commercial-bonds',
         component: CommercialSuretyBonds,
         data: { metaPage: 'commercialSuretyBonds' },
       },
-      { path: 'bid-bonds', component: BidBonds, data: { metaPage: 'bidBonds' } },
-      { path: 'notary-bonds', component: NotaryBonds, data: { metaPage: 'notaryBonds' } },
+      {
+        path: 'commercial-bonds/license-permit-bonds',
+        component: LicensePermitBonds,
+        data: { metaPage: 'licensePermitBonds' },
+      },
+      { path: 'contract-bonds', component: ContractBonds, data: { metaPage: 'contractBonds' } },
+      { path: 'contract-bonds/bid-bonds', component: BidBonds, data: { metaPage: 'bidBonds' } },
+      { path: 'commercial-bonds/notary-bonds', component: NotaryBonds, data: { metaPage: 'notaryBonds' } },
     ],
   },
 
@@ -1393,7 +1403,7 @@ const routes: Routes = [
             data: { metaPage: 'familyHealthInsurance' },
           },
           {
-            path: 'seguro-de-salud-para-pequenos-negocios',
+            path: 'seguro-de-grupo-para-pequenas-empresas',
             component: SmallBusinessHealthInsurance,
             data: { metaPage: 'smallBusinessHealthInsurance' },
           },
@@ -1439,7 +1449,7 @@ const routes: Routes = [
         children: [
           { path: '', component: SuretyBondInsurance, data: { metaPage: 'suretyBonds' } },
           {
-            path: 'fianzas-de-cumplimiento-y-pago',
+            path: 'fianzas-de-contrato/fianzas-de-cumplimiento-y-pago',
             component: PerformanceBondsPaymentBonds,
             data: { metaPage: 'performanceBondsPaymentBonds' },
           },
@@ -1448,8 +1458,14 @@ const routes: Routes = [
             component: CommercialSuretyBonds,
             data: { metaPage: 'commercialSuretyBonds' },
           },
-          { path: 'fianzas-de-licitacion', component: BidBonds, data: { metaPage: 'bidBonds' } },
-          { path: 'fianzas-notariales', component: NotaryBonds, data: { metaPage: 'notaryBonds' } },
+          {
+            path: 'fianzas-comerciales/fianzas-de-licencias-y-permisos',
+            component: LicensePermitBonds,
+            data: { metaPage: 'licensePermitBonds' },
+          },
+          { path: 'fianzas-de-contrato', component: ContractBonds, data: { metaPage: 'contractBonds' } },
+          { path: 'fianzas-de-contrato/fianzas-de-oferta', component: BidBonds, data: { metaPage: 'bidBonds' } },
+          { path: 'fianzas-comerciales/fianzas-notariales', component: NotaryBonds, data: { metaPage: 'notaryBonds' } },
         ],
       },
       {
@@ -1502,6 +1518,7 @@ const routes: Routes = [
       { path: 'seguro-de-titulo', component: TitleInsurance, data: { metaPage: 'titleInsurance' } },
       { path: 'traspaso-de-titulo', component: TitleTransfer, data: { metaPage: 'titleTransfer' } },
       { path: 'seguro-para-mascotas', component: PetInsurance, data: { metaPage: 'petInsurance' } },
+      { path: 'proteccion-contra-robo-de-identidad', component: IdentityTheftProtection, data: { metaPage: 'identityTheftProtection' } },
     ],
   },
 
@@ -1963,8 +1980,8 @@ export const routeTranslations: Record<string, Record<string, string>> = {
     es: 'seguros-de-salud/seguro-de-salud-familiar',
   },
   smallBusinessHealthInsurance: {
-    en: 'health-insurance/small-business-health-insurance',
-    es: 'seguros-de-salud/seguro-de-salud-para-pequenos-negocios',
+    en: 'health-insurance/small-business-group-insurance',
+    es: 'seguros-de-salud/seguro-de-grupo-para-pequenas-empresas',
   },
   medicareSupplementInsurance: {
     en: 'health-insurance/medicare-supplement-medigap-insurance',
@@ -1999,20 +2016,28 @@ export const routeTranslations: Record<string, Record<string, string>> = {
     es: 'seguros-de-salud/planes-aca-mercado-de-seguros',
   },
   performanceBondsPaymentBonds: {
-    en: 'surety-bonds/performance-payment-bonds',
-    es: 'fianzas/fianzas-de-cumplimiento-y-pago',
+    en: 'surety-bonds/contract-bonds/performance-payment-bonds',
+    es: 'fianzas/fianzas-de-contrato/fianzas-de-cumplimiento-y-pago',
   },
   commercialSuretyBonds: {
-    en: 'surety-bonds/commercial-surety-bonds',
+    en: 'surety-bonds/commercial-bonds',
     es: 'fianzas/fianzas-comerciales',
   },
+  licensePermitBonds: {
+    en: 'surety-bonds/commercial-bonds/license-permit-bonds',
+    es: 'fianzas/fianzas-comerciales/fianzas-de-licencias-y-permisos',
+  },
+  contractBonds: {
+    en: 'surety-bonds/contract-bonds',
+    es: 'fianzas/fianzas-de-contrato',
+  },
   bidBonds: {
-    en: 'surety-bonds/bid-bonds',
-    es: 'fianzas/fianzas-de-licitacion',
+    en: 'surety-bonds/contract-bonds/bid-bonds',
+    es: 'fianzas/fianzas-de-contrato/fianzas-de-oferta',
   },
   notaryBonds: {
-    en: 'surety-bonds/notary-bonds',
-    es: 'fianzas/fianzas-notariales',
+    en: 'surety-bonds/commercial-bonds/notary-bonds',
+    es: 'fianzas/fianzas-comerciales/fianzas-notariales',
   },
   titleInsurance: {
     en: 'title-insurance',
@@ -2025,6 +2050,10 @@ export const routeTranslations: Record<string, Record<string, string>> = {
   petInsurance: {
     en: 'pet-insurance',
     es: 'seguro-para-mascotas',
+  },
+  identityTheftProtection: {
+    en: 'identity-theft-protection',
+    es: 'proteccion-contra-robo-de-identidad',
   },
   houstonTx: {
     en: 'auto-insurance/houston-tx',

@@ -146,6 +146,259 @@ export const HOME_PRODUCTS: Product[] = [
   { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getHomeQuote' },
 ];
 
+/** Life Insurance page: kind of life coverage. */
+export const LIFE_PRODUCTS: Product[] = [
+  { key: 'term-life', icon: 'i-cal', label: 'TERM', finalLabel: 'TERM', quoteRouteKey: 'getLifeQuote' },
+  { key: 'whole-life', icon: 'i-shield', label: 'WHOLE', finalLabel: 'WHOLE', quoteRouteKey: 'getLifeQuote' },
+  { key: 'universal-life', icon: 'i-layers', label: 'UNIVERSAL', finalLabel: 'UNIVERSAL', quoteRouteKey: 'getLifeQuote' },
+  { key: 'final-expense', icon: 'i-heart-hand', label: 'FINAL', finalLabel: 'FINAL', quoteRouteKey: 'getLifeQuote' },
+  { key: 'group-life', icon: 'i-users', label: 'GROUP', finalLabel: 'GROUP', quoteRouteKey: 'getLifeQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getLifeQuote' },
+];
+
+/** Term Life Insurance page: kind of term policy. */
+export const TERM_PRODUCTS: Product[] = [
+  { key: 'level', icon: 'i-layers', label: 'LEVEL', finalLabel: 'LEVEL', quoteRouteKey: 'getLifeQuote' },
+  { key: 'return-of-premium-rop', icon: 'i-dollar', label: 'ROP', finalLabel: 'ROP', quoteRouteKey: 'getLifeQuote' },
+  { key: 'convertible', icon: 'i-route', label: 'CONVERTIBLE', finalLabel: 'CONVERTIBLE', quoteRouteKey: 'getLifeQuote' },
+  { key: 'decreasing', icon: 'i-chart', label: 'DECREASING', finalLabel: 'DECREASING', quoteRouteKey: 'getLifeQuote' },
+  { key: 'renewable', icon: 'i-cal', label: 'RENEWABLE', finalLabel: 'RENEWABLE', quoteRouteKey: 'getLifeQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getLifeQuote' },
+];
+
+/** Whole Life Insurance page: kind of whole life policy. */
+export const WHOLE_PRODUCTS: Product[] = [
+  { key: 'traditional', icon: 'i-shield', label: 'TRADITIONAL', finalLabel: 'TRADITIONAL', quoteRouteKey: 'getLifeQuote' },
+  { key: 'participating', icon: 'i-chart', label: 'PARTICIPATING', finalLabel: 'PARTICIPATING', quoteRouteKey: 'getLifeQuote' },
+  { key: 'limited-pay', icon: 'i-clock', label: 'LIMITED', finalLabel: 'LIMITED', quoteRouteKey: 'getLifeQuote' },
+  { key: 'single-premium', icon: 'i-dollar', label: 'SINGLE', finalLabel: 'SINGLE', quoteRouteKey: 'getLifeQuote' },
+  { key: 'guaranteed-issue', icon: 'i-shield', label: 'GUARANTEED', finalLabel: 'GUARANTEED', quoteRouteKey: 'getLifeQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getLifeQuote' },
+];
+
+/** Universal Life Insurance page: kind of universal life policy (five tiles). */
+export const UNIVERSAL_PRODUCTS: Product[] = [
+  { key: 'guaranteed-gul', icon: 'i-shield', label: 'GUL', finalLabel: 'GUL', quoteRouteKey: 'getLifeQuote' },
+  { key: 'indexed-iul', icon: 'i-chart', label: 'IUL', finalLabel: 'IUL', quoteRouteKey: 'getLifeQuote' },
+  { key: 'current-assumption', icon: 'i-chart', label: 'CURRENT', finalLabel: 'CURRENT', quoteRouteKey: 'getLifeQuote' },
+  { key: 'survivorship', icon: 'i-users', label: 'SURVIVORSHIP', finalLabel: 'SURVIVORSHIP', quoteRouteKey: 'getLifeQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getLifeQuote' },
+];
+
+/** Final Expense Insurance page: kind of final expense policy. */
+export const FINAL_PRODUCTS: Product[] = [
+  { key: 'simplified-issue', icon: 'i-doc', label: 'SIMPLIFIED', finalLabel: 'SIMPLIFIED', quoteRouteKey: 'getLifeQuote' },
+  { key: 'guaranteed-issue', icon: 'i-shield', label: 'GUARANTEED', finalLabel: 'GUARANTEED', quoteRouteKey: 'getLifeQuote' },
+  { key: 'graded-benefit', icon: 'i-layers', label: 'GRADED', finalLabel: 'GRADED', quoteRouteKey: 'getLifeQuote' },
+  { key: 'level-benefit', icon: 'i-layers', label: 'LEVEL', finalLabel: 'LEVEL', quoteRouteKey: 'getLifeQuote' },
+  { key: 'pre-need-funeral', icon: 'i-heart-hand', label: 'PRENEED', finalLabel: 'PRENEED', quoteRouteKey: 'getLifeQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getLifeQuote' },
+];
+
+/** Group Life Insurance page: kind of group life coverage. */
+export const GROUP_PRODUCTS: Product[] = [
+  { key: 'basic-term-life', icon: 'i-shield', label: 'BASIC', finalLabel: 'BASIC', quoteRouteKey: 'getLifeQuote' },
+  { key: 'voluntary-supplemental', icon: 'i-plus', label: 'VOLUNTARY', finalLabel: 'VOLUNTARY', quoteRouteKey: 'getLifeQuote' },
+  { key: 'dependent-life', icon: 'i-users', label: 'DEPENDENT', finalLabel: 'DEPENDENT', quoteRouteKey: 'getLifeQuote' },
+  { key: 'ad-d', icon: 'i-alert', label: 'ADD', finalLabel: 'ADD', quoteRouteKey: 'getLifeQuote' },
+  { key: 'group-universal-life', icon: 'i-users', label: 'GUL', finalLabel: 'GUL', quoteRouteKey: 'getLifeQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getLifeQuote' },
+];
+
+/** Variable Life Insurance page: kind of variable policy. */
+export const VARIABLE_PRODUCTS: Product[] = [
+  { key: 'variable-universal-life-vul', icon: 'i-chart', label: 'VUL', finalLabel: 'VUL', quoteRouteKey: 'getLifeQuote' },
+  { key: 'variable-whole-life', icon: 'i-chart', label: 'VWL', finalLabel: 'VWL', quoteRouteKey: 'getLifeQuote' },
+  { key: 'survivorship-variable-life', icon: 'i-users', label: 'SURVIVORSHIP', finalLabel: 'SURVIVORSHIP', quoteRouteKey: 'getLifeQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getLifeQuote' },
+];
+
+/** Health Insurance page: kind of health coverage. */
+export const HEALTH_PRODUCTS: Product[] = [
+  { key: 'individual-family', icon: 'i-user', label: 'INDIVIDUAL', finalLabel: 'INDIVIDUAL', quoteRouteKey: 'getHealthQuote' },
+  { key: 'medicare-supplement', icon: 'i-heart-hand', label: 'MEDICARE', finalLabel: 'MEDICARE', quoteRouteKey: 'getHealthQuote' },
+  { key: 'short-term', icon: 'i-clock', label: 'SHORT', finalLabel: 'SHORT', quoteRouteKey: 'getHealthQuote' },
+  { key: 'dental-vision', icon: 'i-health', label: 'DENTAL', finalLabel: 'DENTAL', quoteRouteKey: 'getHealthQuote' },
+  { key: 'group-employer', icon: 'i-briefcase', label: 'GROUP', finalLabel: 'GROUP', quoteRouteKey: 'getHealthQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getHealthQuote' },
+];
+
+/** Individual Health Insurance page: plan type. */
+export const INDIVIDUAL_PRODUCTS: Product[] = [
+  { key: 'hmo', icon: 'i-layers', label: 'HMO', finalLabel: 'HMO', quoteRouteKey: 'getHealthQuote' },
+  { key: 'ppo', icon: 'i-layers', label: 'PPO', finalLabel: 'PPO', quoteRouteKey: 'getHealthQuote' },
+  { key: 'epo', icon: 'i-layers', label: 'EPO', finalLabel: 'EPO', quoteRouteKey: 'getHealthQuote' },
+  { key: 'hsa-eligible-plan', icon: 'i-layers', label: 'HSA', finalLabel: 'HSA', quoteRouteKey: 'getHealthQuote' },
+  { key: 'short-term', icon: 'i-clock', label: 'SHORT', finalLabel: 'SHORT', quoteRouteKey: 'getHealthQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getHealthQuote' },
+];
+
+/** Family Health Insurance page: plan type. */
+export const FAMILY_PRODUCTS: Product[] = [
+  { key: 'hmo', icon: 'i-layers', label: 'HMO', finalLabel: 'HMO', quoteRouteKey: 'getHealthQuote' },
+  { key: 'ppo', icon: 'i-layers', label: 'PPO', finalLabel: 'PPO', quoteRouteKey: 'getHealthQuote' },
+  { key: 'epo', icon: 'i-layers', label: 'EPO', finalLabel: 'EPO', quoteRouteKey: 'getHealthQuote' },
+  { key: 'hsa-eligible-plan', icon: 'i-layers', label: 'HSA', finalLabel: 'HSA', quoteRouteKey: 'getHealthQuote' },
+  { key: 'children-s-medicaid-chip', icon: 'i-users', label: 'CHIP', finalLabel: 'CHIP', quoteRouteKey: 'getHealthQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getHealthQuote' },
+];
+
+/** ACA Marketplace Plans page: metal tier. */
+export const ACA_PRODUCTS: Product[] = [
+  { key: 'bronze', icon: 'i-layers', label: 'BRONZE', finalLabel: 'BRONZE', quoteRouteKey: 'getHealthQuote' },
+  { key: 'silver', icon: 'i-layers', label: 'SILVER', finalLabel: 'SILVER', quoteRouteKey: 'getHealthQuote' },
+  { key: 'gold', icon: 'i-layers', label: 'GOLD', finalLabel: 'GOLD', quoteRouteKey: 'getHealthQuote' },
+  { key: 'platinum', icon: 'i-layers', label: 'PLATINUM', finalLabel: 'PLATINUM', quoteRouteKey: 'getHealthQuote' },
+  { key: 'catastrophic', icon: 'i-layers', label: 'CATASTROPHIC', finalLabel: 'CATASTROPHIC', quoteRouteKey: 'getHealthQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getHealthQuote' },
+];
+
+/** Dental & Vision page: coverage wanted. */
+export const DENTAL_PRODUCTS: Product[] = [
+  { key: 'dental-only', icon: 'i-health', label: 'DENTAL', finalLabel: 'DENTAL', quoteRouteKey: 'getHealthQuote' },
+  { key: 'vision-only', icon: 'i-search', label: 'VISION', finalLabel: 'VISION', quoteRouteKey: 'getHealthQuote' },
+  { key: 'dental-vision', icon: 'i-health', label: 'BOTH', finalLabel: 'BOTH', quoteRouteKey: 'getHealthQuote' },
+  { key: 'family-plan', icon: 'i-users', label: 'FAMILY', finalLabel: 'FAMILY', quoteRouteKey: 'getHealthQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getHealthQuote' },
+];
+
+/** Travel Health page: trip or traveler type. */
+export const TRAVEL_PRODUCTS: Product[] = [
+  { key: 'single-trip', icon: 'i-globe', label: 'SINGLE', finalLabel: 'SINGLE', quoteRouteKey: 'getHealthQuote' },
+  { key: 'annual-multi-trip', icon: 'i-globe', label: 'ANNUAL', finalLabel: 'ANNUAL', quoteRouteKey: 'getHealthQuote' },
+  { key: 'long-stay-abroad', icon: 'i-globe', label: 'LONG', finalLabel: 'LONG', quoteRouteKey: 'getHealthQuote' },
+  { key: 'visitors-to-the-us', icon: 'i-globe', label: 'VISITORS', finalLabel: 'VISITORS', quoteRouteKey: 'getHealthQuote' },
+  { key: 'group', icon: 'i-briefcase', label: 'GROUP', finalLabel: 'GROUP', quoteRouteKey: 'getHealthQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getHealthQuote' },
+];
+
+/** Surety Bonds page: bond types. All go to the surety bond quote page. */
+export const SURETY_PRODUCTS: Product[] = [
+  { key: 'license-permit', icon: 'i-id', label: 'LICENSE', finalLabel: 'LICENSE', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'contract-construction', icon: 'i-briefcase', label: 'CONTRACT', finalLabel: 'CONTRACT', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'court-probate', icon: 'i-scale', label: 'COURT', finalLabel: 'COURT', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'notary', icon: 'i-scale', label: 'NOTARY', finalLabel: 'NOTARY', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'fidelity', icon: 'i-users', label: 'FIDELITY', finalLabel: 'FIDELITY', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getSuretyQuote' },
+];
+
+/** Contract Bonds page: bid, performance, payment, maintenance, subdivision. */
+export const CONTRACT_BOND_PRODUCTS: Product[] = [
+  { key: 'bid-bond', icon: 'i-doc', label: 'BID', finalLabel: 'BID', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'performance-bond', icon: 'i-shield', label: 'PERFORMANCE', finalLabel: 'PERFORMANCE', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'payment-bond', icon: 'i-dollar', label: 'PAYMENT', finalLabel: 'PAYMENT', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'maintenance-bond', icon: 'i-wrench', label: 'MAINTENANCE', finalLabel: 'MAINTENANCE', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'subdivision-bond', icon: 'i-home', label: 'SUBDIVISION', finalLabel: 'SUBDIVISION', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getSuretyQuote' },
+];
+
+/** Bid Bonds page: project types. */
+export const BID_BOND_PRODUCTS: Product[] = [
+  { key: 'public-project', icon: 'i-scale', label: 'PUBLIC', finalLabel: 'PUBLIC', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'private-project', icon: 'i-briefcase', label: 'PRIVATE', finalLabel: 'PRIVATE', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'federal-project', icon: 'i-shield', label: 'FEDERAL', finalLabel: 'FEDERAL', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'city-county-project', icon: 'i-pin', label: 'CITY_COUNTY', finalLabel: 'CITY_COUNTY', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'subcontract', icon: 'i-users', label: 'SUBCONTRACT', finalLabel: 'SUBCONTRACT', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getSuretyQuote' },
+];
+
+/** Performance & Payment Bonds page: project types. */
+export const PERF_PAY_BOND_PRODUCTS: Product[] = [
+  { key: 'federal-project-miller-act', icon: 'i-shield', label: 'FEDERAL', finalLabel: 'FEDERAL', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'state-or-local-project-little-miller-act', icon: 'i-scale', label: 'STATE_LOCAL', finalLabel: 'STATE_LOCAL', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'subdivision', icon: 'i-home', label: 'SUBDIVISION', finalLabel: 'SUBDIVISION', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'site-improvement', icon: 'i-wrench', label: 'SITE', finalLabel: 'SITE', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'supply-and-material', icon: 'i-briefcase', label: 'SUPPLY', finalLabel: 'SUPPLY', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getSuretyQuote' },
+];
+/** Commercial Surety Bonds page: bond types. */
+export const COMMERCIAL_BOND_PRODUCTS: Product[] = [
+  { key: 'license-and-permit', icon: 'i-id', label: 'LICENSE', finalLabel: 'LICENSE', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'notary', icon: 'i-scale', label: 'NOTARY', finalLabel: 'NOTARY', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'court-and-probate', icon: 'i-scale', label: 'COURT', finalLabel: 'COURT', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'fidelity', icon: 'i-users', label: 'FIDELITY', finalLabel: 'FIDELITY', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'public-official', icon: 'i-user', label: 'PUBLIC_OFFICIAL', finalLabel: 'PUBLIC_OFFICIAL', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getSuretyQuote' },
+];
+
+/** Pet Insurance page: hero and final quote tiles. */
+export const PET_PRODUCTS: Product[] = [
+  { key: 'accident-only', icon: 'i-alert', label: 'ACCIDENT', finalLabel: 'ACCIDENT', quoteRouteKey: 'getAQuote' },
+  { key: 'accident-and-illness', icon: 'i-health', label: 'ACCIDENT_ILLNESS', finalLabel: 'ACCIDENT_ILLNESS', quoteRouteKey: 'getAQuote' },
+  { key: 'accident-illness-wellness', icon: 'i-shield', label: 'WELLNESS', finalLabel: 'WELLNESS', quoteRouteKey: 'getAQuote' },
+  { key: 'multiple-pets', icon: 'i-users', label: 'MULTI', finalLabel: 'MULTI', quoteRouteKey: 'getAQuote' },
+  { key: 'exotic-pet', icon: 'i-heart', label: 'EXOTIC', finalLabel: 'EXOTIC', quoteRouteKey: 'getAQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getAQuote' },
+];
+
+/** Identity Theft Protection page: hero and final quote tiles. */
+export const IDENTITY_PRODUCTS: Product[] = [
+  { key: 'home-or-renters-add-on', icon: 'i-home', label: 'ADDON', finalLabel: 'ADDON', quoteRouteKey: 'getAQuote' },
+  { key: 'standalone-policy', icon: 'i-shield', label: 'STANDALONE', finalLabel: 'STANDALONE', quoteRouteKey: 'getAQuote' },
+  { key: 'family-plan', icon: 'i-users', label: 'FAMILY', finalLabel: 'FAMILY', quoteRouteKey: 'getAQuote' },
+  { key: 'senior-coverage', icon: 'i-heart-hand', label: 'SENIOR', finalLabel: 'SENIOR', quoteRouteKey: 'getAQuote' },
+  { key: 'child-identity-protection', icon: 'i-user', label: 'CHILD', finalLabel: 'CHILD', quoteRouteKey: 'getAQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getAQuote' },
+];
+
+/** Title Insurance page: hero and final quote tiles. */
+export const TITLE_PRODUCTS: Product[] = [
+  { key: 'owners-policy', icon: 'i-home', label: 'OWNER', finalLabel: 'OWNER', quoteRouteKey: 'getAQuote' },
+  { key: 'loan-policy', icon: 'i-dollar', label: 'LOAN', finalLabel: 'LOAN', quoteRouteKey: 'getAQuote' },
+  { key: 'refinance', icon: 'i-doc', label: 'REFI', finalLabel: 'REFI', quoteRouteKey: 'getAQuote' },
+  { key: 'commercial-property', icon: 'i-briefcase', label: 'COMMERCIAL', finalLabel: 'COMMERCIAL', quoteRouteKey: 'getAQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getAQuote' },
+];
+
+/** Notary Bonds page: hero and final quote tiles. */
+export const NOTARY_BOND_PRODUCTS: Product[] = [
+  { key: 'traditional-notary-bond', icon: 'i-scale', label: 'TRADITIONAL', finalLabel: 'TRADITIONAL', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'online-notary-public', icon: 'i-scale', label: 'ONLINE', finalLabel: 'ONLINE', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'notary-bond-e-o', icon: 'i-scale', label: 'BOND_EO', finalLabel: 'BOND_EO', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'loan-signing-agent', icon: 'i-shield', label: 'LOAN_SIGNING', finalLabel: 'LOAN_SIGNING', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'renewal', icon: 'i-shield', label: 'RENEWAL', finalLabel: 'RENEWAL', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getSuretyQuote' },
+];
+
+/** License & Permit Bonds page: hero and final quote tiles. */
+export const LICENSE_PERMIT_BOND_PRODUCTS: Product[] = [
+  { key: 'auto-dealer-txdmv', icon: 'i-car', label: 'AUTO_DEALER', finalLabel: 'AUTO_DEALER', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'tabc-conduct', icon: 'i-shield', label: 'TABC', finalLabel: 'TABC', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'debt-collector', icon: 'i-dollar', label: 'DEBT_COLLECTOR', finalLabel: 'DEBT_COLLECTOR', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'freight-broker-bmc-84', icon: 'i-globe', label: 'FREIGHT_BROKER', finalLabel: 'FREIGHT_BROKER', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'city-contractor-permit', icon: 'i-id', label: 'CITY_PERMIT', finalLabel: 'CITY_PERMIT', quoteRouteKey: 'getSuretyQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getSuretyQuote' },
+];
+
+/** Short-Term Health page: why coverage is needed. */
+export const SHORTTERM_PRODUCTS: Product[] = [
+  { key: 'between-jobs', icon: 'i-shield', label: 'BETWEEN', finalLabel: 'BETWEEN', quoteRouteKey: 'getHealthQuote' },
+  { key: 'missed-open-enrollment', icon: 'i-shield', label: 'MISSED', finalLabel: 'MISSED', quoteRouteKey: 'getHealthQuote' },
+  { key: 'waiting-for-job-coverage', icon: 'i-shield', label: 'JOB', finalLabel: 'JOB', quoteRouteKey: 'getHealthQuote' },
+  { key: 'waiting-for-medicare', icon: 'i-heart-hand', label: 'MEDICARE', finalLabel: 'MEDICARE', quoteRouteKey: 'getHealthQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getHealthQuote' },
+];
+
+/** Medicare Supplement (Medigap) page: plan letter. */
+export const MEDIGAP_PRODUCTS: Product[] = [
+  { key: 'plan-g', icon: 'i-heart-hand', label: 'G', finalLabel: 'G', quoteRouteKey: 'getHealthQuote' },
+  { key: 'plan-n', icon: 'i-heart-hand', label: 'N', finalLabel: 'N', quoteRouteKey: 'getHealthQuote' },
+  { key: 'plan-f', icon: 'i-heart-hand', label: 'F', finalLabel: 'F', quoteRouteKey: 'getHealthQuote' },
+  { key: 'high-deductible-plan-g', icon: 'i-heart-hand', label: 'HDG', finalLabel: 'HDG', quoteRouteKey: 'getHealthQuote' },
+  { key: 'plan-k', icon: 'i-shield', label: 'K', finalLabel: 'K', quoteRouteKey: 'getHealthQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getHealthQuote' },
+];
+
+/** Small Business & Group Health page: plan type. */
+export const SMALLBIZ_PRODUCTS: Product[] = [
+  { key: 'group-health-plan', icon: 'i-briefcase', label: 'GROUP', finalLabel: 'GROUP', quoteRouteKey: 'getHealthQuote' },
+  { key: 'level-funded', icon: 'i-layers', label: 'LEVEL', finalLabel: 'LEVEL', quoteRouteKey: 'getHealthQuote' },
+  { key: 'ichra', icon: 'i-dollar', label: 'ICHRA', finalLabel: 'ICHRA', quoteRouteKey: 'getHealthQuote' },
+  { key: 'qsehra', icon: 'i-dollar', label: 'QSEHRA', finalLabel: 'QSEHRA', quoteRouteKey: 'getHealthQuote' },
+  { key: 'dental-vision', icon: 'i-health', label: 'DENTAL', finalLabel: 'DENTAL', quoteRouteKey: 'getHealthQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getHealthQuote' },
+];
+
 /** Flood Insurance page: kind of property. */
 export const FLOOD_PRODUCTS: Product[] = [
   { key: 'home', icon: 'i-home', label: 'HOME', finalLabel: 'HOME', quoteRouteKey: 'getHomeQuote' },

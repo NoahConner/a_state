@@ -1,6 +1,9 @@
-import { Language } from '../../../services/language';
-import { Component, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { Component } from '@angular/core';
+import { COMMERCIAL_BOND_PRODUCTS } from '../../../components/quote-form/quote-form';
+import { AutoContentPage } from '../../auto-insurance/auto-content-page';
+
+/** Repeats `cls` `n` times (grid span classes for a card list). */
+const rep = (cls: string, n: number) => Array(n).fill(cls);
 
 @Component({
   selector: 'app-commercial-surety-bonds',
@@ -8,116 +11,33 @@ import { TranslateService } from '@ngx-translate/core';
   templateUrl: './commercial-surety-bonds.html',
   styleUrl: './commercial-surety-bonds.scss',
 })
-export class CommercialSuretyBonds {
+export class CommercialSuretyBonds extends AutoContentPage {
+  protected readonly ns = 'COMMERCIAL_BONDS_PAGE';
+  protected readonly pageRoute = 'commercialSuretyBonds';
+  protected readonly crumbRoutes = ['home', 'suretyBondInsurance', 'commercialSuretyBonds'];
+  protected readonly serviceType = 'Commercial Surety Bonds';
+  protected readonly schemaId = 'commercial-bonds-structured-data';
+  readonly otpIds = ['what-is', 'who-needs', 'types', 'coverage', 'cost', 'compare', 'rate-factors',
+    'lower-cost', 'independent', 'why-astate', 'steps', 'faqs'];
 
-  constructor(public languageService: Language, private translate: TranslateService) { }
+  readonly products = COMMERCIAL_BOND_PRODUCTS;
 
+  // Icons per card list, in the order of the translation items.
+  readonly licenseIcons = ['i-id', 'i-scale', 'i-car', 'i-globe'];
+  readonly courtIcons = ['i-scale', 'i-shield'];
+  readonly otherIcons = ['i-shield', 'i-car', 'i-users'];
+  readonly factorIcons = ['i-dollar', 'i-layers', 'i-shield', 'i-briefcase', 'i-star', 'i-doc', 'i-shield'];
+  readonly whyIcons = ['i-layers', 'i-id', 'i-chat', 'i-briefcase', 'i-shield', 'i-pin', 'i-star'];
 
-  chunkArray(array: any[], size: number) {
-    const result = [];
-    for (let i = 0; i < array.length; i += size) {
-      result.push(array.slice(i, i + size));
-    }
-    return result;
-  }
-  chips = [
-    { name: 'COMMERCIAL_SURETY_BONDS.BANNER.CHIPS.LICENSE_PERMIT', icon: 'fas fa-car' },
-    { name: 'COMMERCIAL_SURETY_BONDS.BANNER.CHIPS.COURT', icon: 'fas fa-house' },
-    { name: 'COMMERCIAL_SURETY_BONDS.BANNER.CHIPS.FIDELITY', icon: 'fas fa-building' },
-    { name: 'COMMERCIAL_SURETY_BONDS.BANNER.CHIPS.FINANCIAL_GUARANTEE', icon: 'fas fa-heart' },
-    { name: 'COMMERCIAL_SURETY_BONDS.BANNER.CHIPS.PUBLIC_OFFICIAL', icon: 'fas fa-notes-medical' },
-    { name: 'COMMERCIAL_SURETY_BONDS.BANNER.CHIPS.OTHER', icon: 'fas fa-file-contract' },
-  ];
-
-
-
-  impactFactorsKeys = [
-    'BOND_TYPE',
-    'CREDIT_SCORE',
-    'FINANCIAL_STRENGTH',
-    'EXPERIENCE',
-    'INDUSTRY_RISK',
-    'CLAIMS_HISTORY',
-    'LICENSING_REQUIREMENTS',
-    'ACTIVE_BONDS',
-    'BOND_TERM',
-    'UNDERWRITING'
-  ];
-
-
-  discountKeys = [
-    'CREDIT',
-    'FINANCIALS',
-    'TRACK_RECORD',
-    'CASH_RESERVES',
-    'CLAIMS_HISTORY',
-    'EARLY_RENEWAL',
-    'BUNDLE',
-    'INDEPENDENT_AGENT',
-    'RELATIONSHIP',
-    'SPECIALIST'
-  ];
-
-  notCoveredKeys = [
-    'PROPERTY_DAMAGE',
-    'WORKER_INJURY',
-    'THIRD_PARTY_BODILY_INJURY',
-    'PROFESSIONAL_ERRORS',
-    'CYBER_ATTACKS',
-    'NATURAL_DISASTERS',
-    'CRIMINAL_ACTS',
-    'EXCEEDING_BOND_LIMITS',
-    'UNRELATED_LOSSES',
-    'EXPIRED_CANCELLATION'
-  ];
-
-
-
-  agentComparisonData = [
-    'ACCESS_MULTIPLE',
-    'SHOPS_LOWEST',
-    'IMPERFECT_CREDIT',
-    'LICENSING_REQUIREMENTS',
-    'HANDLES_ALL_TYPES',
-    'BILINGUAL',
-    'LOCAL_EXPERTISE',
-    'CLAIMS_COMPLIANCE',
-    'MANAGES_MULTIPLE',
-    'GROWTH_REVIEW',
-    'COST_TO_YOU',
-    'LONG_TERM'
-  ];
-
-
-  factorComparisonKeys = [
-    'WHO_PROTECTS',
-    'REQUIRED_BY_LAW',
-    'COVERS_THIRD_PARTY_LOSSES',
-    'COVERS_PROPERTY_DAMAGE',
-    'COVERS_EMPLOYEE_DISHONESTY',
-    'COVERS_PROFESSIONAL_ERRORS',
-    'COVERS_BODILY_INJURY',
-    'PREMIUM_REFUNDED',
-    'MUST_REPAY_CLAIM',
-    'COST_TYPE'
-  ];
-
-
-
-
-  switchSteps = [
-    'STEP_1',
-    'STEP_2',
-    'STEP_3',
-  ];
-
-  faqList = [
-    'FAQ1',
-    'FAQ2',
-  ];
-
-
-  getRoute(page: string) {
-    return this.languageService.getRoute(page);
-  }
+  // Grid spans (12 columns): dN = desktop span, tN = tablet span, so every row is full.
+  readonly partySpans = ['d4 t6', 'd4 t6', 'd4 t12'];
+  readonly needSpans = rep('d6 t6', 4);
+  readonly licenseSpans = rep('d3 t6', 4);
+  readonly courtSpans = rep('d6 t6', 2);
+  readonly threeSpans = ['d4 t6', 'd4 t6', 'd4 t12'];
+  readonly coverSpans = [...rep('d12 t6', 4), 'd12 t12'];
+  readonly notSpans = [...rep('d12 t6', 6), 'd12 t12'];
+  readonly factorSpans = [...rep('d3 t6', 4), 'd4 t6', 'd4 t6', 'd4 t12'];
+  readonly lowerSpans = rep('d6 t6', 6);
+  readonly whySpans = [...rep('d3 t6', 4), 'd4 t6', 'd4 t6', 'd4 t12'];
 }

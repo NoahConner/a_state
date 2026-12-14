@@ -1,6 +1,9 @@
-import { Language } from '../../../services/language';
-import { Component, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { Component } from '@angular/core';
+import { VARIABLE_PRODUCTS } from '../../../components/quote-form/quote-form';
+import { AutoContentPage } from '../../auto-insurance/auto-content-page';
+
+/** Repeats `cls` `n` times (grid span classes for a card list). */
+const rep = (cls: string, n: number) => Array(n).fill(cls);
 
 @Component({
   selector: 'app-variable-life-insurance',
@@ -8,149 +11,39 @@ import { TranslateService } from '@ngx-translate/core';
   templateUrl: './variable-life-insurance.html',
   styleUrl: './variable-life-insurance.scss',
 })
-export class VariableLifeInsurance {
+export class VariableLifeInsurance extends AutoContentPage {
+  protected readonly ns = 'VARIABLE_PAGE';
+  protected readonly pageRoute = 'variableLifeInsurance';
+  protected readonly crumbRoutes = ['home', 'lifeInsurance', 'variableLifeInsurance'];
+  protected readonly serviceType = 'Variable life insurance';
+  protected readonly schemaId = 'variable-life-structured-data';
+  readonly otpIds = ['what-is', 'how-it-works', 'worth-it', 'coverage', 'not-covered', 'types', 'cost', 'compare', 'rate-factors',
+    'lower-cost', 'independent', 'estate-business', 'why-astate', 'steps', 'switch', 'faqs'];
 
-  constructor(public languageService: Language, private translate: TranslateService) { }
+  readonly products = VARIABLE_PRODUCTS;
 
+  // Icons per card list, in the order of the translation items.
+  readonly feeIcons = ['i-dollar', 'i-shield', 'i-alert', 'i-chart', 'i-dollar'];
+  readonly ruleIcons = ['i-scale', 'i-cal', 'i-scale'];
+  readonly causeIcons = ['i-health', 'i-car'];
+  readonly riderIcons = ['i-shield', 'i-health', 'i-dollar', 'i-users'];
+  readonly typeIcons = ['i-layers', 'i-chart', 'i-users', 'i-chart'];
+  readonly factorIcons = ['i-cal', 'i-user', 'i-health', 'i-flame', 'i-shield', 'i-chart', 'i-dollar', 'i-alert'];
+  readonly riskIcons = ['i-users', 'i-briefcase', 'i-alert', 'i-wrench'];
+  readonly whyIcons = ['i-layers', 'i-scale', 'i-chat', 'i-shield', 'i-chat', 'i-pin', 'i-star'];
 
-  chunkArray(array: any[], size: number) {
-    const result = [];
-    for (let i = 0; i < array.length; i += size) {
-      result.push(array.slice(i, i + size));
-    }
-    return result;
-  }
-  chips = [
-    { name: 'VARIABLE_LIFE_INSURANCE.BANNER.CHIPS.WHOLE', icon: 'fas fa-car' },
-    { name: 'VARIABLE_LIFE_INSURANCE.BANNER.CHIPS.UNIVERSAL', icon: 'fas fa-house' },
-    { name: 'VARIABLE_LIFE_INSURANCE.BANNER.CHIPS.SURVIVORSHIP', icon: 'fas fa-building' },
-    { name: 'VARIABLE_LIFE_INSURANCE.BANNER.CHIPS.SINGLE_PREMIUM', icon: 'fas fa-heart' },
-    { name: 'VARIABLE_LIFE_INSURANCE.BANNER.CHIPS.SCHEDULED_PREMIUM', icon: 'fas fa-notes-medical' },
-    { name: 'VARIABLE_LIFE_INSURANCE.BANNER.CHIPS.OTHER', icon: 'fas fa-file-contract' },
-  ];
-
-
-
-
-  ageRates = [
-    { age: 30, men: "$489.60", women: "$589.21" },
-    { age: 40, men: "$695.60", women: "$820.63" },
-    { age: 50, men: "$1,036.40", women: "$1,228.79" },
-    { age: 60, men: "$1,606.71", women: "$1,969.73" },
-    { age: 70, men: "$2,804.58", women: "$3,371.75" }
-  ];
-
-
-
-  impactFactorsKeys = [
-    "AGE",
-    "GENDER",
-    "TOBACCO",
-    "HEALTH_HISTORY",
-    "COVERAGE_AMOUNT",
-    "DEDUCTIBLE",
-    "PLAN_TYPE",
-    "COVERAGE_DURATION",
-    "NUMBER_OF_PEOPLE",
-    "LOCATION",
-    "COINSURANCE",
-    "RIDERS"
-  ];
-
-
-  discountKeys = [
-    'COVERAGE_DURATION',
-    'HIGHER_DEDUCTIBLE',
-    'QUIT_TOBACCO',
-    'CATASTROPHIC',
-    'REMOVE_RIDERS',
-    'COMPARE_CARRIERS',
-    'HIGHER_COINSURANCE',
-    'CHECK_ACA_SUBSIDY',
-    'BUNDLE',
-    'RENEW_EARLY'
-  ];
-
-
-
-  notCoveredKeys = [
- 'PRE_EXISTING',
-  'MATERNITY',
-  'MENTAL_HEALTH',
-  'PREVENTIVE',
-  'PRESCRIPTION',
-  'PEDIATRIC',
-  'ACA_BENEFITS',
-  'COSMETIC',
-  'EXPERIMENTAL',
-  'EXPIRATION'
-  ];
-
-
-  agentComparisonData = [
-    'CARRIER_ACCESS',
-    'QUOTE_COMPARISON',
-    'UNBIASED_ADVICE',
-    'PLAN_OPTIONS',
-    'COVERAGE_DURATION',
-    'PREE_EXISTING_GUIDANCE',
-    'ACA_COMPARISON',
-    'RENEWAL_SUPPORT',
-    'ONGOING_SUPPORT',
-    'PRICE',
-    'BEST_FOR'
-  ];
-
-
-  factorComparisonKeys = [
-    'COVERAGE_DURATION',
-    'PRE_EXISTING',
-    'PREMIUM_COST',
-    'ACA_SUBSIDY',
-    'ESSENTIAL_BENEFITS',
-    'MATERNITY',
-    'MENTAL_HEALTH',
-    'PRESCRIPTION_DRUG',
-    'ENROLLMENT_PERIOD',
-    'UNDERWRITING',
-    'NETWORK_FLEXIBILITY',
-    'BEST_FOR'
-  ];
-
-
-  industryCoverageKeys = [
-    'CONSTRUCTION_TRADES',
-    'TRANSPORTATION_LOGISTICS',
-    'FOOD_HOSPITALITY',
-    'HEALTHCARE_MEDICAL',
-    'PROFESSIONAL_SERVICES',
-    'RETAIL_ECOMMERCE',
-    'AUTOMOTIVE_VEHICLE',
-    'REAL_ESTATE_PROPERTY',
-    'PERSONAL_CARE_BEAUTY',
-    'EDUCATION_CHILDCARE',
-    'ENTERTAINMENT_EVENTS',
-    'FITNESS_WELLNESS',
-    'LANDSCAPING_AGRICULTURE',
-    'CLEANING_MAINTENANCE',
-    'TECHNOLOGY_MEDIA',
-    'NONPROFIT_SOCIAL'
-  ];
-
-
-  switchSteps = [
-    'STEP_1',
-    'STEP_2',
-    'STEP_3',
-  ];
-
-  faqList = [
-    'FAQ1',
-    'FAQ2',
-  ];
-
-
-  getRoute(page: string) {
-    return this.languageService.getRoute(page);
-  }
+  // Grid spans (12 columns): dN = desktop span, tN = tablet span, so every row is full.
+  readonly checkSpans = [...rep('d6 t6', 4), 'd12 t12'];
+  readonly feeSpans = ['d4 t6', 'd4 t6', 'd4 t12', 'd6 t6', 'd6 t6'];
+  readonly ruleSpans = ['d4 t6', 'd4 t6', 'd4 t12'];
+  readonly causeSpans = rep('d6 t6', 2);
+  readonly riderSpans = rep('d3 t6', 4);
+  /** The two "is it worth it" lists sit in half-width cards, so one item per row. */
+  readonly fitSpans = rep('d12 t12', 4);
+  readonly notSpans = [...rep('d6 t6', 6), 'd12 t12'];
+  readonly typeSpans = rep('d6 t6', 4);
+  readonly factorSpans = rep('d3 t6', 8);
+  readonly lowerSpans = [...rep('d6 t6', 6), 'd12 t12'];
+  readonly riskSpans = rep('d3 t6', 4);
+  readonly whySpans = [...rep('d3 t6', 4), 'd4 t6', 'd4 t6', 'd4 t12'];
 }

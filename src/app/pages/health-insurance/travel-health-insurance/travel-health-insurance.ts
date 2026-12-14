@@ -1,6 +1,9 @@
-import { Language } from '../../../services/language';
-import { Component, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { Component } from '@angular/core';
+import { TRAVEL_PRODUCTS } from '../../../components/quote-form/quote-form';
+import { AutoContentPage } from '../../auto-insurance/auto-content-page';
+
+/** Repeats `cls` `n` times (grid span classes for a card list). */
+const rep = (cls: string, n: number) => Array(n).fill(cls);
 
 @Component({
   selector: 'app-travel-health-insurance',
@@ -8,152 +11,43 @@ import { TranslateService } from '@ngx-translate/core';
   templateUrl: './travel-health-insurance.html',
   styleUrl: './travel-health-insurance.scss',
 })
-export class TravelHealthInsurance {
+export class TravelHealthInsurance extends AutoContentPage {
+  protected readonly ns = 'TRAVEL_PAGE';
+  protected readonly pageRoute = 'travelHealthInsurance';
+  protected readonly crumbRoutes = ['home', 'healthInsurance', 'travelHealthInsurance'];
+  protected readonly serviceType = 'Travel Health Insurance';
+  protected readonly schemaId = 'travel-health-structured-data';
+  readonly otpIds = ['what-is', 'coverage-abroad', 'coverage', 'not-covered', 'types', 'cost', 'compare', 'rate-factors',
+    'lower-cost', 'independent', 'help', 'why-astate', 'steps', 'switch', 'faqs'];
 
-  constructor(public languageService: Language, private translate: TranslateService) { }
+  readonly products = TRAVEL_PRODUCTS;
 
-
-  chunkArray(array: any[], size: number) {
-    const result = [];
-    for (let i = 0; i < array.length; i += size) {
-      result.push(array.slice(i, i + size));
-    }
-    return result;
-  }
-  chips = [
-    { name: 'TRAVEL_HEALTH_INSURANCE.BANNER.CHIPS.SINGLE_TRIP', icon: 'fas fa-car' },
-    { name: 'TRAVEL_HEALTH_INSURANCE.BANNER.CHIPS.MULTI_TRIP', icon: 'fas fa-house' },
-    { name: 'TRAVEL_HEALTH_INSURANCE.BANNER.CHIPS.LONG_STAY', icon: 'fas fa-building' },
-    { name: 'TRAVEL_HEALTH_INSURANCE.BANNER.CHIPS.GROUP', icon: 'fas fa-heart' },
-    { name: 'TRAVEL_HEALTH_INSURANCE.BANNER.CHIPS.MEDICAL_EVACUATION', icon: 'fas fa-notes-medical' },
-    { name: 'TRAVEL_HEALTH_INSURANCE.BANNER.CHIPS.OTHER', icon: 'fas fa-file-contract' },
+  // Icons per card list, in the order of the translation items.
+  readonly abroadIcons = ['i-heart-hand', 'i-alert', 'i-heart-hand', 'i-dollar', 'i-wrench'];
+  /** One list per group of `TRAVEL_PAGE.COVERAGE.GROUPS`. */
+  readonly covIcons = [
+    ['i-alert', 'i-doc', 'i-health'],
+    ['i-alert', 'i-globe', 'i-alert'],
+    ['i-layers', 'i-users', 'i-layers'],
   ];
-
- 
-
-
-
-  ageRates = [
-    { age: 30, men: "$489.60", women: "$589.21" },
-    { age: 40, men: "$695.60", women: "$820.63" },
-    { age: 50, men: "$1,036.40", women: "$1,228.79" },
-    { age: 60, men: "$1,606.71", women: "$1,969.73" },
-    { age: 70, men: "$2,804.58", women: "$3,371.75" }
+  /** One list per group of `TRAVEL_PAGE.TYPES.GROUPS`. */
+  readonly typeIcons = [
+    ['i-globe', 'i-cal', 'i-globe'],
+    ['i-globe'],
+    ['i-briefcase', 'i-alert'],
   ];
+  readonly factorIcons = ['i-cal', 'i-globe', 'i-dollar', 'i-health', 'i-dollar', 'i-layers', 'i-dollar', 'i-globe'];
+  readonly helpIcons = ['i-globe', 'i-id', 'i-globe', 'i-scale', 'i-alert'];
+  readonly whyIcons = ['i-layers', 'i-scale', 'i-chat', 'i-globe', 'i-id', 'i-pin', 'i-star'];
 
-
-
-  impactFactorsKeys = [
-    'AGE',
-    'DESTINATION',
-    'TRIP_DURATION',
-    'COVERAGE_AMOUNT',
-    'PRE_EXISTING',
-    'PLAN_TYPE',
-    'NUMBER_OF_TRAVELERS',
-    'ADVENTURE',
-    'EVACUATION_LIMIT',
-    'FREQUENCY',
-    'HOME_COVERAGE_GAPS',
-    'DEDUCTIBLE'
-  ];
-
-
-  discountKeys = [
-    'BUY_EARLY',
-    'ANNUAL_MULTI_TRIP',
-    'RIGHT_COVERAGE',
-    'HIGHER_DEDUCTIBLE',
-    'MEDICAL_ONLY',
-    'COMPARE_CARRIERS',
-    'LOWER_RISK',
-    'REMOVE_ADVENTURE',
-    'GROUP_PLAN',
-    'CHECK_EXISTING'
-  ];
-
-
-
-
-  notCoveredKeys = [
-    'NON_EMERGENCY',
-    'PRE_EXISTING',
-    'HIGH_RISK',
-    'DRUG_ALCOHOL',
-    'MENTAL_HEALTH',
-    'COSMETIC',
-    'MATERNITY',
-    'SANCTIONED_COUNTRIES',
-    'EXPIRED_POLICY',
-    'MEDICAL_TOURISM'
-  ];
-
- 
-  agentComparisonData = [
-      'CARRIER_ACCESS',
-      'QUOTE_COMPARISON',
-      'UNBIASED_ADVICE',
-      'PLAN_OPTIONS',
-      'DESTINATION_COMPARISON',
-      'PRE_EXISTING',
-      'EVACUATION',
-      'GROUP_OPTIONS',
-      'ONGOING_SUPPORT',
-      'PRICE',
-      'BEST_FOR'
-  ];
- 
-
-  factorComparisonKeys = [
-   'PRIMARY_PURPOSE',
-    'MEDICAL_COVERAGE',
-    'TRIP_CANCELLATION',
-    'TRIP_INTERRUPTION',
-    'BAGGAGE_LOSS',
-    'MEDICAL_EVACUATION',
-    'PRE_EXISTING',
-    'COVERAGE_DURATION',
-    'COST',
-    'BEST_FOR',
-    'IDEAL_BUYER',
-    'TEXAS_RELEVANCE'
-  ];
-
-
-
-  industryCoverageKeys = [
-    'CONSTRUCTION_TRADES',
-    'TRANSPORTATION_LOGISTICS',
-    'FOOD_HOSPITALITY',
-    'HEALTHCARE_MEDICAL',
-    'PROFESSIONAL_SERVICES',
-    'RETAIL_ECOMMERCE',
-    'AUTOMOTIVE_VEHICLE',
-    'REAL_ESTATE_PROPERTY',
-    'PERSONAL_CARE_BEAUTY',
-    'EDUCATION_CHILDCARE',
-    'ENTERTAINMENT_EVENTS',
-    'FITNESS_WELLNESS',
-    'LANDSCAPING_AGRICULTURE',
-    'CLEANING_MAINTENANCE',
-    'TECHNOLOGY_MEDIA',
-    'NONPROFIT_SOCIAL'
-  ];
-
-
-  switchSteps = [
-    'STEP_1',
-    'STEP_2',
-    'STEP_3',
-  ];
-
-  faqList = [
-    'FAQ1',
-    'FAQ2',
-  ];
-
-
-  getRoute(page: string) {
-    return this.languageService.getRoute(page);
-  }
+  // Grid spans (12 columns): dN = desktop span, tN = tablet span, so every row is full.
+  readonly checkSpans = [...rep('d6 t6', 4), 'd12 t12'];
+  readonly abroadSpans = [...rep('d4 t6', 3), 'd6 t6', 'd6 t12'];
+  readonly covSpans = [0, 1, 2].map(() => ['d4 t6', 'd4 t6', 'd4 t12']);
+  readonly notSpans = [...rep('d6 t6', 6), 'd12 t12'];
+  readonly typeSpans = [['d4 t6', 'd4 t6', 'd4 t12'], ['d12 t12'], rep('d6 t6', 2)];
+  readonly factorSpans = rep('d3 t6', 8);
+  readonly lowerSpans = [...rep('d6 t6', 6), 'd12 t12'];
+  readonly helpSpans = [...rep('d4 t6', 3), 'd6 t6', 'd6 t12'];
+  readonly whySpans = [...rep('d3 t6', 4), 'd4 t6', 'd4 t6', 'd4 t12'];
 }
