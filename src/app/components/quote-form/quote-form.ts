@@ -36,6 +36,16 @@ export const AUTO_PRODUCTS: Product[] = [
   { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getAQuote' },
 ];
 
+/** Auto insurance city pages (Houston, ...): the Auto page choices with the city-page icons. */
+export const CITY_AUTO_PRODUCTS: Product[] = [
+  { key: 'personal', icon: 'i-car', label: 'PERSONAL', finalLabel: 'PERSONAL', quoteRouteKey: 'getAutoQuote' },
+  { key: 'commercial', icon: 'i-briefcase', label: 'COMMERCIAL', finalLabel: 'COMMERCIAL', quoteRouteKey: 'getCommercialQuote' },
+  { key: 'sr22', icon: 'i-doc', label: 'SR22', finalLabel: 'SR22', quoteRouteKey: 'getAutoQuote' },
+  { key: 'rideshare', icon: 'i-users', label: 'RIDESHARE', finalLabel: 'RIDESHARE', quoteRouteKey: 'getAutoQuote' },
+  { key: 'rv', icon: 'i-home', label: 'RV', finalLabel: 'RV', quoteRouteKey: 'getAutoQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getAutoQuote' },
+];
+
 /** Car insurance page: vehicle types. All go to the auto quote page. */
 export const CAR_PRODUCTS: Product[] = [
   { key: 'sedan', icon: 'i-car', label: 'SEDAN', finalLabel: 'SEDAN', quoteRouteKey: 'getAutoQuote' },
