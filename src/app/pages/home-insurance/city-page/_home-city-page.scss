@@ -1,0 +1,43 @@
+@use '../../auto-insurance/city-page/auto-city-page';
+
+/* Homeowners insurance city pages (Houston, ...): the auto city-page styles plus the pieces below */
+
+/* Hero title */
+.hero h1{font-size:clamp(34px,2rem + 3vw,56px)}
+@media (max-width:399px){.hero h1{font-size:32px}}
+@media (min-width:1024px) and (max-width:1179px){.hero h1{font-size:46px}}
+
+/* Quote form tiles: gold icon on a red circle, light red on hover, white when selected */
+:host .quote-card.ci-quote ::ng-deep .tile .dot{background:var(--red-600);color:var(--gold)}
+:host .quote-card.ci-quote ::ng-deep .tile input:checked + label{background:var(--white)}
+@media (hover:hover){:host .quote-card.ci-quote ::ng-deep .tile input:hover + label{background:var(--red-50)}}
+
+/* Section intros use the full text width; a link that opens a bold sentence is bold too */
+.section-head .hf-lead{max-width:860px}
+.hf-lead a:has(+ strong){font-weight:700}
+.lf-prose{margin-bottom:20px}
+.lf-prose p{margin-bottom:12px}
+.lf-not .ai-xlist li{line-height:1.55}
+
+/* Cards stay white with a border on white sections */
+.bg-white .ai-card{background:var(--white);border-color:var(--stone-200)}
+.ai-card h3{font-weight:700}
+.lf-types h3 a{color:var(--red-700);text-decoration-color:currentColor}
+.lf-types h3 a:hover{color:var(--red-800)}
+
+/* Discounts sit directly on the grey section; neighborhood chips are grey on white */
+.ai-checks.lf-g li{background:var(--bg-cream)}
+.lf-chips{margin-top:20px}
+.lf-chips li{background:var(--bg-cream);border-color:transparent}
+.ai-sub.ho-group{margin-top:32px}
+
+/* Language band button keeps its own width from tablets up */
+@media (min-width:560px){.es .btns{flex-direction:row}}
+
+/* Hover states */
+@media (hover:hover){
+  .btn-outline:hover{color:var(--red-700)}
+  .btn-white:hover{transform:translateY(-2px);box-shadow:var(--sh-md)}
+  .lf-d tbody th a:hover{color:var(--red-800)}
+}
+.faq summary h3{color:var(--stone-700)}

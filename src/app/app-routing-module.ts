@@ -42,15 +42,25 @@ import { HomeownersBrownsvilleTx } from './pages/home-insurance/brownsville-tx/b
 import { HomeownersKilleenTx } from './pages/home-insurance/killeen-tx/killeen-tx';
 import { HomeownersDentonTx } from './pages/home-insurance/denton-tx/denton-tx';
 import { HomeownersPasadenaTx } from './pages/home-insurance/pasadena-tx/pasadena-tx';
+import { HomeownersPasadenaTxEn } from './pages/home-insurance/pasadena-tx/pasadena-tx-en';
 import { HomeownersMesquiteTx } from './pages/home-insurance/mesquite-tx/mesquite-tx';
+import { HomeownersMesquiteTxEn } from './pages/home-insurance/mesquite-tx/mesquite-tx-en';
 import { HomeownersMcallenTx } from './pages/home-insurance/mcallen-tx/mcallen-tx';
+import { HomeownersMcallenTxEn } from './pages/home-insurance/mcallen-tx/mcallen-tx-en';
 import { HomeownersWacoTx } from './pages/home-insurance/waco-tx/waco-tx';
+import { HomeownersWacoTxEn } from './pages/home-insurance/waco-tx/waco-tx-en';
 import { HomeownersMidlandTx } from './pages/home-insurance/midland-tx/midland-tx';
+import { HomeownersMidlandTxEn } from './pages/home-insurance/midland-tx/midland-tx-en';
 import { HomeownersCarrolltonTx } from './pages/home-insurance/carrollton-tx/carrollton-tx';
+import { HomeownersCarrolltonTxEn } from './pages/home-insurance/carrollton-tx/carrollton-tx-en';
 import { HomeownersLewisvilleTx } from './pages/home-insurance/lewisville-tx/lewisville-tx';
+import { HomeownersLewisvilleTxEn } from './pages/home-insurance/lewisville-tx/lewisville-tx-en';
 import { HomeownersAbileneTx } from './pages/home-insurance/abilene-tx/abilene-tx';
+import { HomeownersAbileneTxEn } from './pages/home-insurance/abilene-tx/abilene-tx-en';
 import { HomeownersRoundRockTx } from './pages/home-insurance/round-rock-tx/round-rock-tx';
+import { HomeownersRoundRockTxEn } from './pages/home-insurance/round-rock-tx/round-rock-tx-en';
 import { HomeownersPearlandTx } from './pages/home-insurance/pearland-tx/pearland-tx';
+import { HomeownersPearlandTxEn } from './pages/home-insurance/pearland-tx/pearland-tx-en';
 import { HomeownersCollegeStationTx } from './pages/home-insurance/college-station-tx/college-station-tx';
 import { HomeownersTheWoodlandsTx } from './pages/home-insurance/the-woodlands-tx/the-woodlands-tx';
 import { HomeownersRichardsonTx } from './pages/home-insurance/richardson-tx/richardson-tx';
@@ -592,52 +602,52 @@ const routes: Routes = [
       },
       {
         path: 'pasadena-tx',
-        component: HomeownersPasadenaTx,
+        component: HomeownersPasadenaTxEn,
         data: { metaPage: 'homeownersPasadenaTx' },
       },
       {
         path: 'mesquite-tx',
-        component: HomeownersMesquiteTx,
+        component: HomeownersMesquiteTxEn,
         data: { metaPage: 'homeownersMesquiteTx' },
       },
       {
         path: 'mcallen-tx',
-        component: HomeownersMcallenTx,
+        component: HomeownersMcallenTxEn,
         data: { metaPage: 'homeownersMcallenTx' },
       },
       {
         path: 'waco-tx',
-        component: HomeownersWacoTx,
+        component: HomeownersWacoTxEn,
         data: { metaPage: 'homeownersWacoTx' },
       },
       {
         path: 'midland-tx',
-        component: HomeownersMidlandTx,
+        component: HomeownersMidlandTxEn,
         data: { metaPage: 'homeownersMidlandTx' },
       },
       {
         path: 'carrollton-tx',
-        component: HomeownersCarrolltonTx,
+        component: HomeownersCarrolltonTxEn,
         data: { metaPage: 'homeownersCarrolltonTx' },
       },
       {
         path: 'lewisville-tx',
-        component: HomeownersLewisvilleTx,
+        component: HomeownersLewisvilleTxEn,
         data: { metaPage: 'homeownersLewisvilleTx' },
       },
       {
         path: 'abilene-tx',
-        component: HomeownersAbileneTx,
+        component: HomeownersAbileneTxEn,
         data: { metaPage: 'homeownersAbileneTx' },
       },
       {
         path: 'round-rock-tx',
-        component: HomeownersRoundRockTx,
+        component: HomeownersRoundRockTxEn,
         data: { metaPage: 'homeownersRoundRockTx' },
       },
       {
         path: 'pearland-tx',
-        component: HomeownersPearlandTx,
+        component: HomeownersPearlandTxEn,
         data: { metaPage: 'homeownersPearlandTx' },
       },
       {

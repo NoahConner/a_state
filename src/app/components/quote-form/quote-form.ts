@@ -156,6 +156,16 @@ export const HOME_PRODUCTS: Product[] = [
   { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getHomeQuote' },
 ];
 
+/** Homeowners insurance city pages (Houston, ...): kind of home, with the city-page icons. */
+export const CITY_HOME_PRODUCTS: Product[] = [
+  { key: 'standard', icon: 'i-home', label: 'STANDARD', finalLabel: 'STANDARD', quoteRouteKey: 'getHomeQuote' },
+  { key: 'condo', icon: 'i-layers', label: 'CONDO', finalLabel: 'CONDO', quoteRouteKey: 'getHomeQuote' },
+  { key: 'landlord', icon: 'i-briefcase', label: 'LANDLORD', finalLabel: 'LANDLORD', quoteRouteKey: 'getHomeQuote' },
+  { key: 'mobile-home', icon: 'i-home', label: 'MOBILE_HOME', finalLabel: 'MOBILE_HOME', quoteRouteKey: 'getHomeQuote' },
+  { key: 'renters', icon: 'i-users', label: 'RENTERS', finalLabel: 'RENTERS', quoteRouteKey: 'getHomeQuote' },
+  { key: 'other', icon: 'i-more', label: 'OTHER', finalLabel: 'OTHER', quoteRouteKey: 'getHomeQuote' },
+];
+
 /** Life Insurance page: kind of life coverage. */
 export const LIFE_PRODUCTS: Product[] = [
   { key: 'term-life', icon: 'i-cal', label: 'TERM', finalLabel: 'TERM', quoteRouteKey: 'getLifeQuote' },

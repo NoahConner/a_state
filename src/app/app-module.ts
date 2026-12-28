@@ -62,15 +62,25 @@ import { HomeownersBrownsvilleTx } from './pages/home-insurance/brownsville-tx/b
 import { HomeownersKilleenTx } from './pages/home-insurance/killeen-tx/killeen-tx';
 import { HomeownersDentonTx } from './pages/home-insurance/denton-tx/denton-tx';
 import { HomeownersPasadenaTx } from './pages/home-insurance/pasadena-tx/pasadena-tx';
+import { HomeownersPasadenaTxEn } from './pages/home-insurance/pasadena-tx/pasadena-tx-en';
 import { HomeownersMesquiteTx } from './pages/home-insurance/mesquite-tx/mesquite-tx';
+import { HomeownersMesquiteTxEn } from './pages/home-insurance/mesquite-tx/mesquite-tx-en';
 import { HomeownersMcallenTx } from './pages/home-insurance/mcallen-tx/mcallen-tx';
+import { HomeownersMcallenTxEn } from './pages/home-insurance/mcallen-tx/mcallen-tx-en';
 import { HomeownersWacoTx } from './pages/home-insurance/waco-tx/waco-tx';
+import { HomeownersWacoTxEn } from './pages/home-insurance/waco-tx/waco-tx-en';
 import { HomeownersMidlandTx } from './pages/home-insurance/midland-tx/midland-tx';
+import { HomeownersMidlandTxEn } from './pages/home-insurance/midland-tx/midland-tx-en';
 import { HomeownersCarrolltonTx } from './pages/home-insurance/carrollton-tx/carrollton-tx';
+import { HomeownersCarrolltonTxEn } from './pages/home-insurance/carrollton-tx/carrollton-tx-en';
 import { HomeownersLewisvilleTx } from './pages/home-insurance/lewisville-tx/lewisville-tx';
+import { HomeownersLewisvilleTxEn } from './pages/home-insurance/lewisville-tx/lewisville-tx-en';
 import { HomeownersAbileneTx } from './pages/home-insurance/abilene-tx/abilene-tx';
+import { HomeownersAbileneTxEn } from './pages/home-insurance/abilene-tx/abilene-tx-en';
 import { HomeownersRoundRockTx } from './pages/home-insurance/round-rock-tx/round-rock-tx';
+import { HomeownersRoundRockTxEn } from './pages/home-insurance/round-rock-tx/round-rock-tx-en';
 import { HomeownersPearlandTx } from './pages/home-insurance/pearland-tx/pearland-tx';
+import { HomeownersPearlandTxEn } from './pages/home-insurance/pearland-tx/pearland-tx-en';
 import { HomeownersCollegeStationTx } from './pages/home-insurance/college-station-tx/college-station-tx';
 import { HomeownersTheWoodlandsTx } from './pages/home-insurance/the-woodlands-tx/the-woodlands-tx';
 import { HomeownersRichardsonTx } from './pages/home-insurance/richardson-tx/richardson-tx';
@@ -156,6 +166,7 @@ import { PhoneFormatDirective } from './directives/phone-format.directive';
 import { ChipNavigationDirective } from './directives/chip-navigation.directive';
 import { BannerButtonNoRedirectDirective } from './directives/banner-button-no-redirect.directive';
 import { AddressAutocompleteDirective } from './directives/address-autocomplete.directive';
+import { SmoothDetailsDirective } from './directives/smooth-details.directive';
 import { UrlSerializer } from '@angular/router';
 import { TrailingSlashUrlSerializer } from './services/trailing-slash-url-serializer';
 import { TrailingSlashRedirect } from './services/trailing-slash-redirect';
@@ -282,15 +293,25 @@ export function initializeTranslations(
     HomeownersKilleenTx,
     HomeownersDentonTx,
     HomeownersPasadenaTx,
+    HomeownersPasadenaTxEn,
     HomeownersMesquiteTx,
+    HomeownersMesquiteTxEn,
     HomeownersMcallenTx,
+    HomeownersMcallenTxEn,
     HomeownersWacoTx,
+    HomeownersWacoTxEn,
     HomeownersMidlandTx,
+    HomeownersMidlandTxEn,
     HomeownersCarrolltonTx,
+    HomeownersCarrolltonTxEn,
     HomeownersLewisvilleTx,
+    HomeownersLewisvilleTxEn,
     HomeownersAbileneTx,
+    HomeownersAbileneTxEn,
     HomeownersRoundRockTx,
+    HomeownersRoundRockTxEn,
     HomeownersPearlandTx,
+    HomeownersPearlandTxEn,
     HomeownersCollegeStationTx,
     HomeownersTheWoodlandsTx,
     HomeownersRichardsonTx,
@@ -424,6 +445,7 @@ export function initializeTranslations(
     ChipNavigationDirective,
     AddressAutocompleteDirective,
     BannerButtonNoRedirectDirective,
+    SmoothDetailsDirective,
   ],
   imports: [
     BrowserModule,
